@@ -180,6 +180,7 @@ const CONTACT_EMAIL = ['moc.liamg', '00313zednanref.leakcim']
     const status = form.querySelector('.form-status');
     const submitBtn = form.querySelector('button[type="submit"]');
     const accessKey = form.querySelector('input[name="access_key"]');
+    const captcha = initCaptcha(form.querySelector('.form-captcha'));
 
     function setStatus(message, type) {
         status.textContent = message;
@@ -197,6 +198,19 @@ const CONTACT_EMAIL = ['moc.liamg', '00313zednanref.leakcim']
             const body = `${data.message}\n\n${data.name} (${data.email})`;
             window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(body)}`;
             return;
+        }
+
+        if (captcha) {
+            if (!captcha.isReady()) {
+                setStatus(`La vérification anti-spam n'a pas pu se charger. Vous pouvez m'écrire directement à ${CONTACT_EMAIL}.`, 'error');
+                return;
+            }
+            const token = captcha.getToken();
+            if (!token) {
+                setStatus('Merci de valider la vérification anti-spam avant l\'envoi.', 'error');
+                return;
+            }
+            data['h-captcha-response'] = token;
         }
 
         data.subject = `[Portfolio] ${data.subject}`;
@@ -219,6 +233,60 @@ const CONTACT_EMAIL = ['moc.liamg', '00313zednanref.leakcim']
             setStatus(`L'envoi a échoué. Vous pouvez m'écrire directement à ${CONTACT_EMAIL}.`, 'error');
         } finally {
             submitBtn.disabled = false;
+            // A captcha token is single-use: ask for a new check before any other message
+            if (captcha) captcha.reset();
         }
     });
+
+    /*
+     * hCaptcha, loaded only when the form gets close to the viewport so that visitors who never
+     * reach it don't contact hCaptcha at all. Web3Forms rejects submissions without a valid token
+     * once hCaptcha is enabled in its dashboard.
+     */
+    function initCaptcha(container) {
+        if (!container) return null;
+
+        const SCRIPT_URL = 'https://js.hcaptcha.com/1/api.js?render=explicit&recaptchacompat=off&hl=fr&onload=onHCaptchaLoad';
+        const NORMAL_WIDTH = 303; // width of the "normal" widget, in px
+        let widgetId = null;
+        let requested = false;
+
+        window.onHCaptchaLoad = () => {
+            widgetId = window.hcaptcha.render(container, {
+                sitekey: container.dataset.sitekey,
+                theme: 'dark',
+                size: container.clientWidth < NORMAL_WIDTH ? 'compact' : 'normal',
+            });
+        };
+
+        function load() {
+            if (requested) return;
+            requested = true;
+            const script = document.createElement('script');
+            script.src = SCRIPT_URL;
+            script.async = true;
+            document.head.append(script);
+        }
+
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                if (!entries.some((entry) => entry.isIntersecting)) return;
+                observer.disconnect();
+                load();
+            }, { rootMargin: '400px 0px' });
+            observer.observe(form);
+        } else {
+            load();
+        }
+        // A visitor who jumps straight to a field (e.g. via the "#contact" link) also triggers it
+        form.addEventListener('focusin', load, { once: true });
+
+        return {
+            isReady: () => widgetId !== null,
+            getToken: () => (widgetId !== null ? window.hcaptcha.getResponse(widgetId) : ''),
+            reset: () => {
+                if (widgetId !== null) window.hcaptcha.reset(widgetId);
+            },
+        };
+    }
 })();

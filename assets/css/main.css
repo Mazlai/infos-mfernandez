@@ -1354,6 +1354,12 @@ textarea.form-input {
     display: none;
 }
 
+/* Reserves the widget height (normal size) to avoid a layout shift when it loads */
+.form-captcha {
+    min-height: 78px;
+    margin-top: var(--space-5);
+}
+
 .form-actions {
     display: flex;
     flex-wrap: wrap;

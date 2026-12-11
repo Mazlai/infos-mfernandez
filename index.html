@@ -4,7 +4,7 @@
     <head>
         <meta charset="UTF-8">
         <!-- GitHub Pages cannot send HTTP headers: the security policy is declared here instead -->
-        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://kit.fontawesome.com https://ka-f.fontawesome.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://ka-f.fontawesome.com; font-src 'self' https://fonts.gstatic.com https://ka-f.fontawesome.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com https://ka-f.fontawesome.com; form-action https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://kit.fontawesome.com https://ka-f.fontawesome.com https://hcaptcha.com https://*.hcaptcha.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://ka-f.fontawesome.com https://hcaptcha.com https://*.hcaptcha.com; font-src 'self' https://fonts.gstatic.com https://ka-f.fontawesome.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com https://ka-f.fontawesome.com https://hcaptcha.com https://*.hcaptcha.com; frame-src https://hcaptcha.com https://*.hcaptcha.com; form-action https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
         <meta name="referrer" content="strict-origin-when-cross-origin">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Mickael FERNANDEZ — Portfolio développeur web</title>
@@ -680,7 +680,7 @@
 
                         <!-- Sent through Web3Forms. The access key is public by design: it can only deliver to the inbox it was issued for. -->
                         <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
-                            <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+                            <input type="hidden" name="access_key" value="8a5691d4-9ecb-42b5-a7dd-59e2998c29a8">
                             <input type="hidden" name="from_name" value="Portfolio Mickael FERNANDEZ">
                             <input type="checkbox" name="botcheck" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
 
@@ -705,6 +705,9 @@
                                     <textarea id="contact-message" name="message" class="form-input" placeholder="Votre message" required maxlength="2000"></textarea>
                                 </div>
                             </div>
+
+                            <!-- Anti-spam check, rendered by main.js when the form comes into view. Public site key provided by Web3Forms for free plans. -->
+                            <div class="form-captcha" data-sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2"></div>
 
                             <div class="form-actions">
                                 <button type="submit" class="btn-primary">
