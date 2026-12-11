@@ -1,0 +1,224 @@
+/*
+ * Main script, loaded with `defer`: the DOM is ready when it runs.
+ * Every module checks for its own elements, so the file is shared by all pages.
+ */
+
+/*---| Contact e-mail |---*/
+// The address is stored reversed and rebuilt at runtime, so it never appears in plain text
+// in the HTML or in the repository. This stops address-harvesting bots, not a human reading the code.
+const CONTACT_EMAIL = ['moc.liamg', '00313zednanref.leakcim']
+    .map((part) => [...part].reverse().join(''))
+    .reverse()
+    .join('@');
+
+(function initEmailSlots() {
+    document.querySelectorAll('[data-email-slot]').forEach((slot) => {
+        const link = document.createElement('a');
+        link.className = 'email-link';
+        link.href = `mailto:${CONTACT_EMAIL}`;
+        link.textContent = CONTACT_EMAIL;
+        slot.replaceChildren(link);
+    });
+})();
+
+/*---| Mobile menu |---*/
+(function initMobileMenu() {
+    const header = document.querySelector('.site-header');
+    const openBtn = document.querySelector('.menu-toggle');
+    if (!header || !openBtn) return;
+
+    const closeBtn = header.querySelector('.menu-close');
+    const mobileQuery = window.matchMedia('(max-width: 960px)');
+
+    function setOpen(open) {
+        header.classList.toggle('is-open', open);
+        openBtn.setAttribute('aria-expanded', String(open));
+    }
+
+    openBtn.addEventListener('click', () => {
+        setOpen(true);
+        if (closeBtn) closeBtn.focus();
+    });
+
+    if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+            setOpen(false);
+            openBtn.focus();
+        });
+    }
+
+    // Choosing a link closes the menu
+    header.querySelectorAll('.site-header__panel a').forEach((link) => {
+        link.addEventListener('click', () => {
+            if (mobileQuery.matches) setOpen(false);
+        });
+    });
+
+    // Click on the dimmed backdrop (header pseudo-element) or Escape key
+    header.addEventListener('click', (event) => {
+        if (event.target === header && header.classList.contains('is-open')) setOpen(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && header.classList.contains('is-open')) {
+            setOpen(false);
+            openBtn.focus();
+        }
+    });
+
+    mobileQuery.addEventListener('change', () => setOpen(false));
+})();
+
+/*---| Scroll reveal |---*/
+(function initReveal() {
+    const items = document.querySelectorAll('.reveal');
+    if (!items.length) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('is-visible'));
+        return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            el.classList.add('is-visible');
+            observer.unobserve(el);
+            // Once revealed, the element gets its own transitions back (hover, etc.)
+            el.addEventListener('transitionend', () => el.classList.remove('reveal', 'is-visible'), { once: true });
+        });
+    }, { rootMargin: '0px 0px -12% 0px' });
+
+    items.forEach((el) => observer.observe(el));
+})();
+
+/*---| Main projects carousel |---*/
+(function initCarousel() {
+    const track = document.querySelector('.project-carousel__track');
+    if (!track) return;
+
+    const slides = track.querySelectorAll('.project-slide');
+    const dots = document.querySelectorAll('.carousel-dot');
+    const prevBtn = document.querySelector('.carousel-arrow--prev');
+    const nextBtn = document.querySelector('.carousel-arrow--next');
+    let currentIndex = 0;
+
+    function update() {
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+        slides.forEach((slide, index) => {
+            const active = index === currentIndex;
+            slide.classList.toggle('is-active', active);
+            // Links in hidden slides must not be reachable with the keyboard
+            slide.inert = !active;
+        });
+
+        dots.forEach((dot, index) => {
+            const active = index === currentIndex;
+            dot.classList.toggle('is-active', active);
+            if (active) dot.setAttribute('aria-current', 'true');
+            else dot.removeAttribute('aria-current');
+        });
+    }
+
+    function goTo(index) {
+        currentIndex = (index + slides.length) % slides.length;
+        update();
+    }
+
+    nextBtn.addEventListener('click', () => goTo(currentIndex + 1));
+    prevBtn.addEventListener('click', () => goTo(currentIndex - 1));
+    dots.forEach((dot, index) => dot.addEventListener('click', () => goTo(index)));
+
+    // Touch navigation (swipe)
+    let touchStartX = 0;
+    track.addEventListener('touchstart', (event) => {
+        touchStartX = event.changedTouches[0].screenX;
+    }, { passive: true });
+
+    track.addEventListener('touchend', (event) => {
+        const delta = event.changedTouches[0].screenX - touchStartX;
+        if (delta < -50) goTo(currentIndex + 1);
+        if (delta > 50) goTo(currentIndex - 1);
+    });
+
+    update();
+})();
+
+/*---| Other projects timeline: open / close the cards |---*/
+(function initTimeline() {
+    document.querySelectorAll('.timeline__toggle[aria-controls]').forEach((button) => {
+        const card = document.getElementById(button.getAttribute('aria-controls'));
+        if (!card) return;
+
+        button.addEventListener('click', () => {
+            const open = card.classList.toggle('is-open');
+            button.setAttribute('aria-expanded', String(open));
+        });
+    });
+})();
+
+/*---| Links that pre-fill the contact subject (e.g. "Demande de CV") |---*/
+(function initSubjectPrefill() {
+    const subject = document.getElementById('contact-subject');
+    if (!subject) return;
+
+    document.querySelectorAll('[data-prefill-subject]').forEach((link) => {
+        link.addEventListener('click', () => {
+            if (!subject.value) subject.value = link.dataset.prefillSubject;
+        });
+    });
+})();
+
+/*---| Contact form (Web3Forms) |---*/
+(function initContactForm() {
+    const form = document.getElementById('contact-form');
+    if (!form) return;
+
+    const status = form.querySelector('.form-status');
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const accessKey = form.querySelector('input[name="access_key"]');
+
+    function setStatus(message, type) {
+        status.textContent = message;
+        status.className = 'form-status' + (type ? ` is-${type}` : '');
+    }
+
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        const data = Object.fromEntries(new FormData(form));
+        if (data.botcheck) return; // honeypot filled in: sent by a bot
+
+        // Until the Web3Forms key is set, fall back to the visitor's mail client
+        if (!accessKey || !accessKey.value || accessKey.value.startsWith('YOUR_')) {
+            const body = `${data.message}\n\n${data.name} (${data.email})`;
+            window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(body)}`;
+            return;
+        }
+
+        data.subject = `[Portfolio] ${data.subject}`;
+        submitBtn.disabled = true;
+        setStatus('Envoi en cours…');
+
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                body: JSON.stringify(data),
+            });
+            const result = await response.json();
+
+            if (!response.ok || !result.success) throw new Error(result.message);
+
+            form.reset();
+            setStatus('Merci, votre message a bien été envoyé.', 'success');
+        } catch (error) {
+            setStatus(`L'envoi a échoué. Vous pouvez m'écrire directement à ${CONTACT_EMAIL}.`, 'error');
+        } finally {
+            submitBtn.disabled = false;
+        }
+    });
+})();

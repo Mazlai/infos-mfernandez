@@ -1,0 +1,13 @@
+# Local editor settings
+.vscode/
+.idea/
+*.code-workspace
+
+# Secrets and local environment
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

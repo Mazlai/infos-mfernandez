@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+    <head>
+        <meta charset="UTF-8">
+        <!-- GitHub Pages cannot send HTTP headers: the security policy is declared here instead -->
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://kit.fontawesome.com https://ka-f.fontawesome.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://ka-f.fontawesome.com; font-src 'self' https://fonts.gstatic.com https://ka-f.fontawesome.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com https://ka-f.fontawesome.com; form-action https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+        <meta name="referrer" content="strict-origin-when-cross-origin">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Mickael FERNANDEZ — Portfolio développeur web</title>
+        <meta name="description" content="Portfolio de Mickael FERNANDEZ, développeur web : parcours, compétences, projets et contact.">
+        <meta name="theme-color" content="#0b0b0c">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="mobile-web-app-capable" content="yes">
+        <link rel="icon" href="assets/images/favicon.ico">
+
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:ital,wght@0,500;0,600;0,700;1,300&display=swap">
+
+        <!-- Styles -->
+        <link rel="stylesheet" href="assets/css/main.css">
+
+        <!-- Scripts -->
+        <script src="https://kit.fontawesome.com/1f1ef13669.js" crossorigin="anonymous"></script>
+        <script src="assets/js/main.js" defer></script>
+    </head>
+
+    <body>
+
+        <header class="site-header">
+            <div class="site-header__panel" id="site-menu">
+                <div class="site-header__panel-top">
+                    <button type="button" class="menu-close" aria-label="Fermer le menu"></button>
+                </div>
+                <a class="brand" href="#home" aria-label="Mickael FERNANDEZ, retour à l'accueil">
+                    <span class="brand__first">MICKAEL</span>
+                    <span class="brand__last">FERNANDEZ</span>
+                </a>
+                <nav class="main-nav" aria-label="Navigation principale">
+                    <a class="main-nav__link" href="#home">Accueil</a>
+                    <a class="main-nav__link" href="#about">CV / À propos</a>
+                    <a class="main-nav__link" href="#skills">Compétences</a>
+                    <a class="main-nav__link" href="#projects">Projets</a>
+                </nav>
+                <div class="site-header__cta">
+                    <a class="btn-primary site-header__cta-btn" href="#contact">Me contacter</a>
+                </div>
+            </div>
+            <button type="button" class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-menu">
+                <span class="burger" aria-hidden="true"></span>
+            </button>
+            <div class="site-header__planet"><img src="assets/images/planet.png" alt=""></div>
+        </header>
+
+        <main class="site-main">
+
+            <!-- Home -->
+            <section class="hero" id="home">
+
+                <div class="hero__stars" aria-hidden="true"></div>
+
+                <div class="hero__inner">
+                    <div class="hero__layout">
+
+                        <div class="hero__content">
+                            <h1 class="hero__title">Bienvenue sur le site personnel de Mickael FERNANDEZ</h1>
+                            <hr class="hero__divider">
+                            <p class="hero__lead">Vous trouverez des informations sur ma personnalité telles que mon CV, mon projet professionnel ou encore mes centres d'intérêts.</p>
+
+                            <div class="hero__actions">
+                                <a class="btn-primary" href="#about">En savoir plus</a>
+                            </div>
+
+                            <div class="social-links">
+                                <a class="social-links__item" href="https://www.linkedin.com/in/mickael-fernandez-mf/" aria-label="LinkedIn">
+                                    <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                                </a>
+                                <a class="social-links__item" href="https://www.instagram.com/mf.mazlai/?hl=fr" aria-label="Instagram">
+                                    <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                                </a>
+                                <a class="social-links__item" href="https://github.com/Mazlai" aria-label="GitHub">
+                                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="hero__visual">
+                            <img class="hero__planet" src="assets/images/planet.png" alt="Illustration d'une planète et d'un astronaute">
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- About -->
+            <section class="section" id="about">
+
+                <div class="section__inner">
+
+                    <div class="section-head reveal">
+                        <p class="section-head__eyebrow"><span class="section-head__index">01</span> À propos</p>
+                        <h2 class="section-head__title">Mon CV</h2>
+                    </div>
+
+                    <div class="text-card reveal">
+                        <p>Pour me présenter, je suis <span class="highlight">Mickael FERNANDEZ</span>, j’ai <span class="highlight">22 ans</span> et je réalise un <span class="highlight">Mastère - Expert en développement web</span> à Toulouse Ynov Campus.</p>
+                        <p>Étant intéressé par le fonctionnement et la réalisation du codage dans le <span class="highlight">développement web</span>, aussi bien en <span class="highlight">front-end</span> qu'en <span class="highlight">back-end</span>, cela se révèle être une passion que j’éprouve particulièrement. Pour plus d’informations ou pour recevoir mon CV, je vous invite à me <a class="text-link" href="#contact">contacter</a>.</p>
+                        <div class="text-card__actions">
+                            <a class="btn-primary" href="#contact" data-prefill-subject="Demande de CV">
+                                <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+                                Demander mon CV
+                            </a>
+                        </div>
+                    </div>
+
+                    <h3 class="section__subtitle reveal">Mon projet professionnel</h3>
+
+                    <div class="education-path reveal">
+                        <a class="education-card" href="https://deodat.mon-ent-occitanie.fr/">
+                            <span class="education-card__logo">
+                                <img src="assets/images/education/deodat-logo.jpg" alt="Logo du lycée Déodat de Séverac" loading="lazy">
+                            </span>
+                            <div>
+                                <h4 class="education-card__title">Baccalauréat Général - Maths &amp; NSI</h4>
+                                <p class="education-card__meta">Option Maths Expertes</p>
+                                <p class="education-card__meta">Lycée Déodat de Séverac • 2018 - 2021 | Toulouse • 31300</p>
+                                <p class="education-card__result">Admis avec mention très bien</p>
+                            </div>
+                        </a>
+
+                        <div class="education-path__connector" aria-hidden="true">
+                            <i class="fa-solid fa-arrow-right-long education-path__arrow--horizontal"></i>
+                            <i class="fa-solid fa-arrow-down-long education-path__arrow--vertical"></i>
+                        </div>
+
+                        <a class="education-card" href="https://www.iut-blagnac.fr/fr/">
+                            <span class="education-card__logo">
+                                <img src="assets/images/education/iut-logo.png" alt="Logo de l'IUT de Blagnac" loading="lazy">
+                            </span>
+                            <div>
+                                <h4 class="education-card__title">BUT Informatique - Réalisation d'applications (BAC+3)</h4>
+                                <p class="education-card__meta">IUT de Blagnac • 2021 - 2024 | Blagnac • 31700</p>
+                                <p class="education-card__result">Obtention en parcours initial</p>
+                            </div>
+                        </a>
+
+                        <div class="education-path__connector" aria-hidden="true">
+                            <i class="fa-solid fa-arrow-right-long education-path__arrow--horizontal"></i>
+                            <i class="fa-solid fa-arrow-down-long education-path__arrow--vertical"></i>
+                        </div>
+
+                        <a class="education-card" href="https://www.ynov.com/campus/toulouse">
+                            <span class="education-card__logo">
+                                <img src="assets/images/education/ynov-logo.jpg" alt="Logo d'Ynov Campus" loading="lazy">
+                            </span>
+                            <div>
+                                <h4 class="education-card__title">Mastère - Expert en développement web (BAC+5)</h4>
+                                <p class="education-card__meta">Ynov Campus • 2024 - 2026 | Toulouse • 31000</p>
+                                <p class="education-card__result">Parcours alternance et en cours d'obtention</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="text-card reveal">
+                        <p>Doté d'un <span class="highlight">BAC+3</span> avec des connaissances et compétences solides dans le domaine du <span class="highlight">développement web</span>, j’aurai pour ambition de devenir <span class="highlight">développeur web full-stack</span> de sites internet et d'applications dans une entreprise renommée et vigilante au <span class="highlight">développement durable</span>.</p>
+                        <p>C'est pourquoi l'opportunité de suivre un <span class="highlight">Mastère en Développement Web</span> chez Ynov Campus revêt une importance capitale pour moi. Elle me permettra non seulement de consolider mes acquis, mais surtout de continuer à évoluer dans ce secteur, le transformant ainsi en une <span class="highlight">véritable expertise</span>.</p>
+                    </div>
+
+                    <h3 class="section__subtitle reveal">Mes centres d'intérêt</h3>
+
+                    <div class="text-card reveal">
+                        <p>J’éprouve une grande passion pour les <span class="highlight">jeux-vidéos</span> (FPS, Aventure...) car il s’agit de mon passe-temps préféré. J’aime également regarder du sport tels que le <span class="highlight">rugby</span> (Stade Toulousain), le <span class="highlight">tennis</span> ou bien encore la <span class="highlight">F1</span> et depuis peu, la conduite s'avère être un plaisir quotidien.</p>
+                        <p>Dans le domaine professionnel, c’est l’<span class="highlight">informatique</span> qui constitue mon centre d’intérêt principal puisque j’aime imaginer, concevoir et réaliser de nouvelles choses. Pour cela, je me lance dans de <span class="highlight">nouveaux projets</span> pour approfondir mon expérience sur certaines technologies mais également en découvrir, tout en faisant preuve d'<span class="highlight">autodidactisme</span>.</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Skills -->
+            <section class="section" id="skills">
+
+                <div class="section__inner">
+
+                    <div class="section-head reveal">
+                        <p class="section-head__eyebrow"><span class="section-head__index">02</span> Compétences</p>
+                        <h2 class="section-head__title">Mes compétences techniques et humaines</h2>
+                    </div>
+
+                    <div class="skills-grid">
+                        <div class="skill-card tone-develop reveal">
+                            <div class="skill-card__header">
+                                <span class="skill-card__icon"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></span>
+                                <h3 class="skill-card__title">Développer une application</h3>
+                            </div>
+                            <p class="skill-card__text">Élaborer, faire évoluer et maintenir en conditions opérationnelles une application informatique en mêlant front-end et back-end.</p>
+                        </div>
+                        <div class="skill-card tone-optimize reveal">
+                            <div class="skill-card__header">
+                                <span class="skill-card__icon"><i class="fa-solid fa-gears" aria-hidden="true"></i></span>
+                                <h3 class="skill-card__title">Optimiser des applications</h3>
+                            </div>
+                            <p class="skill-card__text">Améliorer les performances des programmes, limiter l'impact environnemental et mettre en place des applications informatiques adaptées et efficaces.</p>
+                        </div>
+                        <div class="skill-card tone-admin reveal">
+                            <div class="skill-card__header">
+                                <span class="skill-card__icon"><i class="fa-solid fa-terminal" aria-hidden="true"></i></span>
+                                <h3 class="skill-card__title">Administrer des systèmes informatiques communicants complexes</h3>
+                            </div>
+                            <p class="skill-card__text">Déployer une nouvelle architecture technique ou améliorer une infrastructure existante tout en sécurisant les applications et les services.</p>
+                        </div>
+                        <div class="skill-card tone-data reveal">
+                            <div class="skill-card__header">
+                                <span class="skill-card__icon"><i class="fa-solid fa-database" aria-hidden="true"></i></span>
+                                <h3 class="skill-card__title">Gérer des données de l'information</h3>
+                            </div>
+                            <p class="skill-card__text">Concevoir et optimiser une base de données, mêlant sécurité, exploitation et intégrité des données.</p>
+                        </div>
+                        <div class="skill-card tone-project reveal">
+                            <div class="skill-card__header">
+                                <span class="skill-card__icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span>
+                                <h3 class="skill-card__title">Conduire un projet</h3>
+                            </div>
+                            <p class="skill-card__text">Lancer un projet, piloter son maintien en condition opérationnelle et faire évoluer un système d'information.</p>
+                        </div>
+                        <div class="skill-card tone-team reveal">
+                            <div class="skill-card__header">
+                                <span class="skill-card__icon"><i class="fa-solid fa-people-arrows" aria-hidden="true"></i></span>
+                                <h3 class="skill-card__title">Travailler dans une équipe</h3>
+                            </div>
+                            <p class="skill-card__text">Élaborer, gérer et transmettre de l'information ainsi qu'organiser son travail en relation avec celui de son équipe.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Projects -->
+            <section class="section" id="projects">
+
+                <div class="section__inner">
+
+                    <div class="section-head reveal">
+                        <p class="section-head__eyebrow"><span class="section-head__index">03</span> Projets</p>
+                        <h2 class="section-head__title">Mes principaux projets</h2>
+                    </div>
+
+                    <div class="text-card reveal">
+                        <p>Ci-dessous, vous découvrirez un récapitulatif des <span class="highlight">principaux projets</span> que j'ai concrétisés au cours de mon <span class="highlight">parcours académique</span>, tant <span class="highlight">professionnel</span> qu'<span class="highlight">éducationnel</span>.</p>
+                    </div>
+
+                    <!-- Main projects carousel -->
+                    <div class="project-carousel reveal" aria-roledescription="carrousel" aria-label="Principaux projets">
+
+                        <div class="project-carousel__track">
+                            <!-- Project 1: RSSB -->
+                            <div class="project-slide is-active" aria-roledescription="diapositive" aria-label="1 sur 3">
+                                <div class="project-card">
+                                    <div class="project-card__media">
+                                        <img src="assets/images/projects/rssb-logo.png" alt="Logo du Réseau Social Solidaire de Blagnac">
+                                    </div>
+                                    <div class="project-card__body">
+                                        <div class="project-card__header">
+                                            <span class="badge badge--accent">Stage</span>
+                                            <h3 class="project-card__title">RSSB <span class="project-card__type">• Site web</span></h3>
+                                        </div>
+
+                                        <div>
+                                            <p class="project-card__objective"><strong>Objectif :</strong> Création et refonte d'un site web dynamique facilitant des démarches répétitives et contraignantes (temps de bénévolat, gestion des activités etc.).</p>
+                                            <p class="project-card__learnings-title"><strong>Apprentissages :</strong></p>
+                                            <ul class="learning-list">
+                                                <li class="learning-list__item tone-develop">Appliquer des principes d'accessibilité et d'ergonomie</li>
+                                                <li class="learning-list__item tone-data">Optimiser les modèles de données de l'association</li>
+                                                <li class="learning-list__item tone-project">Formaliser les besoins et les contraintes du client</li>
+                                                <li class="learning-list__item tone-team">Rendre compte de son activité professionnelle</li>
+                                            </ul>
+                                        </div>
+
+                                        <div class="project-card__links">
+                                            <a class="btn-secondary" href="https://github.com/Mazlai/RSSB">
+                                                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                                GitHub
+                                            </a>
+                                            <a class="btn-secondary" href="https://reseausocialsolidaireblagnac.org/">
+                                                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                                Accès au site web
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Project 2: Art'i'Chaud•e -->
+                            <div class="project-slide" aria-roledescription="diapositive" aria-label="2 sur 3">
+                                <div class="project-card">
+                                    <div class="project-card__media">
+                                        <img src="assets/images/projects/artichaude.webp" alt="Logo Art'i'Chaud•e">
+                                    </div>
+                                    <div class="project-card__body">
+                                        <div class="project-card__header">
+                                            <span class="badge">Projet</span>
+                                            <h3 class="project-card__title">Art'i'Chaud•e <span class="project-card__type">• Site web &amp; application Java/Python</span></h3>
+                                        </div>
+
+                                        <div>
+                                            <p class="project-card__objective"><strong>Objectif :</strong> Mise en place d'un site internet de commerce en ligne d'oeuvres d'art digitales et création d'une application permettant le paramétrage de données associées à un entrepôt (alertes, capteurs).</p>
+                                            <p class="project-card__learnings-title"><strong>Apprentissages :</strong></p>
+                                            <ul class="learning-list">
+                                                <li class="learning-list__item tone-admin">Concevoir des applications communicantes</li>
+                                                <li class="learning-list__item tone-data">Assurer la sécurité des données (intégrité)</li>
+                                                <li class="learning-list__item tone-project">Définir une démarche de suivi de projet</li>
+                                                <li class="learning-list__item tone-team">Savoir travailler dans une équipe informatique</li>
+                                            </ul>
+                                        </div>
+
+                                        <div class="project-card__links">
+                                            <a class="btn-secondary" href="https://github.com/Mazlai/SAE3.01">
+                                                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                                GitHub
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Project 3: DailyBank -->
+                            <div class="project-slide" aria-roledescription="diapositive" aria-label="3 sur 3">
+                                <div class="project-card">
+                                    <div class="project-card__media">
+                                        <img src="assets/images/projects/dailybank.png" alt="Logo DailyBank">
+                                    </div>
+                                    <div class="project-card__body">
+                                        <div class="project-card__header">
+                                            <span class="badge">Projet</span>
+                                            <h3 class="project-card__title">DailyBank <span class="project-card__type">• Application Java</span></h3>
+                                        </div>
+
+                                        <div>
+                                            <p class="project-card__objective"><strong>Objectif :</strong> Réalisation d'une application de gestion de comptes bancaires de dépôt pour des clients déjà créés, avec pour fonctionnalités de pouvoir débiter, créditer ou réaliser un virement.</p>
+                                            <p class="project-card__learnings-title"><strong>Apprentissages :</strong></p>
+                                            <ul class="learning-list">
+                                                <li class="learning-list__item tone-develop">Développer des interfaces utilisateurs</li>
+                                                <li class="learning-list__item tone-develop">Implémenter des conceptions simples</li>
+                                                <li class="learning-list__item tone-project">Formaliser les besoins du client</li>
+                                                <li class="learning-list__item tone-project">Définir une démarche de suivi de projet</li>
+                                            </ul>
+                                        </div>
+
+                                        <div class="project-card__links">
+                                            <a class="btn-secondary" href="https://github.com/Mazlai/SAE2.01-2.05">
+                                                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                                GitHub
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Controls: dots + arrows -->
+                        <div class="carousel-controls">
+                            <div class="carousel-dots">
+                                <button type="button" class="carousel-dot is-active" aria-label="Afficher le projet RSSB"></button>
+                                <button type="button" class="carousel-dot" aria-label="Afficher le projet Art'i'Chaud•e"></button>
+                                <button type="button" class="carousel-dot" aria-label="Afficher le projet DailyBank"></button>
+                            </div>
+                            <div class="carousel-nav">
+                                <button type="button" class="carousel-arrow carousel-arrow--prev" aria-label="Projet précédent">
+                                    <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                                </button>
+                                <button type="button" class="carousel-arrow carousel-arrow--next" aria-label="Projet suivant">
+                                    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="section__subtitle reveal">Mes autres projets</h3>
+                    <p class="timeline-hint reveal">Cliquez sur une pastille pour afficher le détail d'un projet.</p>
+
+                    <!-- Other projects, newest first -->
+                    <div class="timeline reveal">
+
+                        <div class="timeline__entry tone-develop">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-1" aria-label="Afficher le projet : réalisation d'une application réelle avec un client réel"></button>
+                            <div class="timeline__card" id="project-1">
+                                <h4 class="timeline__title"><span class="timeline__skill">Développer</span>Réalisation d'une application réelle avec un client réel, en équipe</h4>
+                                <div class="timeline__meta">
+                                    <span><i class="fa-solid fa-certificate" aria-hidden="true"></i>Récent</span>
+                                    <span><i class="fa-regular fa-calendar" aria-hidden="true"></i>Sept. - Déc. 2023</span>
+                                </div>
+                                <p><strong>Objectif :</strong> Réaliser un back-office permettant à l'administrateur du site de modifier ses données sans avoir à modifier le code source.</p>
+                                <p><strong>Apprentissages :</strong><br>
+                                    <span class="bullet tone-develop">•</span> Faire évoluer une application existante.<br>
+                                    <span class="bullet tone-optimize">•</span> Profiler, analyser et justifier le comportement d'un code existant.<br>
+                                    <span class="bullet tone-team">•</span> Organiser et partager une veille technologique et informationnelle.
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE-S5-Slave-Narratives">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                    <a class="btn-secondary" href="http://saes5.chaounne.xyz/">
+                                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                        Accès au site web
+                                    </a>
+                                </div>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><img src="assets/images/technologies/html5.png" alt="" loading="lazy"> HTML5</li>
+                                    <li class="tech-list__item"><img src="assets/images/technologies/css3.png" alt="" loading="lazy"> CSS3</li>
+                                    <li class="tech-list__item"><img src="assets/images/technologies/js.png" alt="" loading="lazy"> JavaScript</li>
+                                    <li class="tech-list__item"><img src="assets/images/technologies/mysql.png" alt="" loading="lazy"> MySQL</li>
+                                    <li class="tech-list__item"><img src="assets/images/technologies/codeigniter.png" alt="" loading="lazy"> CodeIgniter</li>
+                                    <li class="tech-list__item"><img src="assets/images/technologies/powershell.png" alt="" loading="lazy"> PowerShell</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="timeline__entry tone-data">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-2" aria-label="Afficher le projet : normalisation d'une base de données"></button>
+                            <div class="timeline__card" id="project-2">
+                                <h4 class="timeline__title"><span class="timeline__skill">Gérer les données</span>Normalisation d'une base de données</h4>
+                                <p><strong>Objectif :</strong> Écrire des tests PHP sur une base de données à normaliser sous la forme 3NF+.</p>
+                                <p><strong>Apprentissages :</strong><br>
+                                    <span class="bullet tone-develop">•</span> Vérifier et valider la qualité de l'application par les tests.<br>
+                                    <span class="bullet tone-data">•</span> Manipuler des données hétérogènes.<br>
+                                    <span class="bullet tone-data">•</span> Organiser la restitution de données à travers la programmation et la visualisation.
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE4.0">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                </div>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><img src="assets/images/technologies/php.png" alt="" loading="lazy"> PHP</li>
+                                    <li class="tech-list__item"><img src="assets/images/technologies/mysql.png" alt="" loading="lazy"> MySQL</li>
+                                </ul>
+                                <span class="timeline__date">21/03/2023</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline__entry tone-optimize">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-3" aria-label="Afficher le projet : comparaison d'approches algorithmiques poussées"></button>
+                            <div class="timeline__card" id="project-3">
+                                <h4 class="timeline__title"><span class="timeline__skill">Optimiser</span>Comparaison d'approches algorithmiques poussées</h4>
+                                <p><strong>Objectif :</strong> Approfondir la réflexion sur l'approche algorithmique en évaluant des solutions diverses selon des critères de comparaison.</p>
+                                <p><strong>Apprentissage :</strong><br>
+                                    <span class="bullet tone-optimize">•</span> Analyser un problème avec méthode (structure de données, découpage en éléments algorithmiques simples, etc.).
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE2.02">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                </div>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><img src="assets/images/technologies/java.png" alt="" loading="lazy"> Java</li>
+                                    <li class="tech-list__item"><img src="assets/images/technologies/python.png" alt="" loading="lazy"> Python</li>
+                                    <li class="tech-list__item"><img src="assets/images/technologies/c.png" alt="" loading="lazy"> C</li>
+                                </ul>
+                                <span class="timeline__date">17/06/2022</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline__entry tone-team">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-4" aria-label="Afficher le projet : organisation d'un travail en équipe"></button>
+                            <div class="timeline__card" id="project-4">
+                                <h4 class="timeline__title"><span class="timeline__skill">Travailler en équipe</span>Organisation d'un travail en équipe</h4>
+                                <p><strong>Objectif :</strong> Présenter un bilan de projet ainsi que les stratégies mises en oeuvre pour un travail d'équipe efficace.</p>
+                                <p><strong>Apprentissage :</strong><br>
+                                    <span class="bullet tone-team">•</span> Acquérir les compétences interpersonnelles pour travailler en équipe.
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE2.06">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                </div>
+                                <span class="timeline__date">13/06/2022</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline__entry tone-data">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-5" aria-label="Afficher le projet : exploitation d'une base de données"></button>
+                            <div class="timeline__card" id="project-5">
+                                <h4 class="timeline__title"><span class="timeline__skill">Gérer les données</span>Exploitation d'une base de données</h4>
+                                <p><strong>Objectif :</strong> Analyser une base de données déjà existante et en implémenter une version conforme et efficace.</p>
+                                <p><strong>Apprentissage :</strong><br>
+                                    <span class="bullet tone-data">•</span> Visualiser des données et interroger une base de données relationnelle en requêtes directes.
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE2.04">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                </div>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><img src="assets/images/technologies/oracle.png" alt="" loading="lazy"> Oracle SQL</li>
+                                    <li class="tech-list__item"><img src="assets/images/technologies/windesign.png" alt="" loading="lazy"> Win'Design</li>
+                                    <li class="tech-list__item"><img src="assets/images/technologies/python.png" alt="" loading="lazy"> Python</li>
+                                </ul>
+                                <span class="timeline__date">05/06/2022</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline__entry tone-admin">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-6" aria-label="Afficher le projet : installation d'un service réseau"></button>
+                            <div class="timeline__card" id="project-6">
+                                <h4 class="timeline__title"><span class="timeline__skill">Administrer</span>Installation d'un service réseau</h4>
+                                <p><strong>Objectif :</strong> Paramétrer et installer un serveur Apache pour le site web précédemment réalisé <a class="text-link" href="https://mazlai.github.io/SAE1.06/pages/index.html">ci-joint</a>.</p>
+                                <p><strong>Apprentissage :</strong><br>
+                                    <span class="bullet tone-admin">•</span> Installer et configurer un système d'exploitation et des outils de développement.
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE2.03">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                </div>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><img src="assets/images/technologies/unix.png" alt="" loading="lazy"> UNIX</li>
+                                    <li class="tech-list__item"><img src="assets/images/technologies/apache.svg" alt="" loading="lazy"> Apache</li>
+                                </ul>
+                                <span class="timeline__date">22/04/2022</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline__entry tone-admin">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-7" aria-label="Afficher le projet : installation d'un poste pour le développement"></button>
+                            <div class="timeline__card" id="project-7">
+                                <h4 class="timeline__title"><span class="timeline__skill">Administrer</span>Installation d'un poste pour le développement</h4>
+                                <p><strong>Objectif :</strong> Expérimenter les missions d'installation du poste de travail.</p>
+                                <p><strong>Apprentissage :</strong><br>
+                                    <span class="bullet tone-admin">•</span> Identifier les différents composants (matériels et logiciels) d'un service réseau.
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE1.03">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                </div>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><img src="assets/images/technologies/virtualbox.png" alt="" loading="lazy"> VirtualBox</li>
+                                </ul>
+                                <span class="timeline__date">15/03/2022</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline__entry tone-data">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-8" aria-label="Afficher le projet : création d'une base de données"></button>
+                            <div class="timeline__card" id="project-8">
+                                <h4 class="timeline__title"><span class="timeline__skill">Gérer les données</span>Création d'une base de données</h4>
+                                <p><strong>Objectif :</strong> Concevoir une base de données pour les données recueillies et vérifier leur conformité.</p>
+                                <p><strong>Apprentissage :</strong><br>
+                                    <span class="bullet tone-data">•</span> Concevoir, mettre à jour et interroger une base de données relationnelle à partir d'un cahier des charges.
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE1.04">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                </div>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><img src="assets/images/technologies/windesign.png" alt="" loading="lazy"> Win'Design</li>
+                                    <li class="tech-list__item"><img src="assets/images/technologies/oracle.png" alt="" loading="lazy"> Oracle SQL</li>
+                                </ul>
+                                <span class="timeline__date">23/01/2022</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline__entry tone-optimize">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-9" aria-label="Afficher le projet : comparaison d'approches algorithmiques"></button>
+                            <div class="timeline__card" id="project-9">
+                                <h4 class="timeline__title"><span class="timeline__skill">Optimiser</span>Comparaison d'approches algorithmiques</h4>
+                                <p><strong>Objectif :</strong> Implémenter des algorithmes de recherche tout en étudiant la complexité de ces derniers.</p>
+                                <p><strong>Apprentissage :</strong><br>
+                                    <span class="bullet tone-optimize">•</span> Comparer des algorithmes pour des problèmes classiques (tris simple, recherche).
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE1.02">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                </div>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><img src="assets/images/technologies/java.png" alt="" loading="lazy"> Java</li>
+                                </ul>
+                                <span class="timeline__date">23/01/2022</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline__entry tone-team">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-10" aria-label="Afficher le projet : découverte d'un environnement économique et écologique"></button>
+                            <div class="timeline__card" id="project-10">
+                                <h4 class="timeline__title"><span class="timeline__skill">Travailler en équipe</span>Découverte d'un environnement économique et écologique</h4>
+                                <p><strong>Objectif :</strong> Développer un site web éco-conçu pour comparer les stratégies des organisations impliquées dans la GreenTech.</p>
+                                <p><strong>Apprentissage :</strong><br>
+                                    <span class="bullet tone-team">•</span> Appréhender l'écosystème numérique.
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE1.06">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                    <a class="btn-secondary" href="https://mazlai.github.io/SAE1.06/pages/index.html">
+                                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                        Accès au site web
+                                    </a>
+                                </div>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><img src="assets/images/technologies/html5.png" alt="" loading="lazy"> HTML5</li>
+                                    <li class="tech-list__item"><img src="assets/images/technologies/css3.png" alt="" loading="lazy"> CSS3</li>
+                                    <li class="tech-list__item"><img src="assets/images/technologies/js.png" alt="" loading="lazy"> JavaScript</li>
+                                </ul>
+                                <span class="timeline__date">14/12/2021</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline__entry tone-develop">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-11" aria-label="Afficher le projet : implémentation d'un besoin client"></button>
+                            <div class="timeline__card" id="project-11">
+                                <h4 class="timeline__title"><span class="timeline__skill">Développer</span>Implémentation d'un besoin client</h4>
+                                <p><strong>Objectif :</strong> Réaliser un programme Java permettant l'analyse d'une liste d'étudiants et d'en tirer au sort l'un d'entre-eux.</p>
+                                <p><strong>Apprentissage :</strong><br>
+                                    <span class="bullet tone-develop">•</span> Faire des essais et évaluer leurs résultats.
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE1.01">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                </div>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><img src="assets/images/technologies/java.png" alt="" loading="lazy"> Java</li>
+                                    <li class="tech-list__item"><img src="assets/images/technologies/javafx.png" alt="" loading="lazy"> JavaFX</li>
+                                </ul>
+                                <span class="timeline__date">30/10/2021</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline__entry tone-project">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-12" aria-label="Afficher le projet : recueil de besoins"></button>
+                            <div class="timeline__card" id="project-12">
+                                <h4 class="timeline__title"><span class="timeline__skill">Conduire un projet</span>Recueil de besoins</h4>
+                                <p><strong>Objectif :</strong> Chercher une organisation et savoir recueillir puis retransmettre le besoin du client pour un projet (application, produit, activité etc.) donné.</p>
+                                <p><strong>Apprentissage :</strong><br>
+                                    <span class="bullet tone-project">•</span> Appréhender les besoins du client.
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE1.05">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                </div>
+                                <span class="timeline__date">29/10/2021</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="legend reveal">
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                        <span><strong>Précision :</strong> l'ensemble des puces colorées font référence aux couleurs des compétences illustrées ci-dessus.</span>
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- Contact -->
+            <section class="section" id="contact">
+                <div class="section__inner section__inner--center">
+                    <div class="contact-card reveal">
+
+                        <div class="section-head">
+                            <p class="section-head__eyebrow"><span class="section-head__index">04</span> Contact</p>
+                            <h2 class="section-head__title">Contactez-moi</h2>
+                            <p class="contact-card__lead">Une question, une opportunité ou une demande de CV ? Écrivez-moi via ce formulaire.</p>
+                        </div>
+
+                        <!-- Sent through Web3Forms. The access key is public by design: it can only deliver to the inbox it was issued for. -->
+                        <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+                            <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+                            <input type="hidden" name="from_name" value="Portfolio Mickael FERNANDEZ">
+                            <input type="checkbox" name="botcheck" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                            <div class="form-grid">
+                                <div class="form-field">
+                                    <label for="contact-name">Nom</label>
+                                    <input id="contact-name" name="name" type="text" class="form-input" autocomplete="name" placeholder="Votre nom" required minlength="2" maxlength="100">
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="contact-email">Adresse e-mail</label>
+                                    <input id="contact-email" name="email" type="email" class="form-input" autocomplete="email" placeholder="vous@exemple.com" required maxlength="254">
+                                </div>
+
+                                <div class="form-field form-field--full">
+                                    <label for="contact-subject">Sujet</label>
+                                    <input id="contact-subject" name="subject" type="text" class="form-input" placeholder="L'objet de votre message" required minlength="2" maxlength="150">
+                                </div>
+
+                                <div class="form-field form-field--full">
+                                    <label for="contact-message">Message</label>
+                                    <textarea id="contact-message" name="message" class="form-input" placeholder="Votre message" required maxlength="2000"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary">
+                                    <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                                    Envoyer
+                                </button>
+                                <p class="form-status" role="status" aria-live="polite"></p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="site-footer">
+            <div class="site-footer__inner">
+                <a class="site-footer__link" href="legal-notice.html">Réalisé par Mickael FERNANDEZ - Mentions légales</a>
+            </div>
+        </footer>
+
+    </body>
+
+</html>
