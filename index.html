@@ -22,12 +22,20 @@
         <!-- Styles -->
         <link rel="stylesheet" href="assets/css/main.css">
 
-        <!-- Scripts -->
+        <!-- Scripts (deferred scripts run in this order) -->
         <script src="https://kit.fontawesome.com/1f1ef13669.js" crossorigin="anonymous"></script>
+        <script src="assets/vendor/gsap.min.js" defer></script>
+        <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+        <script src="assets/vendor/lenis.min.js" defer></script>
         <script src="assets/js/main.js" defer></script>
+        <script src="assets/js/motion.js" defer></script>
+        <script src="assets/js/background.js" defer></script>
     </head>
 
     <body>
+
+        <!-- Continuous background (stars, nebula, planet), drawn by assets/js/background.js -->
+        <canvas class="space-canvas" aria-hidden="true"></canvas>
 
         <header class="site-header">
             <div class="site-header__panel" id="site-menu">
@@ -59,21 +67,26 @@
             <!-- Home -->
             <section class="hero" id="home">
 
+                <!-- CSS star field, only shown when WebGL is unavailable -->
                 <div class="hero__stars" aria-hidden="true"></div>
 
                 <div class="hero__inner">
                     <div class="hero__layout">
 
                         <div class="hero__content">
-                            <h1 class="hero__title">Bienvenue sur le site personnel de Mickael FERNANDEZ</h1>
-                            <hr class="hero__divider">
-                            <p class="hero__lead">Vous trouverez des informations sur ma personnalité telles que mon CV, mon projet professionnel ou encore mes centres d'intérêts.</p>
+                            <h1 class="hero__title">
+                                <span class="hero__line"><span class="hero__first" data-intro="line">Mickael</span></span>
+                                <span class="hero__line"><span class="hero__last" data-intro="line">FERNANDEZ</span></span>
+                            </h1>
+                            <p class="hero__role" data-intro="fade">Développeur web full-stack</p>
+                            <p class="hero__lead" data-intro="fade">Je conçois des sites et des applications web, du front-end au back-end, avec une attention particulière à la performance, à l'accessibilité et à la sobriété numérique.</p>
 
-                            <div class="hero__actions">
-                                <a class="btn-primary" href="#about">En savoir plus</a>
+                            <div class="hero__actions" data-intro="fade">
+                                <a class="btn-primary" href="#projects">Voir mes projets</a>
+                                <a class="btn-secondary btn-secondary--lg" href="#contact">Me contacter</a>
                             </div>
 
-                            <div class="social-links">
+                            <div class="social-links" data-intro="fade">
                                 <a class="social-links__item" href="https://www.linkedin.com/in/mickael-fernandez-mf/" aria-label="LinkedIn">
                                     <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
                                 </a>
@@ -86,12 +99,15 @@
                             </div>
                         </div>
 
-                        <div class="hero__visual">
-                            <img class="hero__planet" src="assets/images/planet.png" alt="Illustration d'une planète et d'un astronaute">
+                        <!-- Reserves the planet's place: the WebGL planet is drawn here; the illustration is the fallback -->
+                        <div class="hero__visual" aria-hidden="true">
+                            <img class="hero__planet" src="assets/images/planet.png" alt="">
                         </div>
 
                     </div>
                 </div>
+
+                <a class="scroll-cue" href="#about" data-intro="fade" aria-label="Défiler vers la section À propos"><span aria-hidden="true"></span></a>
             </section>
 
             <!-- About -->
@@ -99,7 +115,7 @@
 
                 <div class="section__inner">
 
-                    <div class="section-head reveal">
+                    <div class="section-head">
                         <p class="section-head__eyebrow"><span class="section-head__index">01</span> À propos</p>
                         <h2 class="section-head__title">Mon CV</h2>
                     </div>
@@ -183,7 +199,7 @@
 
                 <div class="section__inner">
 
-                    <div class="section-head reveal">
+                    <div class="section-head">
                         <p class="section-head__eyebrow"><span class="section-head__index">02</span> Compétences</p>
                         <h2 class="section-head__title">Mes compétences techniques et humaines</h2>
                     </div>
@@ -241,7 +257,7 @@
 
                 <div class="section__inner">
 
-                    <div class="section-head reveal">
+                    <div class="section-head">
                         <p class="section-head__eyebrow"><span class="section-head__index">03</span> Projets</p>
                         <h2 class="section-head__title">Mes principaux projets</h2>
                     </div>

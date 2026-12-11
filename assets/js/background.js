@@ -1,0 +1,430 @@
+/*
+ * Continuous WebGL background: three parallax star layers, a faint nebula and a procedural planet,
+ * drawn by a single full-screen fragment shader (no library).
+ *
+ * The planet follows the hero's `.hero__visual` placeholder, so the CSS decides where it sits on
+ * every screen size. Without WebGL the page gets the `no-webgl` class and falls back to the CSS
+ * star field and the planet illustration.
+ */
+(function initSpaceBackground() {
+    const canvas = document.querySelector('.space-canvas');
+    if (!canvas) return;
+
+    const root = document.documentElement;
+    const planetSlot = document.querySelector('.hero__visual');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const gl = canvas.getContext('webgl', {
+        alpha: false,
+        antialias: false,
+        depth: false,
+        stencil: false,
+        powerPreference: 'low-power',
+    });
+
+    function fallback() {
+        root.classList.remove('has-webgl');
+        root.classList.add('no-webgl');
+        canvas.remove();
+    }
+
+    if (!gl) {
+        fallback();
+        return;
+    }
+
+    /*---| Shaders |---*/
+
+    const VERTEX_SHADER = `
+        attribute vec2 aPosition;
+        void main() {
+            gl_Position = vec4(aPosition, 0.0, 1.0);
+        }
+    `;
+
+    const FRAGMENT_SHADER = `
+        #ifdef GL_FRAGMENT_PRECISION_HIGH
+        precision highp float;
+        #else
+        precision mediump float;
+        #endif
+
+        uniform float uPixelRatio;  // drawing-buffer pixels per CSS pixel
+        uniform vec2 uViewport;     // canvas size, CSS px
+        uniform float uTime;        // seconds
+        uniform float uScroll;      // page scroll, CSS px (0 when motion is reduced)
+        uniform vec2 uPointer;      // smoothed pointer position, -1..1
+        uniform vec4 uPlanet;       // centre x, centre y, radius (buffer px, origin bottom-left), visibility 0..1
+        uniform float uPlanetLight; // brightness multiplier set by the CSS (dimmer on small screens)
+        uniform float uSpin;        // planet rotation, radians
+        uniform float uGlow;        // nebula intensity 0..1
+
+        const vec3 BG = vec3(0.043, 0.043, 0.047);
+        const vec3 ACCENT = vec3(1.0, 0.231, 0.231);
+
+        float hash12(vec2 p) {
+            vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+            p3 += dot(p3, p3.yzx + 33.33);
+            return fract((p3.x + p3.y) * p3.z);
+        }
+
+        vec2 hash22(vec2 p) {
+            vec3 p3 = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
+            p3 += dot(p3, p3.yzx + 33.33);
+            return fract((p3.xx + p3.yz) * p3.zy);
+        }
+
+        float hash13(vec3 p3) {
+            p3 = fract(p3 * 0.1031);
+            p3 += dot(p3, p3.zyx + 31.32);
+            return fract((p3.x + p3.y) * p3.z);
+        }
+
+        float noise2(vec2 p) {
+            vec2 i = floor(p);
+            vec2 f = fract(p);
+            vec2 u = f * f * (3.0 - 2.0 * f);
+            return mix(mix(hash12(i), hash12(i + vec2(1.0, 0.0)), u.x),
+                       mix(hash12(i + vec2(0.0, 1.0)), hash12(i + vec2(1.0, 1.0)), u.x), u.y);
+        }
+
+        float fbm2(vec2 p) {
+            float value = 0.0;
+            float amplitude = 0.5;
+            for (int i = 0; i < 4; i++) {
+                value += amplitude * noise2(p);
+                p = p * 2.03 + vec2(1.7, 9.2);
+                amplitude *= 0.5;
+            }
+            return value;
+        }
+
+        float noise3(vec3 p) {
+            vec3 i = floor(p);
+            vec3 f = fract(p);
+            vec3 u = f * f * (3.0 - 2.0 * f);
+            float a = mix(hash13(i), hash13(i + vec3(1.0, 0.0, 0.0)), u.x);
+            float b = mix(hash13(i + vec3(0.0, 1.0, 0.0)), hash13(i + vec3(1.0, 1.0, 0.0)), u.x);
+            float c = mix(hash13(i + vec3(0.0, 0.0, 1.0)), hash13(i + vec3(1.0, 0.0, 1.0)), u.x);
+            float d = mix(hash13(i + vec3(0.0, 1.0, 1.0)), hash13(i + vec3(1.0, 1.0, 1.0)), u.x);
+            return mix(mix(a, b, u.y), mix(c, d, u.y), u.z);
+        }
+
+        float fbm3(vec3 p) {
+            float value = 0.0;
+            float amplitude = 0.5;
+            for (int i = 0; i < 5; i++) {
+                value += amplitude * noise3(p);
+                p = p * 2.02 + vec3(3.1, 1.7, 5.3);
+                amplitude *= 0.5;
+            }
+            return value;
+        }
+
+        // One layer of stars: at most one star per grid cell, positions in CSS px
+        vec3 starLayer(vec2 p, float cell, float density, float maxSize) {
+            vec2 id = floor(p / cell);
+            float h = hash12(id);
+            if (h > density) return vec3(0.0);
+
+            vec2 local = p - id * cell;
+            vec2 position = mix(vec2(4.0), vec2(cell - 4.0), hash22(id + 17.0));
+            float d = length(local - position);
+
+            float h2 = hash12(id + 41.0);
+            float size = mix(0.45, maxSize, h2 * h2);
+            float twinkle = 0.7 + 0.3 * sin(uTime * mix(0.6, 2.2, hash12(id + 5.0)) + h * 60.0);
+
+            float core = 1.0 - smoothstep(size - 0.4, size + 0.8, d);
+            float halo = exp(-d * d / (size * size * 8.0 + 1.0)) * 0.35;
+
+            vec3 tint = mix(vec3(1.0, 0.84, 0.80), vec3(0.80, 0.87, 1.0), step(0.5, fract(h * 13.0)));
+            tint = mix(vec3(1.0), tint, 0.5);
+            return tint * (core + halo) * twinkle * mix(0.4, 1.0, h2);
+        }
+
+        vec3 planetSurface(vec3 n) {
+            // Tilt the axis, then spin around it
+            float tilt = 0.38;
+            vec3 p = vec3(n.x * cos(tilt) - n.y * sin(tilt), n.x * sin(tilt) + n.y * cos(tilt), n.z);
+            float cs = cos(uSpin);
+            float sn = sin(uSpin);
+            p = vec3(p.x * cs + p.z * sn, p.y, -p.x * sn + p.z * cs);
+
+            float turbulence = fbm3(p * 2.3 + vec3(0.0, 0.0, uTime * 0.01));
+            float bands = sin(p.y * 9.0 + turbulence * 4.5) * 0.5 + 0.5;
+            float detail = fbm3(p * 6.5 + 7.0);
+
+            vec3 deep = vec3(0.30, 0.09, 0.07);
+            vec3 rust = vec3(0.60, 0.26, 0.17);
+            vec3 dust = vec3(0.86, 0.62, 0.48);
+
+            vec3 color = mix(deep, rust, bands);
+            color = mix(color, dust, smoothstep(0.58, 0.9, detail) * 0.3);
+            color *= mix(0.72, 1.0, 1.0 - abs(p.y));
+            return color;
+        }
+
+        void main() {
+            vec2 css = gl_FragCoord.xy / uPixelRatio;
+            vec3 color = BG;
+
+            // Nebula: slow domain-warped noise, slight parallax
+            vec2 np = (css - vec2(0.0, uScroll * 0.04) + uPointer * 6.0) / 720.0 + vec2(uTime * 0.004, 0.0);
+            float n = fbm2(np + noise2(np * 1.7 + 4.0) * 0.7);
+            float cloud = smoothstep(0.42, 0.95, n);
+            vec3 cloudColor = mix(vec3(0.32, 0.03, 0.05), vec3(0.15, 0.04, 0.19), noise2(np * 0.6 + 11.0));
+            color += cloudColor * cloud * (0.08 + 0.22 * uGlow);
+
+            // Stars: farther layers move less with scroll and pointer
+            color += starLayer(css - vec2(0.0, uScroll * 0.02) + uPointer * 2.0, 58.0, 0.30, 0.9);
+            color += starLayer(css + vec2(137.0, 59.0) - vec2(0.0, uScroll * 0.06) + uPointer * 5.0, 112.0, 0.36, 1.4);
+            color += starLayer(css + vec2(31.0, 271.0) - vec2(0.0, uScroll * 0.12) + uPointer * 10.0, 214.0, 0.42, 2.1);
+
+            // Vignette
+            vec2 uv = css / uViewport - 0.5;
+            color *= 1.0 - 0.28 * smoothstep(0.25, 0.95, length(uv * vec2(1.1, 1.3)));
+
+            // Planet
+            float radius = uPlanet.z;
+            if (uPlanet.w > 0.001 && radius > 1.0) {
+                vec2 q = (gl_FragCoord.xy - uPlanet.xy) / radius;
+                float d = length(q);
+                vec3 light = normalize(vec3(-0.78, 0.42, 0.42)); // from the upper left, mostly side-on
+                float visibility = uPlanet.w;
+
+                if (d > 0.98 && d < 3.0) {
+                    vec2 dir = q / d;
+                    float facing = dot(dir, normalize(light.xy)) * 0.5 + 0.5;
+                    float glow = exp(-(d - 1.0) * 12.0) * mix(0.08, 1.0, facing * facing) * 0.55;
+                    glow += exp(-(d - 1.0) * 2.4) * 0.04 * mix(0.3, 1.0, facing);
+                    color += ACCENT * glow * visibility * uPlanetLight;
+                }
+
+                if (d < 1.0 + 2.0 / radius) {
+                    float z = sqrt(max(0.0, 1.0 - d * d));
+                    vec3 normal = vec3(q, z);
+                    float ndl = dot(normal, light);
+
+                    vec3 surface = planetSurface(normal);
+                    float diffuse = smoothstep(-0.12, 0.85, ndl);
+                    vec3 lit = surface * (0.025 + diffuse * 1.15);
+
+                    // Atmosphere: a red rim, bright on the lit side, nearly gone on the night side
+                    float fresnel = pow(1.0 - z, 2.2);
+                    lit += ACCENT * fresnel * smoothstep(-0.35, 0.55, ndl) * 0.9;
+                    lit *= visibility * uPlanetLight;
+
+                    // The planet stays opaque (hides the stars) and only fades out at the very end
+                    float edge = 1.0 - smoothstep(1.0 - 1.5 / radius, 1.0 + 0.5 / radius, d);
+                    float occlusion = edge * smoothstep(0.0, 0.25, visibility);
+                    color = mix(color, BG * 0.6 + lit, occlusion);
+                }
+            }
+
+            // Dithering against banding in the dark gradients
+            color += (hash12(gl_FragCoord.xy + fract(uTime) * 61.0) - 0.5) / 255.0;
+            gl_FragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+        }
+    `;
+
+    function compile(type, source) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+            console.warn('Background shader:', gl.getShaderInfoLog(shader));
+            return null;
+        }
+        return shader;
+    }
+
+    const vertexShader = compile(gl.VERTEX_SHADER, VERTEX_SHADER);
+    const fragmentShader = compile(gl.FRAGMENT_SHADER, FRAGMENT_SHADER);
+    const program = gl.createProgram();
+    if (vertexShader && fragmentShader) {
+        gl.attachShader(program, vertexShader);
+        gl.attachShader(program, fragmentShader);
+        gl.linkProgram(program);
+    }
+    if (!vertexShader || !fragmentShader || !gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        fallback();
+        return;
+    }
+    gl.useProgram(program);
+
+    // One triangle covering the whole screen
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const positionLocation = gl.getAttribLocation(program, 'aPosition');
+    gl.enableVertexAttribArray(positionLocation);
+    gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+    const uniforms = {};
+    ['uPixelRatio', 'uViewport', 'uTime', 'uScroll', 'uPointer', 'uPlanet', 'uPlanetLight', 'uSpin', 'uGlow']
+        .forEach((name) => { uniforms[name] = gl.getUniformLocation(program, name); });
+
+    /*---| Sizing |---*/
+
+    const MAX_PIXEL_RATIO = 1.5;
+    const MAX_PIXELS = 2.5e6; // cap for very large screens
+    let quality = 1; // lowered automatically if frames are too slow
+    let pixelRatio = 1;
+    let cssWidth = 0;
+    let cssHeight = 0;
+    let planetLight = 1;
+
+    function resize() {
+        cssWidth = canvas.clientWidth;
+        cssHeight = canvas.clientHeight;
+        const ratio = Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO);
+        const cap = Math.sqrt(MAX_PIXELS / Math.max(1, cssWidth * cssHeight * ratio * ratio));
+        pixelRatio = ratio * Math.min(quality, cap, 1);
+
+        const width = Math.max(1, Math.round(cssWidth * pixelRatio));
+        const height = Math.max(1, Math.round(cssHeight * pixelRatio));
+        if (canvas.width !== width || canvas.height !== height) {
+            canvas.width = width;
+            canvas.height = height;
+        }
+        gl.viewport(0, 0, width, height);
+
+        if (planetSlot) {
+            const value = parseFloat(getComputedStyle(planetSlot).getPropertyValue('--planet-light'));
+            planetLight = Number.isFinite(value) ? value : 1;
+        }
+    }
+
+    /*---| Scene state |---*/
+
+    const PLANET_PARALLAX = reduceMotion ? 0 : 0.4; // the planet scrolls slower than the page
+    const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
+    let glow = 1;
+    let lastScroll = -1;
+    let lastActivity = performance.now();
+
+    function smoothstep(edge0, edge1, x) {
+        const t = Math.min(1, Math.max(0, (x - edge0) / (edge1 - edge0)));
+        return t * t * (3 - 2 * t);
+    }
+
+    function planetUniform(scrollY) {
+        if (!planetSlot) return [0, 0, 0, 0];
+        const rect = planetSlot.getBoundingClientRect();
+        if (rect.width === 0) return [0, 0, 0, 0];
+
+        const progress = scrollY / cssHeight;
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2 + scrollY * PLANET_PARALLAX;
+        const radius = (rect.width / 2) * 0.86;
+        const visibility = reduceMotion ? 1 : 1 - smoothstep(0.2, 1.3, progress);
+
+        return [centerX * pixelRatio, (cssHeight - centerY) * pixelRatio, radius * pixelRatio, visibility];
+    }
+
+    function glowTarget(scrollY) {
+        // Brighter nebula around the hero and again near the contact form
+        const progress = scrollY / cssHeight;
+        const fromBottom = (document.documentElement.scrollHeight - (scrollY + window.innerHeight)) / cssHeight;
+        return Math.max(1 - smoothstep(0, 1.2, progress), 0.75 * (1 - smoothstep(0, 1, fromBottom)), 0.15);
+    }
+
+    function draw(time) {
+        const scrollY = window.scrollY;
+
+        glow += (glowTarget(scrollY) - glow) * (reduceMotion ? 1 : 0.05);
+        pointer.x += (pointer.targetX - pointer.x) * 0.05;
+        pointer.y += (pointer.targetY - pointer.y) * 0.05;
+
+        const spin = reduceMotion ? 0.6 : time * 0.02 + (scrollY / cssHeight) * 0.6;
+
+        gl.uniform1f(uniforms.uPixelRatio, pixelRatio);
+        gl.uniform2f(uniforms.uViewport, cssWidth, cssHeight);
+        gl.uniform1f(uniforms.uTime, time);
+        gl.uniform1f(uniforms.uScroll, reduceMotion ? 0 : scrollY);
+        gl.uniform2f(uniforms.uPointer, pointer.x, pointer.y);
+        gl.uniform4fv(uniforms.uPlanet, planetUniform(scrollY));
+        gl.uniform1f(uniforms.uPlanetLight, planetLight);
+        gl.uniform1f(uniforms.uSpin, spin);
+        gl.uniform1f(uniforms.uGlow, glow);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+        if (!canvas.classList.contains('is-ready')) canvas.classList.add('is-ready');
+    }
+
+    /*---| Rendering |---*/
+
+    let rafId = 0;
+    let lastFrame = performance.now();
+    let lastDraw = 0;
+    let slowFrames = 0;
+
+    function loop(now) {
+        rafId = requestAnimationFrame(loop);
+        const delta = now - lastFrame;
+        lastFrame = now;
+
+        const scrollY = window.scrollY;
+        if (scrollY !== lastScroll) {
+            lastScroll = scrollY;
+            lastActivity = now;
+        }
+
+        // At most 60 fps (high refresh rate screens), 30 fps once nothing moves: enough for the twinkling
+        const idle = now - lastActivity > 1200;
+        if (now - lastDraw < (idle ? 32 : 15)) return;
+        lastDraw = now;
+
+        // Too many slow frames: render at a lower resolution
+        if (!idle && delta < 250) {
+            slowFrames = delta > 26 ? slowFrames + 1 : Math.max(0, slowFrames - 1);
+            if (slowFrames > 45 && quality > 0.5) {
+                quality = Math.max(0.5, quality - 0.25);
+                slowFrames = 0;
+                resize();
+            }
+        }
+
+        draw(now / 1000);
+    }
+
+    // Reduced motion: no animation loop, one still frame redrawn on scroll and resize
+    let pending = false;
+    function requestStill() {
+        if (pending) return;
+        pending = true;
+        requestAnimationFrame(() => {
+            pending = false;
+            draw(12);
+        });
+    }
+
+    resize();
+    window.addEventListener('resize', () => {
+        resize();
+        if (reduceMotion) requestStill();
+    });
+
+    if (reduceMotion) {
+        window.addEventListener('scroll', requestStill, { passive: true });
+        requestStill();
+    } else {
+        window.addEventListener('pointermove', (event) => {
+            if (event.pointerType !== 'mouse') return;
+            pointer.targetX = (event.clientX / window.innerWidth) * 2 - 1;
+            pointer.targetY = -((event.clientY / window.innerHeight) * 2 - 1);
+            lastActivity = performance.now();
+        }, { passive: true });
+        rafId = requestAnimationFrame(loop);
+    }
+
+    // The GPU can drop the context (driver reset, too many tabs): switch to the CSS fallback
+    canvas.addEventListener('webglcontextlost', (event) => {
+        event.preventDefault();
+        cancelAnimationFrame(rafId);
+        fallback();
+    });
+
+    root.classList.add('has-webgl');
+})();
