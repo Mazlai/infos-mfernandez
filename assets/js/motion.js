@@ -94,17 +94,54 @@
                 { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.08 }, '-=0.65');
     }
 
+    /*---| From one section to the next |---*/
+    // The section being left recedes while the next one draws its divider and its heading
+    const pageSections = gsap.utils.toArray('.hero, .section');
+    pageSections.slice(0, -1).forEach((section) => {
+        gsap.to(section.querySelector('.hero__inner, .section__inner'), {
+            opacity: 0, // not autoAlpha: its links must stay reachable with the keyboard
+            scale: 0.95,
+            y: -40,
+            transformOrigin: '50% 100%',
+            ease: 'power1.in',
+            scrollTrigger: { trigger: section, start: 'bottom 45%', end: 'bottom 5%', scrub: true },
+        });
+    });
+
+    gsap.utils.toArray('.section').forEach((section) => {
+        gsap.fromTo(section, { '--divider': 0 }, {
+            '--divider': 1,
+            ease: 'none',
+            scrollTrigger: { trigger: section, start: 'top 95%', end: 'top 45%', scrub: true },
+        });
+    });
+
     /*---| Section headings: revealed once |---*/
     gsap.utils.toArray('.section-head').forEach((head) => {
         if (head.closest('.reveal')) return; // already animated with its card
         const eyebrow = head.querySelector('.section-head__eyebrow');
         const title = head.querySelector('.section-head__title');
 
+        // The title slides up from behind its own baseline, like the name on the home section
         gsap.timeline({ scrollTrigger: { trigger: head, start: 'top 85%', once: true } })
             .from(eyebrow, { autoAlpha: 0, x: -20, duration: 0.6, ease: 'power2.out' })
-            .from(eyebrow, { '--eyebrow-line': 0, duration: 0.9, ease: 'power3.out' }, '<')
-            .from(title, { autoAlpha: 0, yPercent: 35, duration: 0.9, ease: 'power3.out' }, '-=0.5');
+            .fromTo(eyebrow, { '--eyebrow-line': 0 }, { '--eyebrow-line': 1, duration: 0.9, ease: 'power3.out' }, '<')
+            .fromTo(title,
+                { clipPath: 'inset(0% 0% 100% 0%)', y: '0.9em' },
+                { clipPath: 'inset(0% 0% -20% 0%)', y: 0, duration: 1, ease: 'power3.out', clearProps: 'clipPath,transform' }, '-=0.5');
     });
+
+    /*---| Cards: light following the pointer |---*/
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.querySelectorAll('.tile, .skill-card, .education-card').forEach((card) => {
+            card.classList.add('has-spotlight');
+            card.addEventListener('pointermove', (event) => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
+                card.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
+            }, { passive: true });
+        });
+    }
 
     /*---| Projects timeline: the line fills up while scrolling |---*/
     const timeline = document.querySelector('.timeline');

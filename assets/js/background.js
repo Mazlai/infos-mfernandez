@@ -2,9 +2,13 @@
  * Continuous WebGL background: three parallax star layers, a faint nebula and a procedural planet,
  * drawn by a single full-screen fragment shader (no library).
  *
- * The planet follows the hero's `.hero__visual` placeholder, so the CSS decides where it sits on
- * every screen size. Without WebGL the page gets the `no-webgl` class and falls back to the CSS
- * star field and the planet illustration.
+ * The planet follows two placeholders, so the CSS decides where it sits on every screen size:
+ * `.hero__visual` on the home section, then `.horizon` at the end of the page. Each section sets its
+ * nebula colour with the `--nebula` property; neighbours blend along their boundary, which makes the
+ * transition from one section to the next. Fast scrolling stretches the stars.
+ *
+ * Without WebGL the page gets the `no-webgl` class and falls back to the CSS star field and the
+ * planet illustration.
  */
 (function initSpaceBackground() {
     const canvas = document.querySelector('.space-canvas');
@@ -12,6 +16,8 @@
 
     const root = document.documentElement;
     const planetSlot = document.querySelector('.hero__visual');
+    const horizonSlot = document.querySelector('.horizon');
+    const sections = [...document.querySelectorAll('.hero, .section')];
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const gl = canvas.getContext('webgl', {
@@ -58,6 +64,9 @@
         uniform float uPlanetLight; // brightness multiplier set by the CSS (dimmer on small screens)
         uniform float uSpin;        // planet rotation, radians
         uniform float uGlow;        // nebula intensity 0..1
+        uniform vec3 uNebula[3];    // nebula colours: previous, current and next section
+        uniform vec2 uBoundary;     // top and bottom of the current section, CSS px from the bottom of the canvas
+        uniform float uWarp;        // star stretching while scrolling fast, 0..1
 
         const vec3 BG = vec3(0.043, 0.043, 0.047);
         const vec3 ACCENT = vec3(1.0, 0.231, 0.231);
@@ -129,7 +138,11 @@
 
             vec2 local = p - id * cell;
             vec2 position = mix(vec2(4.0), vec2(cell - 4.0), hash22(id + 17.0));
-            float d = length(local - position);
+            vec2 offset = local - position;
+            offset.y /= 1.0 + uWarp * 7.0 * maxSize; // stretched along the scroll direction
+            float d = length(offset);
+            // A stretched star must not be cut at the edge of its cell
+            float guard = mix(1.0, smoothstep(0.0, 12.0, min(local.y, cell - local.y)), min(1.0, uWarp * 8.0));
 
             float h2 = hash12(id + 41.0);
             float size = mix(0.45, maxSize, h2 * h2);
@@ -140,7 +153,7 @@
 
             vec3 tint = mix(vec3(1.0, 0.84, 0.80), vec3(0.80, 0.87, 1.0), step(0.5, fract(h * 13.0)));
             tint = mix(vec3(1.0), tint, 0.5);
-            return tint * (core + halo) * twinkle * mix(0.4, 1.0, h2);
+            return tint * (core + halo) * twinkle * guard * mix(0.4, 1.0, h2);
         }
 
         vec3 planetSurface(vec3 n) {
@@ -173,8 +186,13 @@
             vec2 np = (css - vec2(0.0, uScroll * 0.04) + uPointer * 6.0) / 720.0 + vec2(uTime * 0.004, 0.0);
             float n = fbm2(np + noise2(np * 1.7 + 4.0) * 0.7);
             float cloud = smoothstep(0.42, 0.95, n);
-            vec3 cloudColor = mix(vec3(0.32, 0.03, 0.05), vec3(0.15, 0.04, 0.19), noise2(np * 0.6 + 11.0));
-            color += cloudColor * cloud * (0.08 + 0.22 * uGlow);
+            // Section colours meet on a soft, uneven front that scrolls with the page
+            float front = css.y + (n - 0.5) * 420.0;
+            vec3 tint = mix(uNebula[1], uNebula[0], smoothstep(-220.0, 220.0, front - uBoundary.x));
+            tint = mix(uNebula[2], tint, smoothstep(-220.0, 220.0, front - uBoundary.y));
+            vec3 cloudColor = mix(tint, tint * 0.35 + vec3(0.10, 0.03, 0.14), noise2(np * 0.6 + 11.0));
+            color += cloudColor * cloud * (0.10 + 0.42 * uGlow);
+            color += tint * 0.13 * uGlow;
 
             // Stars: farther layers move less with scroll and pointer
             color += starLayer(css - vec2(0.0, uScroll * 0.02) + uPointer * 2.0, 58.0, 0.30, 0.9);
@@ -262,7 +280,8 @@
     gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
 
     const uniforms = {};
-    ['uPixelRatio', 'uViewport', 'uTime', 'uScroll', 'uPointer', 'uPlanet', 'uPlanetLight', 'uSpin', 'uGlow']
+    ['uPixelRatio', 'uViewport', 'uTime', 'uScroll', 'uPointer', 'uPlanet', 'uPlanetLight', 'uSpin', 'uGlow',
+        'uNebula', 'uBoundary', 'uWarp']
         .forEach((name) => { uniforms[name] = gl.getUniformLocation(program, name); });
 
     /*---| Sizing |---*/
@@ -273,7 +292,21 @@
     let pixelRatio = 1;
     let cssWidth = 0;
     let cssHeight = 0;
-    let planetLight = 1;
+    const DEFAULT_NEBULA = [0.32, 0.03, 0.05];
+    const nebulaColors = new Float32Array(9); // previous, current and next section
+    let sectionColors = [];
+
+    function planetLightOf(slot) {
+        const value = slot ? parseFloat(getComputedStyle(slot).getPropertyValue('--planet-light')) : 1;
+        return Number.isFinite(value) ? value : 1;
+    }
+
+    function nebulaOf(section) {
+        const values = getComputedStyle(section).getPropertyValue('--nebula').trim().split(/\s+/).map(Number);
+        return values.length === 3 && values.every(Number.isFinite) ? values : DEFAULT_NEBULA;
+    }
+
+    const planetLights = { hero: 1, horizon: 1 };
 
     function resize() {
         cssWidth = canvas.clientWidth;
@@ -290,10 +323,9 @@
         }
         gl.viewport(0, 0, width, height);
 
-        if (planetSlot) {
-            const value = parseFloat(getComputedStyle(planetSlot).getPropertyValue('--planet-light'));
-            planetLight = Number.isFinite(value) ? value : 1;
-        }
+        planetLights.hero = planetLightOf(planetSlot);
+        planetLights.horizon = planetLightOf(horizonSlot);
+        sectionColors = sections.map(nebulaOf);
     }
 
     /*---| Scene state |---*/
@@ -301,7 +333,8 @@
     const PLANET_PARALLAX = reduceMotion ? 0 : 0.4; // the planet scrolls slower than the page
     const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
     let glow = 1;
-    let lastScroll = -1;
+    let warp = 0;
+    let lastScroll = window.scrollY;
     let lastActivity = performance.now();
 
     function smoothstep(edge0, edge1, x) {
@@ -309,25 +342,64 @@
         return t * t * (3 - 2 * t);
     }
 
-    function planetUniform(scrollY) {
-        if (!planetSlot) return [0, 0, 0, 0];
-        const rect = planetSlot.getBoundingClientRect();
-        if (rect.width === 0) return [0, 0, 0, 0];
+    const HIDDEN_PLANET = { position: [0, 0, 0, 0], light: 1 };
 
-        const progress = scrollY / cssHeight;
+    function scrollLeft(scrollY) {
+        return Math.max(0, root.scrollHeight - (scrollY + window.innerHeight));
+    }
+
+    function placePlanet(slot, offsetY, visibility, light) {
+        const rect = slot.getBoundingClientRect();
+        if (rect.width === 0) return HIDDEN_PLANET;
         const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2 + scrollY * PLANET_PARALLAX;
+        const centerY = rect.top + rect.height / 2 + offsetY;
         const radius = (rect.width / 2) * 0.86;
-        const visibility = reduceMotion ? 1 : 1 - smoothstep(0.2, 1.3, progress);
+        return {
+            position: [centerX * pixelRatio, (cssHeight - centerY) * pixelRatio, radius * pixelRatio, visibility],
+            light,
+        };
+    }
 
-        return [centerX * pixelRatio, (cssHeight - centerY) * pixelRatio, radius * pixelRatio, visibility];
+    // The planet leaves with the hero, then rises again as a horizon at the very end of the page
+    function currentPlanet(scrollY) {
+        const heroVisibility = reduceMotion ? 1 : 1 - smoothstep(0.2, 1.3, scrollY / cssHeight);
+        if (planetSlot && heroVisibility > 0 && planetSlot.getBoundingClientRect().bottom > -cssHeight) {
+            return placePlanet(planetSlot, scrollY * PLANET_PARALLAX, heroVisibility, planetLights.hero);
+        }
+        const remaining = scrollLeft(scrollY) / cssHeight;
+        if (horizonSlot && remaining < 1) {
+            const visibility = reduceMotion ? 1 : 1 - smoothstep(0.1, 0.9, remaining);
+            return placePlanet(horizonSlot, remaining * cssHeight * PLANET_PARALLAX * 0.5, visibility, planetLights.horizon);
+        }
+        return HIDDEN_PLANET;
+    }
+
+    // Fills in the nebula colours around the section in the middle of the screen, returns its edges
+    function updateNebula() {
+        const FAR = 1e5;
+        if (!sections.length) {
+            nebulaColors.set([...DEFAULT_NEBULA, ...DEFAULT_NEBULA, ...DEFAULT_NEBULA]);
+            return [FAR, -FAR];
+        }
+        const middle = cssHeight / 2;
+        let index = sections.findIndex((section) => section.getBoundingClientRect().bottom > middle);
+        if (index === -1) index = sections.length - 1;
+        const previous = Math.max(0, index - 1);
+        const next = Math.min(sections.length - 1, index + 1);
+        [previous, index, next].forEach((section, slot) => nebulaColors.set(sectionColors[section], slot * 3));
+
+        const rect = sections[index].getBoundingClientRect();
+        return [
+            previous === index ? FAR : cssHeight - rect.top,
+            next === index ? -FAR : cssHeight - rect.bottom,
+        ];
     }
 
     function glowTarget(scrollY) {
-        // Brighter nebula around the hero and again near the contact form
+        // Brightest around the hero and at the end of the page, quieter behind the long sections
         const progress = scrollY / cssHeight;
-        const fromBottom = (document.documentElement.scrollHeight - (scrollY + window.innerHeight)) / cssHeight;
-        return Math.max(1 - smoothstep(0, 1.2, progress), 0.75 * (1 - smoothstep(0, 1, fromBottom)), 0.15);
+        const fromBottom = scrollLeft(scrollY) / cssHeight;
+        return Math.max(1 - smoothstep(0, 1.2, progress), 1 - smoothstep(0, 1, fromBottom), 0.7);
     }
 
     function draw(time) {
@@ -344,8 +416,12 @@
         gl.uniform1f(uniforms.uTime, time);
         gl.uniform1f(uniforms.uScroll, reduceMotion ? 0 : scrollY);
         gl.uniform2f(uniforms.uPointer, pointer.x, pointer.y);
-        gl.uniform4fv(uniforms.uPlanet, planetUniform(scrollY));
-        gl.uniform1f(uniforms.uPlanetLight, planetLight);
+        const planet = currentPlanet(scrollY);
+        gl.uniform4fv(uniforms.uPlanet, planet.position);
+        gl.uniform1f(uniforms.uPlanetLight, planet.light);
+        gl.uniform2fv(uniforms.uBoundary, updateNebula());
+        gl.uniform3fv(uniforms.uNebula, nebulaColors);
+        gl.uniform1f(uniforms.uWarp, warp);
         gl.uniform1f(uniforms.uSpin, spin);
         gl.uniform1f(uniforms.uGlow, glow);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -366,10 +442,16 @@
         lastFrame = now;
 
         const scrollY = window.scrollY;
+        const speed = Math.abs(scrollY - lastScroll) / Math.max(1, delta); // px per ms
         if (scrollY !== lastScroll) {
             lastScroll = scrollY;
             lastActivity = now;
         }
+
+        // Only fast jumps (navigation links) stretch the stars, normal reading does not
+        const warpTarget = smoothstep(2.5, 11, speed);
+        warp += (warpTarget - warp) * (1 - Math.exp(-delta / (warpTarget > warp ? 90 : 260)));
+        if (warp < 0.002) warp = 0;
 
         // At most 60 fps (high refresh rate screens), 30 fps once nothing moves: enough for the twinkling
         const idle = now - lastActivity > 1200;

@@ -4,6 +4,7 @@
     /* Base colours */
     --bg: #0b0b0c;
     --bg-elevated: #121214;
+    --card: rgba(18, 18, 21, 0.84); /* lets the background's colours show through a little */
     --surface: #17171a;
     --surface-2: #1e1e22;
     --border: rgba(255, 255, 255, 0.08);
@@ -17,6 +18,7 @@
     --accent: #ff3b3b;
     --accent-strong: #a30000;
     --accent-soft: rgba(255, 59, 59, 0.12);
+    --accent-text: #ff9a87; /* warm tint for emphasised words, instead of plain white */
     --accent-gradient: linear-gradient(90deg, #a30000, #ff3434);
     --accent-gradient-v: linear-gradient(180deg, #ff3434, #a30000);
 
@@ -74,6 +76,12 @@
 .tone-data { --tone: var(--skill-data); }
 .tone-project { --tone: var(--skill-project); }
 .tone-team { --tone: var(--skill-team); }
+
+/* Emphasised words in running text */
+.tint {
+    font-weight: 500;
+    color: var(--tone, var(--accent-text));
+}
 
 /*|==============================================| Base |==============================================|*/
 
@@ -526,13 +534,13 @@ html.lenis {
     font-size: var(--fs-xs);
     letter-spacing: 0.5px;
     text-align: center;
-    color: var(--text-subtle);
+    color: rgba(255, 255, 255, 0.85); /* readable over the planet that rises behind the footer */
     text-decoration: none;
     transition: color 0.2s ease;
 }
 
 .site-footer__link:hover {
-    color: var(--text-muted);
+    color: #fff;
 }
 
 /*|==============================================| Page sections |==============================================|*/
@@ -553,7 +561,15 @@ html.lenis {
     padding-block: var(--section-space);
 }
 
-/* Subtle divider between sections (replaces background colour changes) */
+/* Atmosphere of each section: nebula colour (linear r g b) read by background.js, which blends
+   neighbouring sections along their boundary */
+.hero { --nebula: 0.34 0.04 0.07; }
+#about { --nebula: 0.10 0.20 0.72; }
+#skills { --nebula: 0.02 0.42 0.40; }
+#projects { --nebula: 0.58 0.24 0.04; }
+#contact { --nebula: 0.40 0.05 0.05; }
+
+/* Subtle divider between sections. --divider is animated from 0 by motion.js */
 .section::before {
     content: '';
     position: absolute;
@@ -561,7 +577,7 @@ html.lenis {
     left: 50%;
     width: min(90%, var(--content-w));
     height: 1px;
-    transform: translateX(-50%);
+    transform: translateX(-50%) scaleX(var(--divider, 1));
     background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
 }
 
@@ -704,6 +720,17 @@ html.lenis {
     color: var(--text-muted);
 }
 
+/* The planet's red glow reaches the end of the name */
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+    .hero__last {
+        width: fit-content;
+        background: linear-gradient(100deg, #fff 30%, #ffc4b5 62%, #ff5a4d 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+}
+
 .hero__role {
     display: flex;
     align-items: center;
@@ -837,7 +864,7 @@ html.lenis {
 .text-card {
     position: relative;
     padding: var(--space-6) var(--space-7);
-    background: var(--bg-elevated);
+    background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
 }
@@ -871,7 +898,370 @@ html.lenis {
 
 .highlight {
     font-weight: 500;
+    color: var(--accent-text);
+}
+
+/*---| Tiles ---|*/
+
+.tile-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+}
+
+.tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: var(--space-6);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+.tile--wide {
+    grid-column: span 2;
+}
+
+.tile p {
+    margin: 0;
+}
+
+.tile__title {
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.tile__text {
+    max-width: 62ch;
+    font-size: var(--fs-sm);
+    line-height: 1.7;
+    color: var(--text-muted);
+}
+
+.tile__title + .tile__text {
+    margin-top: var(--space-2);
+}
+
+.tile__label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.tile__statement {
+    font-family: var(--font-display);
+    font-size: var(--fs-xl);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+}
+
+.tile--intro {
+    justify-content: space-between;
+    gap: var(--space-5);
+    background: radial-gradient(120% 140% at 0% 0%, rgba(255, 59, 59, 0.16), transparent 55%), var(--card);
+}
+
+.tile--toned {
+    background: radial-gradient(90% 120% at 0% 0%, color-mix(in srgb, var(--tone) 13%, transparent), transparent 70%), var(--card);
+}
+
+.tile__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: var(--space-5);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--tone) 16%, transparent);
+    color: var(--tone);
+    font-size: 18px;
+}
+
+/* Light following the pointer along the card's edge (position set by motion.js) */
+.has-spotlight::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    padding: 1px;
+    border-radius: inherit;
+    background: radial-gradient(260px circle at var(--spot-x, 50%) var(--spot-y, 50%), var(--tone, var(--accent)), transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+}
+
+.has-spotlight:hover::after {
+    opacity: 0.9;
+}
+
+/*---| Current position ---|*/
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--success);
+    animation: status-pulse 2.4s ease-out infinite;
+}
+
+@keyframes status-pulse {
+    from { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.45); }
+    70%, to { box-shadow: 0 0 0 9px rgba(74, 222, 128, 0); }
+}
+
+.tile__label + .tile__title {
+    margin-top: var(--space-3);
+}
+
+.job-path {
+    margin: var(--space-4) 0 var(--space-5);
+    padding: 0;
+    list-style: none;
+}
+
+.job-path__step {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: 0 0 var(--space-3) 22px;
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+}
+
+.job-path__step:last-child {
+    padding-bottom: 0;
+}
+
+.job-path__step::before {
+    content: '';
+    position: absolute;
+    top: 0.5em;
+    left: 0;
+    width: 9px;
+    height: 9px;
+    border: 2px solid var(--text-subtle);
+    border-radius: 50%;
+}
+
+.job-path__step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: calc(0.5em + 13px);
+    bottom: calc(-0.5em + 4px);
+    left: 4px;
+    width: 1px;
+    background: var(--border-strong);
+}
+
+.job-path__step.is-current {
+    font-weight: 500;
     color: var(--text);
+}
+
+.job-path__step.is-current::before {
+    border-color: var(--success);
+    background: var(--success);
+}
+
+.job-path__step.is-current span {
+    color: var(--success);
+}
+
+/*---| Live widgets ---|*/
+
+/* Without scripts the widgets would stay empty */
+@media (scripting: none) {
+    .widget {
+        display: none;
+    }
+}
+
+.widget__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+}
+
+.widget__summary {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+}
+
+.widget__source {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+}
+
+.widget__source a {
+    text-decoration-color: currentColor;
+    text-underline-offset: 3px;
+}
+
+.widget__source a:hover {
+    color: var(--text);
+}
+
+/* Weather: the tile takes the colour of the sky (data-sky set by widgets.js) */
+.widget--weather {
+    --sky-top: #1b2140;
+    --sky-bottom: #33304f;
+    --sky-ink: #dfe3f5;
+    --tone: #9db4ff;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--sky-top), var(--sky-bottom));
+}
+
+.widget--weather[data-sky="clear"] {
+    --sky-top: #0f4c86;
+    --sky-bottom: #2b6ea3;
+    --sky-ink: #e6f3ff;
+    --tone: #ffd27a;
+}
+
+.widget--weather[data-sky="grey"] {
+    --sky-top: #303a4b;
+    --sky-bottom: #475468;
+    --sky-ink: #e6ebf3;
+    --tone: #c9d8ee;
+}
+
+.widget--weather .tile__label,
+.widget--weather .widget__summary,
+.widget--weather .widget__source,
+.widget--weather .sun-arc__times {
+    color: var(--sky-ink);
+}
+
+.widget__clock {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+}
+
+.widget__temperature {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-3) 0 var(--space-1);
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: #fff;
+}
+
+.widget__weather-icon {
+    font-size: 2.5rem;
+    color: var(--tone);
+}
+
+.sun-arc {
+    margin: auto 0 var(--space-4);
+    padding-top: var(--space-5);
+}
+
+.sun-arc__sky {
+    position: relative;
+    height: 92px;
+    margin: 0 8px;
+    border: 1px dashed rgba(255, 255, 255, 0.45);
+    border-bottom: 0;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+.sun-arc__sun {
+    position: absolute;
+    bottom: calc(var(--sun-y, 0) * 100%);
+    left: calc(var(--sun-x, 0) * 100%);
+    width: 16px;
+    height: 16px;
+    margin: 0 0 -8px -8px;
+    border-radius: 50%;
+    background: #ffd27a;
+    box-shadow: 0 0 18px 4px rgba(255, 210, 122, 0.55);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.is-sun-up .sun-arc__sun {
+    opacity: 1;
+}
+
+/* Nothing to show until the weather is known */
+.widget--weather:not(.is-loaded) .widget__weather-icon,
+.widget--weather:not(.is-loaded) .sun-arc {
+    visibility: hidden;
+}
+
+.sun-arc__times {
+    display: flex;
+    justify-content: space-between;
+    padding-top: var(--space-2);
+    border-top: 1px solid rgba(255, 255, 255, 0.28);
+    font-size: var(--fs-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Space station */
+.widget--iss {
+    --tone: #8fb4ff;
+    background: radial-gradient(90% 120% at 100% 0%, rgba(88, 101, 242, 0.2), transparent 65%), var(--card);
+}
+
+.widget__headline {
+    padding-top: var(--space-3);
+    font-family: var(--font-display);
+    font-size: var(--fs-xl);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+}
+
+.iss-map {
+    position: relative;
+    margin: var(--space-4) 0 var(--space-3);
+    aspect-ratio: 360 / 135;
+}
+
+.iss-map__canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.iss-map__station {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    border-radius: 50%;
+    background: #fff;
+    opacity: 0;
+    animation: station-pulse 2s ease-out infinite;
+}
+
+.is-loaded .iss-map__station {
+    opacity: 1;
+}
+
+@keyframes station-pulse {
+    from { box-shadow: 0 0 12px 2px rgba(143, 180, 255, 0.9), 0 0 0 0 rgba(143, 180, 255, 0.6); }
+    to { box-shadow: 0 0 12px 2px rgba(143, 180, 255, 0.9), 0 0 0 18px rgba(143, 180, 255, 0); }
 }
 
 /*---| Education path ---|*/
@@ -884,12 +1274,13 @@ html.lenis {
 }
 
 .education-card {
+    position: relative;
     display: flex;
     flex: 1 1 0;
     flex-direction: column;
     gap: var(--space-5);
     padding: var(--space-6);
-    background: var(--bg-elevated);
+    background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     color: var(--text);
@@ -940,6 +1331,19 @@ html.lenis {
     color: var(--text);
 }
 
+.education-card--latest {
+    border-color: rgba(255, 59, 59, 0.35);
+    background: radial-gradient(120% 90% at 0% 0%, rgba(255, 59, 59, 0.14), transparent 60%), var(--card);
+}
+
+.education-card--latest:hover {
+    border-color: rgba(255, 59, 59, 0.6);
+}
+
+.education-card--latest .education-card__result {
+    color: var(--accent-text);
+}
+
 .education-path__connector {
     display: flex;
     align-items: center;
@@ -964,7 +1368,7 @@ html.lenis {
 .skill-card {
     position: relative;
     padding: var(--space-6);
-    background: var(--bg-elevated);
+    background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     transition: border-color 0.3s ease, transform 0.35s var(--ease-out);
@@ -1015,7 +1419,7 @@ html.lenis {
     position: relative;
     margin-top: var(--space-6);
     overflow: hidden;
-    background: var(--bg-elevated);
+    background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
 }
@@ -1432,6 +1836,31 @@ html.lenis {
 }
 
 /*|==============================================| Contact |==============================================|*/
+
+/* Planet slot at the end of the page: only its upper edge rises above the footer.
+   Read by background.js, like .hero__visual */
+#contact {
+    padding-bottom: calc(var(--section-space) + 120px);
+    overflow: clip;
+}
+
+/* No planet to leave room for without WebGL */
+.no-webgl #contact {
+    padding-bottom: var(--section-space);
+}
+
+.horizon {
+    --planet-light: 0.75;
+    --size: max(200vw, 1500px);
+    position: absolute;
+    /* The drawn planet fills 86% of its slot: 7% of margin above it */
+    top: calc(100% - 190px - var(--size) * 0.07);
+    left: 50%;
+    width: var(--size);
+    aspect-ratio: 1 / 1;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
 
 .contact-card {
     position: relative;
@@ -1885,6 +2314,15 @@ textarea.form-input {
         display: none;
     }
 
+    /* Tiles */
+    .tile-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sun-arc__sky {
+        height: 46px;
+    }
+
     /* Education path */
     .education-path {
         flex-direction: column;
@@ -1952,6 +2390,15 @@ textarea.form-input {
         bottom: var(--space-5);
     }
 
+    .tile-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tile--wide {
+        grid-column: auto;
+    }
+
+    .tile,
     .skill-card {
         padding: var(--space-5);
     }
