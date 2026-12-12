@@ -301,8 +301,42 @@
                     <div class="project-carousel reveal" aria-roledescription="carrousel" aria-label="Principaux projets">
 
                         <div class="project-carousel__track">
-                            <!-- Project 1: RSSB -->
+                            <!-- Project 1: CompARE -->
                             <div class="project-slide is-active" aria-roledescription="diapositive" aria-label="1 sur 3">
+                                <div class="project-card">
+                                    <div class="project-card__media project-card__media--light">
+                                        <img src="assets/images/projects/compare.webp" alt="Logo CompARE">
+                                    </div>
+                                    <div class="project-card__body">
+                                        <div class="project-card__header">
+                                            <span class="badge badge--accent">Stage</span>
+                                            <h3 class="project-card__title">CompARE <span class="project-card__type">• Application web</span></h3>
+                                            <p class="project-card__meta">IRAP • 2024 • 16 semaines</p>
+                                        </div>
+
+                                        <div>
+                                            <p class="project-card__objective"><strong>Objectif :</strong> Faire évoluer une application web de recherche qui rassemble et permet de comparer des données astrophysiques sur les étoiles à neutrons.</p>
+                                            <p class="project-card__learnings-title"><strong>Apprentissages :</strong></p>
+                                            <ul class="learning-list">
+                                                <li class="learning-list__item tone-develop">Programmer avec Django, un framework Python</li>
+                                                <li class="learning-list__item tone-develop">Intégrer des graphiques interactifs, filtrés dynamiquement en AJAX</li>
+                                                <li class="learning-list__item tone-data">Établir des scripts de conversion pour des sources hétérogènes</li>
+                                                <li class="learning-list__item tone-optimize">Paginer les résultats et adapter l'interface aux petits écrans</li>
+                                            </ul>
+                                        </div>
+
+                                        <div class="project-card__links">
+                                            <a class="btn-secondary" href="https://github.com/sguillot/CompARE">
+                                                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                                GitHub
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Project 2: RSSB -->
+                            <div class="project-slide" aria-roledescription="diapositive" aria-label="2 sur 3">
                                 <div class="project-card">
                                     <div class="project-card__media">
                                         <img src="assets/images/projects/rssb-logo.png" alt="Logo du Réseau Social Solidaire de Blagnac">
@@ -311,6 +345,7 @@
                                         <div class="project-card__header">
                                             <span class="badge badge--accent">Stage</span>
                                             <h3 class="project-card__title">RSSB <span class="project-card__type">• Site web</span></h3>
+                                            <p class="project-card__meta">Réseau Social Solidaire de Blagnac • 2023</p>
                                         </div>
 
                                         <div>
@@ -338,8 +373,8 @@
                                 </div>
                             </div>
 
-                            <!-- Project 2: Art'i'Chaud•e -->
-                            <div class="project-slide" aria-roledescription="diapositive" aria-label="2 sur 3">
+                            <!-- Project 3: Art'i'Chaud•e -->
+                            <div class="project-slide" aria-roledescription="diapositive" aria-label="3 sur 3">
                                 <div class="project-card">
                                     <div class="project-card__media">
                                         <img src="assets/images/projects/artichaude.webp" alt="Logo Art'i'Chaud•e">
@@ -348,6 +383,7 @@
                                         <div class="project-card__header">
                                             <span class="badge">Projet</span>
                                             <h3 class="project-card__title">Art'i'Chaud•e <span class="project-card__type">• Site web &amp; application Java/Python</span></h3>
+                                            <p class="project-card__meta">IUT de Blagnac • Nov. 2022 - Janv. 2023</p>
                                         </div>
 
                                         <div>
@@ -370,47 +406,14 @@
                                     </div>
                                 </div>
                             </div>
-
-                            <!-- Project 3: DailyBank -->
-                            <div class="project-slide" aria-roledescription="diapositive" aria-label="3 sur 3">
-                                <div class="project-card">
-                                    <div class="project-card__media">
-                                        <img src="assets/images/projects/dailybank.png" alt="Logo DailyBank">
-                                    </div>
-                                    <div class="project-card__body">
-                                        <div class="project-card__header">
-                                            <span class="badge">Projet</span>
-                                            <h3 class="project-card__title">DailyBank <span class="project-card__type">• Application Java</span></h3>
-                                        </div>
-
-                                        <div>
-                                            <p class="project-card__objective"><strong>Objectif :</strong> Réalisation d'une application de gestion de comptes bancaires de dépôt pour des clients déjà créés, avec pour fonctionnalités de pouvoir débiter, créditer ou réaliser un virement.</p>
-                                            <p class="project-card__learnings-title"><strong>Apprentissages :</strong></p>
-                                            <ul class="learning-list">
-                                                <li class="learning-list__item tone-develop">Développer des interfaces utilisateurs</li>
-                                                <li class="learning-list__item tone-develop">Implémenter des conceptions simples</li>
-                                                <li class="learning-list__item tone-project">Formaliser les besoins du client</li>
-                                                <li class="learning-list__item tone-project">Définir une démarche de suivi de projet</li>
-                                            </ul>
-                                        </div>
-
-                                        <div class="project-card__links">
-                                            <a class="btn-secondary" href="https://github.com/Mazlai/SAE2.01-2.05">
-                                                <i class="fa-brands fa-github" aria-hidden="true"></i>
-                                                GitHub
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
                         </div>
 
                         <!-- Controls: dots + arrows -->
                         <div class="carousel-controls">
                             <div class="carousel-dots">
-                                <button type="button" class="carousel-dot is-active" aria-label="Afficher le projet RSSB"></button>
+                                <button type="button" class="carousel-dot is-active" aria-label="Afficher le projet CompARE"></button>
+                                <button type="button" class="carousel-dot" aria-label="Afficher le projet RSSB"></button>
                                 <button type="button" class="carousel-dot" aria-label="Afficher le projet Art'i'Chaud•e"></button>
-                                <button type="button" class="carousel-dot" aria-label="Afficher le projet DailyBank"></button>
                             </div>
                             <div class="carousel-nav">
                                 <button type="button" class="carousel-arrow carousel-arrow--prev" aria-label="Projet précédent">
@@ -428,6 +431,183 @@
 
                     <!-- University projects, newest first -->
                     <div class="timeline reveal">
+
+                        <div class="timeline__period">
+                            <p class="timeline__period-dates">2024 - 2026</p>
+                            <span class="timeline__period-logo"><img src="assets/images/education/ynov-logo.jpg" alt=""></span>
+                            <p class="timeline__period-school"><strong>Ynov Campus</strong> Mastère</p>
+                        </div>
+
+                        <div class="timeline__entry tone-develop">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-time-travel-agency" aria-label="Afficher le projet : TimeTravelAgency"></button>
+                            <div class="timeline__card" id="project-time-travel-agency">
+                                <h4 class="timeline__title"><span class="timeline__skill">Développer</span>TimeTravelAgency&nbsp;: une agence de voyages temporels et son conseiller virtuel</h4>
+                                <p><strong>Objectif :</strong> Créer le site vitrine d'une agence fictive de voyages dans le temps, avec une galerie de destinations et un assistant conversationnel.</p>
+                                <p><strong>Apprentissages :</strong><br>
+                                    <span class="bullet tone-develop">•</span> Concevoir une interface immersive avec Next.js et React.<br>
+                                    <span class="bullet tone-admin">•</span> Intégrer un assistant Mistral AI sans exposer la clé d'API.<br>
+                                    <span class="bullet tone-project">•</span> Piloter la production du code et des visuels avec l'IA générative.
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/TimeTravelAgency">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                    <a class="btn-secondary" href="https://time-travel-agency-ashy.vercel.app/">
+                                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                        Accès au site web
+                                    </a>
+                                </div>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><i class="fa-brands fa-react" aria-hidden="true"></i> React</li>
+                                    <li class="tech-list__item">Next.js</li>
+                                    <li class="tech-list__item">TypeScript</li>
+                                    <li class="tech-list__item">Tailwind CSS</li>
+                                    <li class="tech-list__item">Mistral AI</li>
+                                </ul>
+                                <span class="timeline__date">Mai 2026</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline__entry tone-project">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-farmland" aria-label="Afficher le projet : FarmLand"></button>
+                            <div class="timeline__card" id="project-farmland">
+                                <h4 class="timeline__title"><span class="timeline__skill">Conduire un projet</span>FarmLand&nbsp;: la gestion de stocks pensée pour les fermiers</h4>
+                                <p><strong>Objectif :</strong> Permettre aux agriculteurs de suivre leurs stocks d'animaux et de matériel depuis n'importe quel appareil. Une première version a été réalisée en M1, puis la version 2.0 en M2.</p>
+                                <p><strong>Apprentissages :</strong><br>
+                                    <span class="bullet tone-project">•</span> Organiser les branches, les versions et les livraisons d'une équipe.<br>
+                                    <span class="bullet tone-develop">•</span> Développer une architecture en micro-services.<br>
+                                    <span class="bullet tone-optimize">•</span> Documenter et tester les composants et les API (Storybook, Swagger).
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/FarmLand-2.0">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                </div>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><i class="fa-brands fa-angular" aria-hidden="true"></i> Angular</li>
+                                    <li class="tech-list__item"><i class="fa-brands fa-node-js" aria-hidden="true"></i> Node.js</li>
+                                    <li class="tech-list__item">TypeScript</li>
+                                    <li class="tech-list__item">PostgreSQL</li>
+                                    <li class="tech-list__item"><i class="fa-brands fa-docker" aria-hidden="true"></i> Docker</li>
+                                </ul>
+                                <span class="timeline__date">Juin 2025 - Avril 2026</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline__entry tone-team">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-nyx" aria-label="Afficher le projet : NYX"></button>
+                            <div class="timeline__card" id="project-nyx">
+                                <h4 class="timeline__title"><span class="timeline__skill">Travailler en équipe</span>NYX&nbsp;: planifier des événements et proposer ses services</h4>
+                                <p><strong>Objectif :</strong> Concevoir en équipe, dans le cadre des YDays, une application web de planification d'événements et d'annonces de services.</p>
+                                <p><strong>Apprentissages :</strong><br>
+                                    <span class="bullet tone-team">•</span> Faire avancer un projet commun sur deux années scolaires.<br>
+                                    <span class="bullet tone-develop">•</span> Développer une API sécurisée (JWT, rôles) et les pages qui la consomment.<br>
+                                    <span class="bullet tone-data">•</span> Modéliser et faire évoluer les données (utilisateurs, événements, annonces).
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/orgs/NYX-YDays/repositories">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                </div>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><i class="fa-brands fa-angular" aria-hidden="true"></i> Angular</li>
+                                    <li class="tech-list__item"><i class="fa-brands fa-symfony" aria-hidden="true"></i> Symfony</li>
+                                    <li class="tech-list__item"><img src="assets/images/technologies/php.png" alt="" loading="lazy"> PHP</li>
+                                    <li class="tech-list__item"><img src="assets/images/technologies/mysql.png" alt="" loading="lazy"> MySQL</li>
+                                    <li class="tech-list__item"><i class="fa-brands fa-bootstrap" aria-hidden="true"></i> Bootstrap</li>
+                                    <li class="tech-list__item"><i class="fa-brands fa-docker" aria-hidden="true"></i> Docker</li>
+                                </ul>
+                                <span class="timeline__date">Janv. 2025 - Mars 2026</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline__entry tone-admin">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-dev-for-docker" aria-label="Afficher le projet : DevForDocker"></button>
+                            <div class="timeline__card" id="project-dev-for-docker">
+                                <h4 class="timeline__title"><span class="timeline__skill">Administrer</span>DevForDocker&nbsp;: une architecture Docker construite de zéro</h4>
+                                <p><strong>Objectif :</strong> Mettre en place une architecture complète (front-end, API, serveur web, supervision) sans utiliser d'image Docker prête à l'emploi.</p>
+                                <p><strong>Apprentissages :</strong><br>
+                                    <span class="bullet tone-admin">•</span> Construire et orchestrer ses propres images Docker.<br>
+                                    <span class="bullet tone-admin">•</span> Superviser les conteneurs et maîtriser leur arrêt.<br>
+                                    <span class="bullet tone-optimize">•</span> Alléger les images et limiter les ressources de chaque service.
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/DevForDocker">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                </div>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><i class="fa-brands fa-docker" aria-hidden="true"></i> Docker</li>
+                                    <li class="tech-list__item"><i class="fa-brands fa-ubuntu" aria-hidden="true"></i> Ubuntu</li>
+                                    <li class="tech-list__item">Nginx</li>
+                                    <li class="tech-list__item"><i class="fa-brands fa-angular" aria-hidden="true"></i> Angular</li>
+                                    <li class="tech-list__item"><img src="assets/images/technologies/php.png" alt="" loading="lazy"> PHP</li>
+                                </ul>
+                                <span class="timeline__date">Janv. - Févr. 2026</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline__entry tone-develop">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-virtual-reality" aria-label="Afficher le projet : jeu d'énigmes en réalité virtuelle"></button>
+                            <div class="timeline__card" id="project-virtual-reality">
+                                <h4 class="timeline__title"><span class="timeline__skill">Développer</span>Jeu d'énigmes en réalité virtuelle</h4>
+                                <p><strong>Objectif :</strong> Réaliser un jeu en réalité virtuelle où le joueur, aidé d'une baguette qui réagit aux cristaux, active des socles pour faire apparaître la porte de sortie.</p>
+                                <p><strong>Apprentissages :</strong><br>
+                                    <span class="bullet tone-develop">•</span> Programmer en C# des interactions pour un casque de réalité virtuelle.<br>
+                                    <span class="bullet tone-develop">•</span> Concevoir un menu, une visée et des vibrations adaptés à la manette.<br>
+                                    <span class="bullet tone-team">•</span> Assembler à trois une scène jouable en quatre jours.
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/AR-VRYnov">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                </div>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><i class="fa-brands fa-unity" aria-hidden="true"></i> Unity</li>
+                                    <li class="tech-list__item">C#</li>
+                                    <li class="tech-list__item">Meta XR</li>
+                                </ul>
+                                <span class="timeline__date">Oct. 2025</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline__entry tone-admin">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-microflow" aria-label="Afficher le projet : MicroFlow"></button>
+                            <div class="timeline__card" id="project-microflow">
+                                <h4 class="timeline__title"><span class="timeline__skill">Administrer</span>MicroFlow&nbsp;: du commit à la mise en production, sans intervention</h4>
+                                <p><strong>Objectif :</strong> Industrialiser les tests et le déploiement d'une application simple pour illustrer une démarche DevOps.</p>
+                                <p><strong>Apprentissages :</strong><br>
+                                    <span class="bullet tone-admin">•</span> Automatiser les tests, la construction et le déploiement.<br>
+                                    <span class="bullet tone-optimize">•</span> Contrôler la qualité du code avant chaque commit (ESLint, Prettier, Husky).<br>
+                                    <span class="bullet tone-project">•</span> Cadrer les branches et les versions, avec des alertes sur Slack.
+                                </p>
+                                <div class="timeline__links">
+                                    <span class="timeline__private">
+                                        <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                                        Dépôt privé
+                                    </span>
+                                </div>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub Actions</li>
+                                    <li class="tech-list__item"><i class="fa-brands fa-docker" aria-hidden="true"></i> Docker</li>
+                                    <li class="tech-list__item"><img src="assets/images/technologies/js.png" alt="" loading="lazy"> JavaScript</li>
+                                    <li class="tech-list__item">Cypress</li>
+                                    <li class="tech-list__item"><i class="fa-brands fa-slack" aria-hidden="true"></i> Slack</li>
+                                </ul>
+                                <span class="timeline__date">Déc. 2024 - Janv. 2025</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline__period">
+                            <p class="timeline__period-dates">2021 - 2024</p>
+                            <span class="timeline__period-logo"><img src="assets/images/education/iut-logo.png" alt=""></span>
+                            <p class="timeline__period-school"><strong>IUT de Blagnac</strong> BUT Informatique</p>
+                        </div>
 
                         <div class="timeline__entry tone-develop">
                             <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-1" aria-label="Afficher le projet : réalisation d'une application réelle avec un client réel"></button>
@@ -484,6 +664,30 @@
                                     <li class="tech-list__item"><img src="assets/images/technologies/mysql.png" alt="" loading="lazy"> MySQL</li>
                                 </ul>
                                 <span class="timeline__date">21/03/2023</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline__entry tone-develop">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-dailybank" aria-label="Afficher le projet : DailyBank"></button>
+                            <div class="timeline__card" id="project-dailybank">
+                                <h4 class="timeline__title"><span class="timeline__skill">Développer</span>DailyBank&nbsp;: gestion de comptes bancaires</h4>
+                                <p><strong>Objectif :</strong> Réaliser une application de gestion de comptes bancaires de dépôt pour des clients déjà créés, avec la possibilité de débiter, de créditer ou de réaliser un virement.</p>
+                                <p><strong>Apprentissages :</strong><br>
+                                    <span class="bullet tone-develop">•</span> Développer des interfaces utilisateurs.<br>
+                                    <span class="bullet tone-develop">•</span> Implémenter des conceptions simples.<br>
+                                    <span class="bullet tone-project">•</span> Formaliser les besoins du client et définir une démarche de suivi de projet.
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE2.01-2.05">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                </div>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><img src="assets/images/technologies/java.png" alt="" loading="lazy"> Java</li>
+                                    <li class="tech-list__item"><img src="assets/images/technologies/javafx.png" alt="" loading="lazy"> JavaFX</li>
+                                </ul>
+                                <span class="timeline__date">Mars - Juin 2022</span>
                             </div>
                         </div>
 

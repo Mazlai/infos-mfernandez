@@ -1462,6 +1462,14 @@ html.lenis {
     filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
 }
 
+/* Dark logos need a light plate */
+.project-card__media--light img {
+    padding: var(--space-5);
+    border-radius: var(--radius);
+    background: #fff;
+    filter: none;
+}
+
 .project-card__body {
     display: flex;
     flex-direction: column;
@@ -1485,6 +1493,12 @@ html.lenis {
 .project-card__type {
     font-weight: 400;
     color: var(--text-subtle);
+}
+
+.project-card__meta {
+    margin: 0;
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
 }
 
 .badge {
@@ -1667,6 +1681,67 @@ html.lenis {
     margin-bottom: 0;
 }
 
+/* School change: its logo sits on the line, on a rule crossing the whole timeline */
+.timeline__period {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    column-gap: var(--space-4);
+    align-items: center;
+    margin: var(--space-8) 0 var(--space-6);
+}
+
+.timeline__period:first-child {
+    margin-top: 0;
+}
+
+.timeline__period p {
+    margin: 0;
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+}
+
+.timeline__period-logo {
+    display: flex;
+    grid-row: 1 / 3;
+    grid-column: 1;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 7px; /* keeps a square logo inside the circle */
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 6px var(--bg);
+}
+
+.timeline__period-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.timeline__period-school {
+    grid-row: 1;
+    grid-column: 2;
+}
+
+.timeline__period-school strong {
+    display: block;
+    margin-right: 6px;
+    font-family: var(--font-display);
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    color: var(--text);
+}
+
+.timeline__period-dates {
+    grid-row: 2;
+    grid-column: 2;
+    font-variant-numeric: tabular-nums;
+}
+
 /* Dot button: a "+" that turns into a "×" once open */
 .timeline__toggle {
     position: absolute;
@@ -1793,6 +1868,15 @@ html.lenis {
     margin: var(--space-4) 0 0;
 }
 
+.timeline__private {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 0;
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+}
+
 .tech-list {
     display: flex;
     flex-wrap: wrap;
@@ -1819,6 +1903,14 @@ html.lenis {
     height: 14px;
     object-fit: contain;
 }
+
+.tech-list__item .fa-brands { font-size: 14px; }
+.tech-list__item .fa-angular { color: #ff4d6a; }
+.tech-list__item .fa-react { color: #61dafb; }
+.tech-list__item .fa-docker { color: #3fa9f5; }
+.tech-list__item .fa-bootstrap { color: #a98bdc; }
+.tech-list__item .fa-node-js { color: #7cc26a; }
+.tech-list__item .fa-ubuntu { color: #f0724a; }
 
 .timeline__date {
     display: block;
@@ -2170,6 +2262,52 @@ textarea.form-input {
     .timeline__card {
         width: 45%;
         margin-left: 0;
+    }
+
+    .timeline__period {
+        grid-template-columns: 1fr 56px 1fr;
+        column-gap: var(--space-5);
+    }
+
+    .timeline__period-logo {
+        grid-row: 1;
+        grid-column: 2;
+        width: 56px;
+        height: 56px;
+        padding: 9px;
+    }
+
+    .timeline__period-dates,
+    .timeline__period-school {
+        display: flex;
+        grid-row: 1;
+        align-items: center;
+    }
+
+    /* The rule starts after the text, on both sides of the logo */
+    .timeline__period-dates::before,
+    .timeline__period-school::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+    }
+
+    .timeline__period-dates {
+        grid-column: 1;
+    }
+
+    .timeline__period-dates::before {
+        margin-right: var(--space-4);
+        background: linear-gradient(90deg, transparent, var(--border-strong));
+    }
+
+    .timeline__period-school {
+        grid-column: 3;
+    }
+
+    .timeline__period-school::after {
+        margin-left: var(--space-4);
+        background: linear-gradient(90deg, var(--border-strong), transparent);
     }
 
     .timeline__entry:nth-child(even) .timeline__card {
