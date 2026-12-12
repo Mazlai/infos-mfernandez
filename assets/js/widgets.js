@@ -1,5 +1,5 @@
 /*
- * Live widgets of the "À propos" section: weather and time in Toulouse, position of the
+ * Live widgets of the "En direct" section: weather and time in Toulouse, position of the
  * International Space Station.
  *
  * Both services are free, need no key and set no cookie. They are only contacted when the widgets

@@ -143,40 +143,6 @@
                             </ol>
                             <p class="tile__text">Un choix pour élargir ma palette et acquérir des connaissances transverses, en développement applicatif comme en web.</p>
                         </div>
-
-                        <!-- Live widgets, filled in by assets/js/widgets.js -->
-                        <div class="tile widget widget--weather reveal" data-widget="weather">
-                            <div class="widget__head">
-                                <h3 class="tile__label">Toulouse</h3>
-                                <p class="widget__clock" data-weather="clock"></p>
-                            </div>
-                            <p class="widget__temperature">
-                                <span data-weather="temperature">…</span>
-                                <i class="fa-solid fa-cloud-sun widget__weather-icon" data-weather="icon" aria-hidden="true"></i>
-                            </p>
-                            <p class="widget__summary" data-weather="summary">Chargement de la météo</p>
-                            <div class="sun-arc">
-                                <div class="sun-arc__sky" aria-hidden="true"><span class="sun-arc__sun"></span></div>
-                                <p class="sun-arc__times">
-                                    <span><span class="sr-only">Lever du soleil : </span><span data-weather="sunrise"></span></span>
-                                    <span><span class="sr-only">Coucher du soleil : </span><span data-weather="sunset"></span></span>
-                                </p>
-                            </div>
-                            <p class="widget__source">Données <a href="https://open-meteo.com/">Open-Meteo</a></p>
-                        </div>
-
-                        <div class="tile tile--wide widget widget--iss reveal" data-widget="iss">
-                            <div class="widget__head">
-                                <h3 class="tile__label">La Station spatiale internationale, en direct</h3>
-                            </div>
-                            <p class="widget__headline" data-iss="headline">Recherche de la station…</p>
-                            <p class="widget__summary" data-iss="details">Un tour de la Terre en 93 minutes environ</p>
-                            <div class="iss-map" role="img" aria-label="Carte du monde avec la position de la Station spatiale internationale et celle de Toulouse">
-                                <canvas class="iss-map__canvas"></canvas>
-                                <span class="iss-map__station"></span>
-                            </div>
-                            <p class="widget__source">Données <a href="https://wheretheiss.at/">Where the ISS at?</a></p>
-                        </div>
                     </div>
 
                     <h3 class="section__subtitle reveal">Mon parcours d'études</h3>
@@ -743,6 +709,54 @@
                         <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
                         <span><strong>Précision :</strong> l'ensemble des puces colorées font référence aux couleurs des compétences illustrées ci-dessus.</span>
                     </p>
+                </div>
+
+            </section>
+
+            <!-- Live widgets, filled in by assets/js/widgets.js -->
+            <section class="section" id="live">
+
+                <div class="section__inner">
+
+                    <div class="section-head">
+                        <p class="section-head__eyebrow">En direct</p>
+                        <h2 class="section-head__title">Pendant ce temps, à Toulouse et dans l'espace</h2>
+                    </div>
+
+                    <div class="tile-grid">
+                        <div class="tile widget widget--weather reveal" data-widget="weather">
+                            <div class="widget__head">
+                                <h3 class="tile__label">Toulouse</h3>
+                                <p class="widget__clock" data-weather="clock"></p>
+                            </div>
+                            <p class="widget__temperature">
+                                <span data-weather="temperature">…</span>
+                                <i class="fa-solid fa-cloud-sun widget__weather-icon" data-weather="icon" aria-hidden="true"></i>
+                            </p>
+                            <p class="widget__summary" data-weather="summary">Chargement de la météo</p>
+                            <div class="sun-arc">
+                                <div class="sun-arc__sky" aria-hidden="true"><span class="sun-arc__sun"></span></div>
+                                <p class="sun-arc__times">
+                                    <span><span class="sr-only">Lever du soleil : </span><span data-weather="sunrise"></span></span>
+                                    <span><span class="sr-only">Coucher du soleil : </span><span data-weather="sunset"></span></span>
+                                </p>
+                            </div>
+                            <p class="widget__source">Données <a href="https://open-meteo.com/">Open-Meteo</a></p>
+                        </div>
+
+                        <div class="tile tile--wide widget widget--iss reveal" data-widget="iss">
+                            <div class="widget__head">
+                                <h3 class="tile__label">La Station spatiale internationale</h3>
+                            </div>
+                            <p class="widget__headline" data-iss="headline">Recherche de la station…</p>
+                            <p class="widget__summary" data-iss="details">Un tour de la Terre en 93 minutes environ</p>
+                            <div class="iss-map" role="img" aria-label="Carte du monde avec la position de la Station spatiale internationale et celle de Toulouse">
+                                <canvas class="iss-map__canvas"></canvas>
+                                <span class="iss-map__station"></span>
+                            </div>
+                            <p class="widget__source">Données <a href="https://wheretheiss.at/">Where the ISS at?</a></p>
+                        </div>
+                    </div>
                 </div>
 
             </section>

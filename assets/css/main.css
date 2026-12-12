@@ -567,6 +567,7 @@ html.lenis {
 #about { --nebula: 0.10 0.20 0.72; }
 #skills { --nebula: 0.02 0.42 0.40; }
 #projects { --nebula: 0.58 0.24 0.04; }
+#live { --nebula: 0.34 0.10 0.66; }
 #contact { --nebula: 0.40 0.05 0.05; }
 
 /* Subtle divider between sections. --divider is animated from 0 by motion.js */
@@ -1083,7 +1084,7 @@ html.lenis {
 
 /* Without scripts the widgets would stay empty */
 @media (scripting: none) {
-    .widget {
+    #live {
         display: none;
     }
 }
