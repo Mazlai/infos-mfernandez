@@ -400,6 +400,46 @@ html.lenis {
     font-size: 13px;
 }
 
+/*---| Language switcher (French at the root, English in /en/, Dutch in /nl/) |---*/
+
+.lang-switch {
+    display: flex;
+    flex-shrink: 0;
+    gap: 2px;
+    margin-right: var(--space-4);
+    padding: 3px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+}
+
+.lang-switch__link {
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.lang-switch__link:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.lang-switch__link[aria-current="page"] {
+    color: #fff;
+    background: var(--accent-soft);
+}
+
+/* Legal notice: the switcher comes last, after the back link */
+.site-header--simple .lang-switch {
+    margin: 0 0 0 var(--space-5);
+}
+
 /*---| Mobile menu buttons |---*/
 
 .menu-toggle,
@@ -2401,6 +2441,16 @@ textarea.form-input {
         background: var(--accent-soft);
     }
 
+    .lang-switch {
+        align-self: flex-start;
+        margin: 0 var(--space-5) var(--space-4);
+    }
+
+    .lang-switch__link {
+        padding: 8px 14px;
+        font-size: 13px;
+    }
+
     .site-header__cta {
         margin-top: auto;
         padding: var(--space-4) var(--space-5) 0;
@@ -2422,6 +2472,16 @@ textarea.form-input {
         padding: 0;
         background: none;
         border: 0;
+    }
+
+    .site-header--simple .lang-switch {
+        align-self: center;
+        margin: 0 0 0 var(--space-3);
+    }
+
+    .site-header--simple .lang-switch__link {
+        padding: 6px 10px;
+        font-size: 12px;
     }
 
     .site-header--simple .site-header__panel .brand {
@@ -2562,6 +2622,20 @@ textarea.form-input {
     .info-card__row {
         flex-direction: column;
         align-items: flex-start;
+    }
+
+    /* Legal notice: room for the language switcher. The back link keeps its arrow, the text stays for screen readers */
+    .back-link {
+        padding: 8px;
+    }
+
+    .back-link__text {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
     }
 }
 

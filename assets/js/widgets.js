@@ -4,6 +4,8 @@
  *
  * Both services are free, need no key and set no cookie. They are only contacted when the widgets
  * get close to the viewport, and each widget stays readable if its service does not answer.
+ *
+ * Texts follow the page language, PAGE_LANG, set by main.js (loaded first).
  */
 
 /*---| Shared helpers |---*/
@@ -49,19 +51,47 @@ function watchVisibility(element, margin, onChange) {
     const sunrise = widget.querySelector('[data-weather="sunrise"]');
     const sunset = widget.querySelector('[data-weather="sunset"]');
 
-    // WMO weather codes, grouped: [codes, label, day icon, night icon, sky]
+    // WMO weather codes, grouped: [codes, condition, day icon, night icon, sky]
     const CONDITIONS = [
-        [[0], 'Ciel dégagé', 'fa-sun', 'fa-moon', 'clear'],
-        [[1, 2], 'Quelques nuages', 'fa-cloud-sun', 'fa-cloud-moon', 'clear'],
-        [[3], 'Ciel couvert', 'fa-cloud', 'fa-cloud', 'grey'],
-        [[45, 48], 'Brouillard', 'fa-smog', 'fa-smog', 'grey'],
-        [[51, 53, 55, 56, 57], 'Bruine', 'fa-cloud-rain', 'fa-cloud-rain', 'grey'],
-        [[61, 63, 65, 66, 67], 'Pluie', 'fa-cloud-showers-heavy', 'fa-cloud-showers-heavy', 'grey'],
-        [[80, 81, 82], 'Averses', 'fa-cloud-showers-heavy', 'fa-cloud-showers-heavy', 'grey'],
-        [[71, 73, 75, 77, 85, 86], 'Neige', 'fa-snowflake', 'fa-snowflake', 'grey'],
-        [[95, 96, 99], 'Orage', 'fa-cloud-bolt', 'fa-cloud-bolt', 'grey'],
+        [[0], 'clear', 'fa-sun', 'fa-moon', 'clear'],
+        [[1, 2], 'fewClouds', 'fa-cloud-sun', 'fa-cloud-moon', 'clear'],
+        [[3], 'overcast', 'fa-cloud', 'fa-cloud', 'grey'],
+        [[45, 48], 'fog', 'fa-smog', 'fa-smog', 'grey'],
+        [[51, 53, 55, 56, 57], 'drizzle', 'fa-cloud-rain', 'fa-cloud-rain', 'grey'],
+        [[61, 63, 65, 66, 67], 'rain', 'fa-cloud-showers-heavy', 'fa-cloud-showers-heavy', 'grey'],
+        [[80, 81, 82], 'showers', 'fa-cloud-showers-heavy', 'fa-cloud-showers-heavy', 'grey'],
+        [[71, 73, 75, 77, 85, 86], 'snow', 'fa-snowflake', 'fa-snowflake', 'grey'],
+        [[95, 96, 99], 'storm', 'fa-cloud-bolt', 'fa-cloud-bolt', 'grey'],
     ];
 
+    const TEXT = {
+        fr: {
+            conditions: {
+                clear: 'Ciel dégagé', fewClouds: 'Quelques nuages', overcast: 'Ciel couvert', fog: 'Brouillard',
+                drizzle: 'Bruine', rain: 'Pluie', showers: 'Averses', snow: 'Neige', storm: 'Orage',
+            },
+            feelsLike: 'ressenti',
+            unavailable: 'Météo indisponible pour le moment',
+        },
+        en: {
+            conditions: {
+                clear: 'Clear sky', fewClouds: 'A few clouds', overcast: 'Overcast', fog: 'Fog',
+                drizzle: 'Drizzle', rain: 'Rain', showers: 'Showers', snow: 'Snow', storm: 'Thunderstorm',
+            },
+            feelsLike: 'feels like',
+            unavailable: 'Weather unavailable right now',
+        },
+        nl: {
+            conditions: {
+                clear: 'Onbewolkt', fewClouds: 'Licht bewolkt', overcast: 'Zwaar bewolkt', fog: 'Mist',
+                drizzle: 'Motregen', rain: 'Regen', showers: 'Buien', snow: 'Sneeuw', storm: 'Onweer',
+            },
+            feelsLike: 'voelt als',
+            unavailable: 'Weer op dit moment niet beschikbaar',
+        },
+    }[PAGE_LANG];
+
+    // 24-hour "HH:MM" in every language: toMinutes() also reads the clock's text
     const timeFormat = new Intl.DateTimeFormat('fr-FR', {
         hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Paris',
     });
@@ -92,11 +122,12 @@ function watchVisibility(element, margin, onChange) {
         try {
             const { current, daily } = await fetchJson(API_URL, 12000);
             const condition = CONDITIONS.find(([codes]) => codes.includes(current.weather_code));
-            const [, label, dayIcon, nightIcon, sky] = condition || [null, 'Toulouse', 'fa-cloud', 'fa-cloud', 'grey'];
+            const [, conditionKey, dayIcon, nightIcon, sky] = condition || [null, null, 'fa-cloud', 'fa-cloud', 'grey'];
+            const label = conditionKey ? TEXT.conditions[conditionKey] : 'Toulouse';
             const isDay = current.is_day === 1;
 
             temperature.textContent = `${Math.round(current.temperature_2m)}°`;
-            summary.textContent = `${label}, ressenti ${Math.round(current.apparent_temperature)}°`;
+            summary.textContent = `${label}, ${TEXT.feelsLike} ${Math.round(current.apparent_temperature)}°`;
             icon.className = `fa-solid ${isDay ? dayIcon : nightIcon} widget__weather-icon`;
             widget.dataset.sky = isDay ? sky : 'night';
 
@@ -109,7 +140,7 @@ function watchVisibility(element, margin, onChange) {
             lastFetch = 0; // try again next time the widget comes into view
             if (!widget.classList.contains('is-loaded')) {
                 temperature.textContent = '–';
-                summary.textContent = 'Météo indisponible pour le moment';
+                summary.textContent = TEXT.unavailable;
             }
         }
     }
@@ -131,6 +162,30 @@ function watchVisibility(element, margin, onChange) {
     const headline = widget.querySelector('[data-iss="headline"]');
     const details = widget.querySelector('[data-iss="details"]');
     const context = canvas.getContext('2d');
+
+    const TEXT = {
+        fr: {
+            locale: 'fr-FR',
+            passing: (km) => `Elle passe à ${km} km de Toulouse`,
+            away: (km) => `À ${km} km de Toulouse`,
+            details: (altitude, speed) => `${altitude} km d'altitude, ${speed} km/h`,
+            unavailable: 'Position indisponible pour le moment',
+        },
+        en: {
+            locale: 'en-GB',
+            passing: (km) => `Passing ${km} km from Toulouse`,
+            away: (km) => `${km} km from Toulouse`,
+            details: (altitude, speed) => `${altitude} km above the Earth, ${speed} km/h`,
+            unavailable: 'Position unavailable right now',
+        },
+        nl: {
+            locale: 'nl-NL',
+            passing: (km) => `Vliegt voorbij op ${km} km van Toulouse`,
+            away: (km) => `Op ${km} km van Toulouse`,
+            details: (altitude, speed) => `${altitude} km boven de aarde, ${speed} km/u`,
+            unavailable: 'Positie op dit moment niet beschikbaar',
+        },
+    }[PAGE_LANG];
 
     // World map: one hex string per row of 120 dots, 3 degrees apart, from 79.5° N to 52.5° S
     const LAND_ROWS = [
@@ -288,9 +343,9 @@ function watchVisibility(element, margin, onChange) {
         if (!orbit) return;
         const km = distance(positionAt(Date.now()), TOULOUSE);
         // Rounded to 10 km: the figure moves, without flickering
-        const rounded = (Math.round(km / 10) * 10).toLocaleString('fr-FR');
-        headline.textContent = km < 2200 ? `Elle passe à ${rounded} km de Toulouse` : `À ${rounded} km de Toulouse`;
-        details.textContent = `${Math.round(orbit.altitude)} km d'altitude, ${Math.round(orbit.velocity).toLocaleString('fr-FR')} km/h`;
+        const rounded = (Math.round(km / 10) * 10).toLocaleString(TEXT.locale);
+        headline.textContent = km < 2200 ? TEXT.passing(rounded) : TEXT.away(rounded);
+        details.textContent = TEXT.details(Math.round(orbit.altitude), Math.round(orbit.velocity).toLocaleString(TEXT.locale));
     }
 
     /*---| Data |---*/
@@ -310,7 +365,7 @@ function watchVisibility(element, margin, onChange) {
             tick();
         } catch (error) {
             nextSync = Date.now() + RETRY_MS;
-            if (!orbit) headline.textContent = 'Position indisponible pour le moment';
+            if (!orbit) headline.textContent = TEXT.unavailable;
         } finally {
             syncing = false;
         }

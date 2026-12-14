@@ -14,6 +14,13 @@
         <meta name="mobile-web-app-capable" content="yes">
         <link rel="icon" href="assets/images/favicon.ico">
 
+        <!-- Language versions: French at the root, English in /en/, Dutch in /nl/ -->
+        <link rel="canonical" href="https://mazlai.github.io/infos-mfernandez/">
+        <link rel="alternate" hreflang="fr" href="https://mazlai.github.io/infos-mfernandez/">
+        <link rel="alternate" hreflang="en" href="https://mazlai.github.io/infos-mfernandez/en/">
+        <link rel="alternate" hreflang="nl" href="https://mazlai.github.io/infos-mfernandez/nl/">
+        <link rel="alternate" hreflang="x-default" href="https://mazlai.github.io/infos-mfernandez/">
+
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,6 +59,11 @@
                     <a class="main-nav__link" href="#about">CV / À propos</a>
                     <a class="main-nav__link" href="#skills">Compétences</a>
                     <a class="main-nav__link" href="#projects">Projets</a>
+                </nav>
+                <nav class="lang-switch" aria-label="Langue">
+                    <a class="lang-switch__link" href="index.html" hreflang="fr" lang="fr" aria-current="page">FR<span class="sr-only"> – Français</span></a>
+                    <a class="lang-switch__link" href="en/index.html" hreflang="en" lang="en">EN<span class="sr-only"> – English</span></a>
+                    <a class="lang-switch__link" href="nl/index.html" hreflang="nl" lang="nl">NL<span class="sr-only"> – Nederlands</span></a>
                 </nav>
                 <div class="site-header__cta">
                     <a class="btn-primary site-header__cta-btn" href="#contact">Me contacter</a>
@@ -153,8 +165,8 @@
                                 <img src="assets/images/education/deodat-logo.jpg" alt="Logo du lycée Déodat de Séverac" loading="lazy">
                             </span>
                             <div>
-                                <h4 class="education-card__title">Baccalauréat Général - Maths &amp; NSI</h4>
-                                <p class="education-card__meta">Option Maths Expertes</p>
+                                <h4 class="education-card__title">Baccalauréat général - Maths &amp; NSI</h4>
+                                <p class="education-card__meta">Option Maths expertes</p>
                                 <p class="education-card__meta">Lycée Déodat de Séverac • 2018 - 2021 | Toulouse • 31300</p>
                                 <p class="education-card__result">Admis avec mention très bien</p>
                             </div>
@@ -349,7 +361,7 @@
                                         </div>
 
                                         <div>
-                                            <p class="project-card__objective"><strong>Objectif :</strong> Création et refonte d'un site web dynamique facilitant des démarches répétitives et contraignantes (temps de bénévolat, gestion des activités etc.).</p>
+                                            <p class="project-card__objective"><strong>Objectif :</strong> Création et refonte d'un site web dynamique facilitant des démarches répétitives et contraignantes (temps de bénévolat, gestion des activités, etc.).</p>
                                             <p class="project-card__learnings-title"><strong>Apprentissages :</strong></p>
                                             <ul class="learning-list">
                                                 <li class="learning-list__item tone-develop">Appliquer des principes d'accessibilité et d'ergonomie</li>
@@ -387,7 +399,7 @@
                                         </div>
 
                                         <div>
-                                            <p class="project-card__objective"><strong>Objectif :</strong> Mise en place d'un site internet de commerce en ligne d'oeuvres d'art digitales et création d'une application permettant le paramétrage de données associées à un entrepôt (alertes, capteurs).</p>
+                                            <p class="project-card__objective"><strong>Objectif :</strong> Mise en place d'un site internet de commerce en ligne d'œuvres d'art digitales et création d'une application permettant le paramétrage de données associées à un entrepôt (alertes, capteurs).</p>
                                             <p class="project-card__learnings-title"><strong>Apprentissages :</strong></p>
                                             <ul class="learning-list">
                                                 <li class="learning-list__item tone-admin">Concevoir des applications communicantes</li>
@@ -718,7 +730,7 @@
                             <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-4" aria-label="Afficher le projet : organisation d'un travail en équipe"></button>
                             <div class="timeline__card" id="project-4">
                                 <h4 class="timeline__title"><span class="timeline__skill">Travailler en équipe</span>Organisation d'un travail en équipe</h4>
-                                <p><strong>Objectif :</strong> Présenter un bilan de projet ainsi que les stratégies mises en oeuvre pour un travail d'équipe efficace.</p>
+                                <p><strong>Objectif :</strong> Présenter un bilan de projet ainsi que les stratégies mises en œuvre pour un travail d'équipe efficace.</p>
                                 <p><strong>Apprentissage :</strong><br>
                                     <span class="bullet tone-team">•</span> Acquérir les compétences interpersonnelles pour travailler en équipe.
                                 </p>
@@ -826,7 +838,7 @@
                                 <h4 class="timeline__title"><span class="timeline__skill">Optimiser</span>Comparaison d'approches algorithmiques</h4>
                                 <p><strong>Objectif :</strong> Implémenter des algorithmes de recherche tout en étudiant la complexité de ces derniers.</p>
                                 <p><strong>Apprentissage :</strong><br>
-                                    <span class="bullet tone-optimize">•</span> Comparer des algorithmes pour des problèmes classiques (tris simple, recherche).
+                                    <span class="bullet tone-optimize">•</span> Comparer des algorithmes pour des problèmes classiques (tris simples, recherche).
                                 </p>
                                 <div class="timeline__links">
                                     <a class="btn-secondary" href="https://github.com/Mazlai/SAE1.02">
@@ -872,7 +884,7 @@
                             <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-11" aria-label="Afficher le projet : implémentation d'un besoin client"></button>
                             <div class="timeline__card" id="project-11">
                                 <h4 class="timeline__title"><span class="timeline__skill">Développer</span>Implémentation d'un besoin client</h4>
-                                <p><strong>Objectif :</strong> Réaliser un programme Java permettant l'analyse d'une liste d'étudiants et d'en tirer au sort l'un d'entre-eux.</p>
+                                <p><strong>Objectif :</strong> Réaliser un programme Java permettant d'analyser une liste d'étudiants et d'en tirer au sort l'un d'entre eux.</p>
                                 <p><strong>Apprentissage :</strong><br>
                                     <span class="bullet tone-develop">•</span> Faire des essais et évaluer leurs résultats.
                                 </p>
@@ -894,7 +906,7 @@
                             <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-12" aria-label="Afficher le projet : recueil de besoins"></button>
                             <div class="timeline__card" id="project-12">
                                 <h4 class="timeline__title"><span class="timeline__skill">Conduire un projet</span>Recueil de besoins</h4>
-                                <p><strong>Objectif :</strong> Chercher une organisation et savoir recueillir puis retransmettre le besoin du client pour un projet (application, produit, activité etc.) donné.</p>
+                                <p><strong>Objectif :</strong> Chercher une organisation et savoir recueillir puis retransmettre le besoin du client pour un projet (application, produit, activité, etc.) donné.</p>
                                 <p><strong>Apprentissage :</strong><br>
                                     <span class="bullet tone-project">•</span> Appréhender les besoins du client.
                                 </p>
@@ -911,7 +923,7 @@
 
                     <p class="legend reveal">
                         <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-                        <span><strong>Précision :</strong> l'ensemble des puces colorées font référence aux couleurs des compétences illustrées ci-dessus.</span>
+                        <span><strong>Précision :</strong> l'ensemble des puces colorées fait référence aux couleurs des compétences illustrées ci-dessus.</span>
                     </p>
                 </div>
 

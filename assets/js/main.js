@@ -3,6 +3,11 @@
  * Every module checks for its own elements, so the file is shared by all pages.
  */
 
+/*---| Page language |---*/
+// French at the root, English in /en/, Dutch in /nl/: the scripts' texts follow <html lang>.
+// Also used by widgets.js, which is loaded after this file.
+const PAGE_LANG = ['en', 'nl'].includes(document.documentElement.lang) ? document.documentElement.lang : 'fr';
+
 /*---| Contact e-mail |---*/
 // The address is stored reversed and rebuilt at runtime, so it never appears in plain text
 // in the HTML or in the repository. This stops address-harvesting bots, not a human reading the code.
@@ -182,6 +187,33 @@ const CONTACT_EMAIL = ['moc.liamg', '00313zednanref.leakcim']
     const accessKey = form.querySelector('input[name="access_key"]');
     const captcha = initCaptcha(form.querySelector('.form-captcha'));
 
+    const TEXT = {
+        fr: {
+            subjectTag: '[Portfolio]',
+            captchaMissing: `La vérification anti-spam n'a pas pu se charger. Vous pouvez m'écrire directement à ${CONTACT_EMAIL}.`,
+            captchaRequired: 'Merci de valider la vérification anti-spam avant l\'envoi.',
+            sending: 'Envoi en cours…',
+            sent: 'Merci, votre message a bien été envoyé.',
+            failed: `L'envoi a échoué. Vous pouvez m'écrire directement à ${CONTACT_EMAIL}.`,
+        },
+        en: {
+            subjectTag: '[Portfolio EN]', // the tag shows which language to reply in
+            captchaMissing: `The anti-spam check could not load. You can email me directly at ${CONTACT_EMAIL}.`,
+            captchaRequired: 'Please complete the anti-spam check before sending.',
+            sending: 'Sending…',
+            sent: 'Thank you, your message has been sent.',
+            failed: `Your message could not be sent. You can email me directly at ${CONTACT_EMAIL}.`,
+        },
+        nl: {
+            subjectTag: '[Portfolio NL]',
+            captchaMissing: `De anti-spamcontrole kon niet worden geladen. Je kunt me ook rechtstreeks mailen op ${CONTACT_EMAIL}.`,
+            captchaRequired: 'Rond eerst de anti-spamcontrole af voordat je je bericht verstuurt.',
+            sending: 'Bezig met versturen…',
+            sent: 'Bedankt, je bericht is verstuurd.',
+            failed: `Het versturen is mislukt. Je kunt me ook rechtstreeks mailen op ${CONTACT_EMAIL}.`,
+        },
+    }[PAGE_LANG];
+
     function setStatus(message, type) {
         status.textContent = message;
         status.className = 'form-status' + (type ? ` is-${type}` : '');
@@ -202,20 +234,20 @@ const CONTACT_EMAIL = ['moc.liamg', '00313zednanref.leakcim']
 
         if (captcha) {
             if (!captcha.isReady()) {
-                setStatus(`La vérification anti-spam n'a pas pu se charger. Vous pouvez m'écrire directement à ${CONTACT_EMAIL}.`, 'error');
+                setStatus(TEXT.captchaMissing, 'error');
                 return;
             }
             const token = captcha.getToken();
             if (!token) {
-                setStatus('Merci de valider la vérification anti-spam avant l\'envoi.', 'error');
+                setStatus(TEXT.captchaRequired, 'error');
                 return;
             }
             data['h-captcha-response'] = token;
         }
 
-        data.subject = `[Portfolio] ${data.subject}`;
+        data.subject = `${TEXT.subjectTag} ${data.subject}`;
         submitBtn.disabled = true;
-        setStatus('Envoi en cours…');
+        setStatus(TEXT.sending);
 
         try {
             const response = await fetch(form.action, {
@@ -228,9 +260,9 @@ const CONTACT_EMAIL = ['moc.liamg', '00313zednanref.leakcim']
             if (!response.ok || !result.success) throw new Error(result.message);
 
             form.reset();
-            setStatus('Merci, votre message a bien été envoyé.', 'success');
+            setStatus(TEXT.sent, 'success');
         } catch (error) {
-            setStatus(`L'envoi a échoué. Vous pouvez m'écrire directement à ${CONTACT_EMAIL}.`, 'error');
+            setStatus(TEXT.failed, 'error');
         } finally {
             submitBtn.disabled = false;
             // A captcha token is single-use: ask for a new check before any other message
@@ -246,7 +278,7 @@ const CONTACT_EMAIL = ['moc.liamg', '00313zednanref.leakcim']
     function initCaptcha(container) {
         if (!container) return null;
 
-        const SCRIPT_URL = 'https://js.hcaptcha.com/1/api.js?render=explicit&recaptchacompat=off&hl=fr&onload=onHCaptchaLoad';
+        const SCRIPT_URL = `https://js.hcaptcha.com/1/api.js?render=explicit&recaptchacompat=off&hl=${PAGE_LANG}&onload=onHCaptchaLoad`;
         const NORMAL_WIDTH = 303; // width of the "normal" widget, in px
         let widgetId = null;
         let requested = false;
