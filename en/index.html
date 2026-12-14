@@ -2,120 +2,1046 @@
 <!-- English version of the French page at the root of the site: a content change goes into the three languages -->
 <html lang="en">
 
-<head>
-    <meta charset="UTF-8">
-    <!-- GitHub Pages cannot send HTTP headers: the security policy is declared here instead -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://kit.fontawesome.com https://ka-f.fontawesome.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://ka-f.fontawesome.com; font-src 'self' https://fonts.gstatic.com https://ka-f.fontawesome.com; img-src 'self' data:; connect-src 'self' https://ka-f.fontawesome.com; form-action 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
-    <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Legal notice — Mickael FERNANDEZ</title>
-    <meta name="theme-color" content="#0b0b0c">
-    <meta name="mobile-web-app-capable" content="yes">
-    <link rel="icon" href="../assets/images/favicon.ico">
+    <head>
+        <meta charset="UTF-8">
+        <!-- GitHub Pages cannot send HTTP headers: the security policy is declared here instead -->
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://kit.fontawesome.com https://ka-f.fontawesome.com https://hcaptcha.com https://*.hcaptcha.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://ka-f.fontawesome.com https://hcaptcha.com https://*.hcaptcha.com; font-src 'self' https://fonts.gstatic.com https://ka-f.fontawesome.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com https://api.open-meteo.com https://api.wheretheiss.at https://ka-f.fontawesome.com https://hcaptcha.com https://*.hcaptcha.com; frame-src https://hcaptcha.com https://*.hcaptcha.com; form-action https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+        <meta name="referrer" content="strict-origin-when-cross-origin">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Mickael FERNANDEZ — Web developer portfolio</title>
+        <meta name="description" content="Portfolio of Mickael FERNANDEZ, full-stack web developer at VAL Software: education, skills, projects and contact.">
+        <meta name="theme-color" content="#0b0b0c">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="mobile-web-app-capable" content="yes">
+        <link rel="icon" href="../assets/images/favicon.ico">
 
-    <!-- Language versions: French at the root, English in /en/, Dutch in /nl/ -->
-    <link rel="canonical" href="https://mazlai.github.io/infos-mfernandez/en/legal-notice.html">
-    <link rel="alternate" hreflang="fr" href="https://mazlai.github.io/infos-mfernandez/legal-notice.html">
-    <link rel="alternate" hreflang="en" href="https://mazlai.github.io/infos-mfernandez/en/legal-notice.html">
-    <link rel="alternate" hreflang="nl" href="https://mazlai.github.io/infos-mfernandez/nl/legal-notice.html">
-    <link rel="alternate" hreflang="x-default" href="https://mazlai.github.io/infos-mfernandez/legal-notice.html">
+        <!-- Language versions: French at the root, English in /en/, Dutch in /nl/ -->
+        <link rel="canonical" href="https://mazlai.github.io/infos-mfernandez/en/">
+        <link rel="alternate" hreflang="fr" href="https://mazlai.github.io/infos-mfernandez/">
+        <link rel="alternate" hreflang="en" href="https://mazlai.github.io/infos-mfernandez/en/">
+        <link rel="alternate" hreflang="nl" href="https://mazlai.github.io/infos-mfernandez/nl/">
+        <link rel="alternate" hreflang="x-default" href="https://mazlai.github.io/infos-mfernandez/">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:ital,wght@0,500;0,600;0,700;1,300&display=swap">
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:ital,wght@0,500;0,600;0,700;1,300&display=swap">
 
-    <!-- Styles -->
-    <link rel="stylesheet" href="../assets/css/main.css">
+        <!-- Styles -->
+        <link rel="stylesheet" href="../assets/css/main.css">
 
-    <!-- Scripts -->
-    <script src="https://kit.fontawesome.com/1f1ef13669.js" crossorigin="anonymous"></script>
-    <script src="../assets/js/main.js" defer></script>
-    <script src="../assets/js/background.js" defer></script>
-</head>
+        <!-- Scripts (deferred scripts run in this order) -->
+        <script src="https://kit.fontawesome.com/1f1ef13669.js" crossorigin="anonymous"></script>
+        <script src="../assets/vendor/gsap.min.js" defer></script>
+        <script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
+        <script src="../assets/vendor/lenis.min.js" defer></script>
+        <script src="../assets/js/main.js" defer></script>
+        <script src="../assets/js/motion.js" defer></script>
+        <script src="../assets/js/background.js" defer></script>
+        <script src="../assets/js/widgets.js" defer></script>
+    </head>
 
-<body>
-    <!-- Continuous background (stars, nebula), drawn by assets/js/background.js -->
-    <canvas class="space-canvas" aria-hidden="true"></canvas>
+    <body>
 
-    <header class="site-header site-header--simple">
-        <div class="site-header__panel">
-            <a class="brand" href="index.html" aria-label="Mickael FERNANDEZ, back to the home page">
-                <span class="brand__first">MICKAEL</span>
-                <span class="brand__last">FERNANDEZ</span>
-            </a>
-            <a class="back-link" href="index.html">
-                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-                <span class="back-link__text">Back to the home page</span>
-            </a>
-            <nav class="lang-switch" aria-label="Language">
-                <a class="lang-switch__link" href="../legal-notice.html" hreflang="fr" lang="fr">FR<span class="sr-only"> – Français</span></a>
-                <a class="lang-switch__link" href="legal-notice.html" hreflang="en" lang="en" aria-current="page">EN<span class="sr-only"> – English</span></a>
-                <a class="lang-switch__link" href="../nl/legal-notice.html" hreflang="nl" lang="nl">NL<span class="sr-only"> – Nederlands</span></a>
-            </nav>
-        </div>
-    </header>
+        <!-- Continuous background (stars, nebula, planet), drawn by assets/js/background.js -->
+        <canvas class="space-canvas" aria-hidden="true"></canvas>
 
-    <main class="site-main">
-        <div class="legal">
-            <div class="legal__inner">
-                <div class="legal__card">
-                    <h1 class="legal__title fade-in">Legal notice</h1>
-
-                    <section class="legal-section fade-in">
-                        <h2 class="legal-section__title">Publisher</h2>
-
-                        <div class="info-card">
-                            <div class="info-card__row">
-                                <div class="avatar" aria-hidden="true">MF</div>
-                                <div>
-                                    <p class="info-card__name">Mr Mickael FERNANDEZ</p>
-                                    <!-- The address is inserted by main.js so that it never appears in the HTML source -->
-                                    <p class="info-card__text" data-email-slot>
-                                        <a class="text-link" href="index.html#contact">Contact me via the form</a>
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    <section class="legal-section fade-in">
-                        <h2 class="legal-section__title">Hosting</h2>
-
-                        <div class="info-card">
-                            <div class="info-card__row">
-                                <div class="host-icon" aria-hidden="true">
-                                    <i class="fa-brands fa-github"></i>
-                                </div>
-                                <div>
-                                    <p class="info-card__text">Site hosted by <a class="text-link" href="https://pages.github.com/">GitHub Pages</a>, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States.</p>
-                                    <p class="info-card__text">GitHub does not moderate the site in any way: it acts solely as its host.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    <section class="legal-section fade-in">
-                        <h2 class="legal-section__title">External services</h2>
-
-                        <div class="info-card">
-                            <p class="info-card__text">Some parts of the site come from other services. As with any website you visit, they receive your IP address when they load.</p>
-                            <p class="info-card__text"><strong>Weather and Space Station:</strong> <a class="text-link" href="https://open-meteo.com/">Open-Meteo</a> (data licensed under <a class="text-link" href="https://creativecommons.org/licenses/by/4.0/deed.en">CC BY 4.0</a>) and <a class="text-link" href="https://wheretheiss.at/">Where the ISS at?</a>. The weather shown is for Toulouse: your location is never requested.</p>
-                            <p class="info-card__text"><strong>Contact form:</strong> <a class="text-link" href="https://web3forms.com/">Web3Forms</a> delivers your message and <a class="text-link" href="https://www.hcaptcha.com/">hCaptcha</a> protects it from bots.</p>
-                            <p class="info-card__text"><strong>Fonts and icons:</strong> <a class="text-link" href="https://fonts.google.com/">Google Fonts</a> and <a class="text-link" href="https://fontawesome.com/">Font Awesome</a>.</p>
-                        </div>
-                    </section>
+        <header class="site-header">
+            <div class="site-header__panel" id="site-menu">
+                <div class="site-header__panel-top">
+                    <button type="button" class="menu-close" aria-label="Close menu"></button>
+                </div>
+                <a class="brand" href="#home" aria-label="Mickael FERNANDEZ, back to the home page">
+                    <span class="brand__first">MICKAEL</span>
+                    <span class="brand__last">FERNANDEZ</span>
+                </a>
+                <nav class="main-nav" aria-label="Main navigation">
+                    <a class="main-nav__link" href="#home">Home</a>
+                    <a class="main-nav__link" href="#about">CV / About</a>
+                    <a class="main-nav__link" href="#skills">Skills</a>
+                    <a class="main-nav__link" href="#projects">Projects</a>
+                </nav>
+                <nav class="lang-switch" aria-label="Language">
+                    <a class="lang-switch__link" href="../index.html" hreflang="fr" lang="fr">FR<span class="sr-only"> – Français</span></a>
+                    <a class="lang-switch__link" href="index.html" hreflang="en" lang="en" aria-current="page">EN<span class="sr-only"> – English</span></a>
+                    <a class="lang-switch__link" href="../nl/index.html" hreflang="nl" lang="nl">NL<span class="sr-only"> – Nederlands</span></a>
+                </nav>
+                <div class="site-header__cta">
+                    <a class="btn-primary site-header__cta-btn" href="#contact">Contact me</a>
                 </div>
             </div>
-        </div>
-    </main>
+            <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+                <span class="burger" aria-hidden="true"></span>
+            </button>
+            <div class="site-header__planet"><img src="../assets/images/planet.png" alt=""></div>
+        </header>
 
-    <footer class="site-footer">
-        <div class="site-footer__inner">
-            <a class="site-footer__link" href="index.html">Made by Mickael FERNANDEZ - Back to the home page</a>
-        </div>
-    </footer>
+        <main class="site-main">
 
-</body>
+            <!-- Home -->
+            <section class="hero" id="home">
+
+                <!-- CSS star field, only shown when WebGL is unavailable -->
+                <div class="hero__stars" aria-hidden="true"></div>
+
+                <div class="hero__inner">
+                    <div class="hero__layout">
+
+                        <div class="hero__content">
+                            <h1 class="hero__title">
+                                <span class="hero__line"><span class="hero__first" data-intro="line">Mickael</span></span>
+                                <span class="hero__line"><span class="hero__last" data-intro="line">FERNANDEZ</span></span>
+                            </h1>
+                            <p class="hero__role" data-intro="fade"><span><span class="tint">Full-stack</span> web developer</span></p>
+                            <p class="hero__lead" data-intro="fade">I design and build websites and web applications, from front-end to back-end, with particular care for <span class="tint tone-optimize">performance</span>, <span class="tint tone-team">accessibility</span> and <span class="tint tone-data">digital sustainability</span>.</p>
+
+                            <div class="hero__actions" data-intro="fade">
+                                <a class="btn-primary" href="#projects">See my projects</a>
+                                <a class="btn-secondary btn-secondary--lg" href="#contact">Contact me</a>
+                            </div>
+
+                            <div class="social-links" data-intro="fade">
+                                <a class="social-links__item" href="https://www.linkedin.com/in/mickael-fernandez-mf/" aria-label="LinkedIn">
+                                    <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                                </a>
+                                <a class="social-links__item" href="https://www.instagram.com/mf.mazlai/?hl=en" aria-label="Instagram">
+                                    <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                                </a>
+                                <a class="social-links__item" href="https://github.com/Mazlai" aria-label="GitHub">
+                                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Reserves the planet's place: the WebGL planet is drawn here; the illustration is the fallback -->
+                        <div class="hero__visual" aria-hidden="true">
+                            <img class="hero__planet" src="../assets/images/planet.png" alt="">
+                        </div>
+
+                    </div>
+                </div>
+
+                <a class="scroll-cue" href="#about" data-intro="fade" aria-label="Scroll to the About section"><span aria-hidden="true"></span></a>
+            </section>
+
+            <!-- About -->
+            <section class="section" id="about">
+
+                <div class="section__inner">
+
+                    <div class="section-head">
+                        <p class="section-head__eyebrow"><span class="section-head__index">01</span> About</p>
+                        <h2 class="section-head__title">My profile</h2>
+                    </div>
+
+                    <div class="tile-grid">
+
+                        <div class="tile tile--wide tile--intro reveal">
+                            <p class="tile__statement">I am 23, a <span class="tint">full-stack web development expert</span> and a graduate of Toulouse Ynov Campus.</p>
+                            <p class="tile__text">Understanding how an application works, then building it from front-end to back-end: it has become a real passion. To find out more or to receive my CV, get in touch.</p>
+                            <div class="tile__actions">
+                                <a class="btn-primary" href="#contact" data-prefill-subject="CV request">
+                                    <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+                                    Request my CV
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="tile tone-data reveal">
+                            <p class="tile__label"><span class="status-dot" aria-hidden="true"></span>Currently at</p>
+                            <h3 class="tile__title">VAL Software</h3>
+                            <ol class="job-path">
+                                <li class="job-path__step">Work-study <span>2 years</span></li>
+                                <li class="job-path__step is-current">Permanent contract <span>Now</span></li>
+                            </ol>
+                            <p class="tile__text">A choice made to broaden my skill set and gain cross-functional knowledge, in application development as well as on the web.</p>
+                        </div>
+                    </div>
+
+                    <h3 class="section__subtitle reveal">My education</h3>
+
+                    <div class="education-path reveal">
+                        <a class="education-card" href="https://deodat.mon-ent-occitanie.fr/">
+                            <span class="education-card__logo">
+                                <img src="../assets/images/education/deodat-logo.jpg" alt="Logo of Déodat de Séverac high school" loading="lazy">
+                            </span>
+                            <div>
+                                <h4 class="education-card__title">General Baccalaureate - Maths &amp; Computer Science</h4>
+                                <p class="education-card__meta">Advanced Mathematics option</p>
+                                <p class="education-card__meta">Lycée Déodat de Séverac • 2018 - 2021 | Toulouse • 31300</p>
+                                <p class="education-card__result">Passed with highest honours</p>
+                            </div>
+                        </a>
+
+                        <div class="education-path__connector" aria-hidden="true">
+                            <i class="fa-solid fa-arrow-right-long education-path__arrow--horizontal"></i>
+                            <i class="fa-solid fa-arrow-down-long education-path__arrow--vertical"></i>
+                        </div>
+
+                        <a class="education-card" href="https://www.iut-blagnac.fr/fr/">
+                            <span class="education-card__logo">
+                                <img src="../assets/images/education/iut-logo.png" alt="Logo of IUT de Blagnac" loading="lazy">
+                            </span>
+                            <div>
+                                <h4 class="education-card__title">BUT in Computer Science - Application development (bachelor's level)</h4>
+                                <p class="education-card__meta">IUT de Blagnac • 2021 - 2024 | Blagnac • 31700</p>
+                                <p class="education-card__result">Completed as a full-time student</p>
+                            </div>
+                        </a>
+
+                        <div class="education-path__connector" aria-hidden="true">
+                            <i class="fa-solid fa-arrow-right-long education-path__arrow--horizontal"></i>
+                            <i class="fa-solid fa-arrow-down-long education-path__arrow--vertical"></i>
+                        </div>
+
+                        <a class="education-card education-card--latest" href="https://www.ynov.com/campus/toulouse">
+                            <span class="education-card__logo">
+                                <img src="../assets/images/education/ynov-logo.jpg" alt="Ynov Campus logo" loading="lazy">
+                            </span>
+                            <div>
+                                <h4 class="education-card__title">Mastère - Web Development Expert (master's level)</h4>
+                                <p class="education-card__meta">Ynov Campus • 2024 - 2026 | Toulouse • 31000</p>
+                                <p class="education-card__result">Graduated, as a work-study student at VAL Software</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="text-card reveal">
+                        <p>Now holding a <span class="highlight">master's-level degree</span>, I have built on what I learned at every step, to the point of making web development <span class="highlight">a true area of expertise</span>. My certifications are on <a class="text-link" href="https://www.linkedin.com/in/mickael-fernandez-mf/">my LinkedIn profile</a>, under “Licenses &amp; certifications”.</p>
+                    </div>
+
+                    <h3 class="section__subtitle reveal">What drives me</h3>
+
+                    <div class="tile-grid">
+                        <div class="tile tile--wide tile--toned tone-team reveal">
+                            <span class="tile__icon"><i class="fa-solid fa-earth-europe" aria-hidden="true"></i></span>
+                            <h4 class="tile__title">Travelling</h4>
+                            <p class="tile__text">In France and abroad, to discover new cultures, improve my English and connect with a wider network. Always eager to explore, I also see it as a source of new opportunities for my career.</p>
+                        </div>
+                        <div class="tile tile--toned tone-project reveal">
+                            <span class="tile__icon"><i class="fa-solid fa-gamepad" aria-hidden="true"></i></span>
+                            <h4 class="tile__title">Gaming</h4>
+                            <p class="tile__text">FPS, adventure… video games are my favourite pastime.</p>
+                        </div>
+                        <div class="tile tile--toned tone-optimize reveal">
+                            <span class="tile__icon"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i></span>
+                            <h4 class="tile__title">Following sport</h4>
+                            <p class="tile__text">Rugby with Stade Toulousain, tennis and F1. Behind the wheel, driving is an everyday pleasure.</p>
+                        </div>
+                        <div class="tile tile--wide tile--toned tone-develop reveal">
+                            <span class="tile__icon"><i class="fa-solid fa-flask" aria-hidden="true"></i></span>
+                            <h4 class="tile__title">Creating</h4>
+                            <p class="tile__text">I love imagining, designing and building new things. I take on projects of my own to dig deeper into a technology or discover a new one, teaching myself as I go.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Skills -->
+            <section class="section" id="skills">
+
+                <div class="section__inner">
+
+                    <div class="section-head">
+                        <p class="section-head__eyebrow"><span class="section-head__index">02</span> Skills</p>
+                        <h2 class="section-head__title">My technical and soft skills</h2>
+                    </div>
+
+                    <div class="skills-grid">
+                        <div class="skill-card tone-develop reveal">
+                            <div class="skill-card__header">
+                                <span class="skill-card__icon"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></span>
+                                <h3 class="skill-card__title">Develop an application</h3>
+                            </div>
+                            <p class="skill-card__text">Build, evolve and keep a software application in working order, combining front-end and back-end.</p>
+                        </div>
+                        <div class="skill-card tone-optimize reveal">
+                            <div class="skill-card__header">
+                                <span class="skill-card__icon"><i class="fa-solid fa-gears" aria-hidden="true"></i></span>
+                                <h3 class="skill-card__title">Optimise applications</h3>
+                            </div>
+                            <p class="skill-card__text">Improve program performance, reduce environmental impact and deliver well-suited, efficient software.</p>
+                        </div>
+                        <div class="skill-card tone-admin reveal">
+                            <div class="skill-card__header">
+                                <span class="skill-card__icon"><i class="fa-solid fa-terminal" aria-hidden="true"></i></span>
+                                <h3 class="skill-card__title">Administer complex networked IT systems</h3>
+                            </div>
+                            <p class="skill-card__text">Deploy a new technical architecture or improve an existing infrastructure while securing applications and services.</p>
+                        </div>
+                        <div class="skill-card tone-data reveal">
+                            <div class="skill-card__header">
+                                <span class="skill-card__icon"><i class="fa-solid fa-database" aria-hidden="true"></i></span>
+                                <h3 class="skill-card__title">Manage information data</h3>
+                            </div>
+                            <p class="skill-card__text">Design and optimise a database, balancing security, operation and data integrity.</p>
+                        </div>
+                        <div class="skill-card tone-project reveal">
+                            <div class="skill-card__header">
+                                <span class="skill-card__icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span>
+                                <h3 class="skill-card__title">Lead a project</h3>
+                            </div>
+                            <p class="skill-card__text">Launch a project, oversee its day-to-day operation and evolve an information system.</p>
+                        </div>
+                        <div class="skill-card tone-team reveal">
+                            <div class="skill-card__header">
+                                <span class="skill-card__icon"><i class="fa-solid fa-people-arrows" aria-hidden="true"></i></span>
+                                <h3 class="skill-card__title">Work in a team</h3>
+                            </div>
+                            <p class="skill-card__text">Produce, manage and share information, and organise one's own work in line with the team's.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Projects -->
+            <section class="section" id="projects">
+
+                <div class="section__inner">
+
+                    <div class="section-head">
+                        <p class="section-head__eyebrow"><span class="section-head__index">03</span> Projects</p>
+                        <h2 class="section-head__title">My main projects</h2>
+                    </div>
+
+                    <div class="text-card reveal">
+                        <p>Below is an overview of the <span class="highlight">main projects</span> I have completed during my <span class="highlight">academic journey</span>, in both <span class="highlight">professional</span> and <span class="highlight">educational</span> settings.</p>
+                    </div>
+
+                    <!-- Main projects carousel -->
+                    <div class="project-carousel reveal" aria-roledescription="carousel" aria-label="Main projects">
+
+                        <div class="project-carousel__track">
+                            <!-- Project 1: CompARE -->
+                            <div class="project-slide is-active" aria-roledescription="slide" aria-label="1 of 3">
+                                <div class="project-card">
+                                    <div class="project-card__media project-card__media--light">
+                                        <img src="../assets/images/projects/compare.webp" alt="CompARE logo">
+                                    </div>
+                                    <div class="project-card__body">
+                                        <div class="project-card__header">
+                                            <span class="badge badge--accent">Internship</span>
+                                            <h3 class="project-card__title">CompARE <span class="project-card__type">• Web application</span></h3>
+                                            <p class="project-card__meta">IRAP • 2024 • 16 weeks</p>
+                                        </div>
+
+                                        <div>
+                                            <p class="project-card__objective"><strong>Goal:</strong> Extend a research web application that gathers astrophysical data on neutron stars and makes it possible to compare them.</p>
+                                            <p class="project-card__learnings-title"><strong>What I learned:</strong></p>
+                                            <ul class="learning-list">
+                                                <li class="learning-list__item tone-develop">Programming with Django, a Python framework</li>
+                                                <li class="learning-list__item tone-develop">Integrating interactive charts, filtered dynamically with AJAX</li>
+                                                <li class="learning-list__item tone-data">Writing conversion scripts for heterogeneous sources</li>
+                                                <li class="learning-list__item tone-optimize">Paginating results and adapting the interface to small screens</li>
+                                            </ul>
+                                        </div>
+
+                                        <div class="project-card__links">
+                                            <a class="btn-secondary" href="https://github.com/sguillot/CompARE">
+                                                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                                GitHub
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Project 2: RSSB -->
+                            <div class="project-slide" aria-roledescription="slide" aria-label="2 of 3">
+                                <div class="project-card">
+                                    <div class="project-card__media">
+                                        <img src="../assets/images/projects/rssb-logo.png" alt="Logo of the Réseau Social Solidaire de Blagnac">
+                                    </div>
+                                    <div class="project-card__body">
+                                        <div class="project-card__header">
+                                            <span class="badge badge--accent">Internship</span>
+                                            <h3 class="project-card__title">RSSB <span class="project-card__type">• Website</span></h3>
+                                            <p class="project-card__meta">Réseau Social Solidaire de Blagnac • 2023</p>
+                                        </div>
+
+                                        <div>
+                                            <p class="project-card__objective"><strong>Goal:</strong> Creating and redesigning a dynamic website that simplifies repetitive, tedious tasks (volunteer hours, activity management, etc.).</p>
+                                            <p class="project-card__learnings-title"><strong>What I learned:</strong></p>
+                                            <ul class="learning-list">
+                                                <li class="learning-list__item tone-develop">Applying accessibility and usability principles</li>
+                                                <li class="learning-list__item tone-data">Optimising the association's data models</li>
+                                                <li class="learning-list__item tone-project">Formalising the client's needs and constraints</li>
+                                                <li class="learning-list__item tone-team">Reporting on my professional activity</li>
+                                            </ul>
+                                        </div>
+
+                                        <div class="project-card__links">
+                                            <a class="btn-secondary" href="https://github.com/Mazlai/RSSB">
+                                                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                                GitHub
+                                            </a>
+                                            <a class="btn-secondary" href="https://reseausocialsolidaireblagnac.org/">
+                                                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                                Visit the website
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Project 3: Art'i'Chaud•e -->
+                            <div class="project-slide" aria-roledescription="slide" aria-label="3 of 3">
+                                <div class="project-card">
+                                    <div class="project-card__media">
+                                        <img src="../assets/images/projects/artichaude.webp" alt="Art'i'Chaud•e logo">
+                                    </div>
+                                    <div class="project-card__body">
+                                        <div class="project-card__header">
+                                            <span class="badge">Project</span>
+                                            <h3 class="project-card__title">Art'i'Chaud•e <span class="project-card__type">• Website &amp; Java/Python application</span></h3>
+                                            <p class="project-card__meta">IUT de Blagnac • Nov. 2022 - Jan. 2023</p>
+                                        </div>
+
+                                        <div>
+                                            <p class="project-card__objective"><strong>Goal:</strong> Setting up an online shop for digital artworks, and creating an application to configure a warehouse's data (alerts, sensors).</p>
+                                            <p class="project-card__learnings-title"><strong>What I learned:</strong></p>
+                                            <ul class="learning-list">
+                                                <li class="learning-list__item tone-admin">Designing networked applications</li>
+                                                <li class="learning-list__item tone-data">Ensuring data security (integrity)</li>
+                                                <li class="learning-list__item tone-project">Defining a project monitoring approach</li>
+                                                <li class="learning-list__item tone-team">Working effectively in an IT team</li>
+                                            </ul>
+                                        </div>
+
+                                        <div class="project-card__links">
+                                            <a class="btn-secondary" href="https://github.com/Mazlai/SAE3.01">
+                                                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                                GitHub
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Controls: dots + arrows -->
+                        <div class="carousel-controls">
+                            <div class="carousel-dots">
+                                <button type="button" class="carousel-dot is-active" aria-label="Show the CompARE project"></button>
+                                <button type="button" class="carousel-dot" aria-label="Show the RSSB project"></button>
+                                <button type="button" class="carousel-dot" aria-label="Show the Art'i'Chaud•e project"></button>
+                            </div>
+                            <div class="carousel-nav">
+                                <button type="button" class="carousel-arrow carousel-arrow--prev" aria-label="Previous project">
+                                    <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                                </button>
+                                <button type="button" class="carousel-arrow carousel-arrow--next" aria-label="Next project">
+                                    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="section__subtitle reveal">My university projects</h3>
+                    <p class="timeline-hint reveal">Click a marker to show the details of a project.</p>
+
+                    <!-- University projects, newest first -->
+                    <div class="timeline reveal">
+
+                        <div class="timeline__period">
+                            <p class="timeline__period-dates">2024 - 2026</p>
+                            <span class="timeline__period-logo"><img src="../assets/images/education/ynov-logo.jpg" alt=""></span>
+                            <p class="timeline__period-school"><strong>Ynov Campus</strong> Mastère</p>
+                        </div>
+
+                        <div class="timeline__entry tone-develop">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-time-travel-agency" aria-label="Show project: TimeTravelAgency"></button>
+                            <div class="timeline__card" id="project-time-travel-agency">
+                                <h4 class="timeline__title"><span class="timeline__skill">Develop</span>TimeTravelAgency: a time-travel agency and its virtual advisor</h4>
+                                <p><strong>Goal:</strong> Create the showcase website of a fictional time-travel agency, with a gallery of destinations and a chat assistant.</p>
+                                <p><strong>What I learned:</strong><br>
+                                    <span class="bullet tone-develop">•</span> Designing an immersive interface with Next.js and React.<br>
+                                    <span class="bullet tone-admin">•</span> Integrating a Mistral AI assistant without exposing the API key.<br>
+                                    <span class="bullet tone-project">•</span> Steering the production of code and visuals with generative AI.
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/TimeTravelAgency">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                    <a class="btn-secondary" href="https://time-travel-agency-ashy.vercel.app/">
+                                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                        Visit the website
+                                    </a>
+                                </div>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><i class="fa-brands fa-react" aria-hidden="true"></i> React</li>
+                                    <li class="tech-list__item">Next.js</li>
+                                    <li class="tech-list__item">TypeScript</li>
+                                    <li class="tech-list__item">Tailwind CSS</li>
+                                    <li class="tech-list__item">Mistral AI</li>
+                                </ul>
+                                <span class="timeline__date">May 2026</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline__entry tone-project">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-farmland" aria-label="Show project: FarmLand"></button>
+                            <div class="timeline__card" id="project-farmland">
+                                <h4 class="timeline__title"><span class="timeline__skill">Lead a project</span>FarmLand: stock management designed for farmers</h4>
+                                <p><strong>Goal:</strong> Let farmers keep track of their livestock and equipment from any device. A first version was built in the first year of the master's (M1), then version 2.0 in the second (M2).</p>
+                                <p><strong>What I learned:</strong><br>
+                                    <span class="bullet tone-project">•</span> Organising a team's branches, versions and deliveries.<br>
+                                    <span class="bullet tone-develop">•</span> Developing a microservices architecture.<br>
+                                    <span class="bullet tone-optimize">•</span> Documenting and testing components and APIs (Storybook, Swagger).
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/FarmLand-2.0">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                </div>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><i class="fa-brands fa-angular" aria-hidden="true"></i> Angular</li>
+                                    <li class="tech-list__item"><i class="fa-brands fa-node-js" aria-hidden="true"></i> Node.js</li>
+                                    <li class="tech-list__item">TypeScript</li>
+                                    <li class="tech-list__item">PostgreSQL</li>
+                                    <li class="tech-list__item"><i class="fa-brands fa-docker" aria-hidden="true"></i> Docker</li>
+                                </ul>
+                                <span class="timeline__date">June 2025 - April 2026</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline__entry tone-team">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-nyx" aria-label="Show project: NYX"></button>
+                            <div class="timeline__card" id="project-nyx">
+                                <h4 class="timeline__title"><span class="timeline__skill">Teamwork</span>NYX: planning events and offering services</h4>
+                                <p><strong>Goal:</strong> Design, as a team during the YDays, a web application for planning events and posting service listings.</p>
+                                <p><strong>What I learned:</strong><br>
+                                    <span class="bullet tone-team">•</span> Moving a shared project forward over two academic years.<br>
+                                    <span class="bullet tone-develop">•</span> Developing a secure API (JWT, roles) and the pages that consume it.<br>
+                                    <span class="bullet tone-data">•</span> Modelling and evolving the data (users, events, listings).
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/orgs/NYX-YDays/repositories">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                </div>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><i class="fa-brands fa-angular" aria-hidden="true"></i> Angular</li>
+                                    <li class="tech-list__item"><i class="fa-brands fa-symfony" aria-hidden="true"></i> Symfony</li>
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/php.png" alt="" loading="lazy"> PHP</li>
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/mysql.png" alt="" loading="lazy"> MySQL</li>
+                                    <li class="tech-list__item"><i class="fa-brands fa-bootstrap" aria-hidden="true"></i> Bootstrap</li>
+                                    <li class="tech-list__item"><i class="fa-brands fa-docker" aria-hidden="true"></i> Docker</li>
+                                </ul>
+                                <span class="timeline__date">Jan. 2025 - March 2026</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline__entry tone-admin">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-dev-for-docker" aria-label="Show project: DevForDocker"></button>
+                            <div class="timeline__card" id="project-dev-for-docker">
+                                <h4 class="timeline__title"><span class="timeline__skill">Administer</span>DevForDocker: a Docker architecture built from scratch</h4>
+                                <p><strong>Goal:</strong> Set up a complete architecture (front-end, API, web server, monitoring) without using any ready-made Docker image.</p>
+                                <p><strong>What I learned:</strong><br>
+                                    <span class="bullet tone-admin">•</span> Building and orchestrating my own Docker images.<br>
+                                    <span class="bullet tone-admin">•</span> Monitoring containers and controlling how they shut down.<br>
+                                    <span class="bullet tone-optimize">•</span> Slimming down images and limiting each service's resources.
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/DevForDocker">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                </div>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><i class="fa-brands fa-docker" aria-hidden="true"></i> Docker</li>
+                                    <li class="tech-list__item"><i class="fa-brands fa-ubuntu" aria-hidden="true"></i> Ubuntu</li>
+                                    <li class="tech-list__item">Nginx</li>
+                                    <li class="tech-list__item"><i class="fa-brands fa-angular" aria-hidden="true"></i> Angular</li>
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/php.png" alt="" loading="lazy"> PHP</li>
+                                </ul>
+                                <span class="timeline__date">Jan. - Feb. 2026</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline__entry tone-develop">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-virtual-reality" aria-label="Show project: virtual reality puzzle game"></button>
+                            <div class="timeline__card" id="project-virtual-reality">
+                                <h4 class="timeline__title"><span class="timeline__skill">Develop</span>Virtual reality puzzle game</h4>
+                                <p><strong>Goal:</strong> Build a virtual reality game in which the player, helped by a wand that reacts to crystals, activates pedestals to make the exit door appear.</p>
+                                <p><strong>What I learned:</strong><br>
+                                    <span class="bullet tone-develop">•</span> Programming interactions for a VR headset in C#.<br>
+                                    <span class="bullet tone-develop">•</span> Designing a menu, aiming and vibrations suited to the controller.<br>
+                                    <span class="bullet tone-team">•</span> Putting together a playable scene in four days, as a team of three.
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/AR-VRYnov">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                </div>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><i class="fa-brands fa-unity" aria-hidden="true"></i> Unity</li>
+                                    <li class="tech-list__item">C#</li>
+                                    <li class="tech-list__item">Meta XR</li>
+                                </ul>
+                                <span class="timeline__date">Oct. 2025</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline__entry tone-admin">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-microflow" aria-label="Show project: MicroFlow"></button>
+                            <div class="timeline__card" id="project-microflow">
+                                <h4 class="timeline__title"><span class="timeline__skill">Administer</span>MicroFlow: from commit to production, hands-free</h4>
+                                <p><strong>Goal:</strong> Industrialise the testing and deployment of a simple application to illustrate a DevOps approach.</p>
+                                <p><strong>What I learned:</strong><br>
+                                    <span class="bullet tone-admin">•</span> Automating testing, building and deployment.<br>
+                                    <span class="bullet tone-optimize">•</span> Checking code quality before every commit (ESLint, Prettier, Husky).<br>
+                                    <span class="bullet tone-project">•</span> Structuring branches and versions, with alerts on Slack.
+                                </p>
+                                <div class="timeline__links">
+                                    <span class="timeline__private">
+                                        <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                                        Private repository
+                                    </span>
+                                </div>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub Actions</li>
+                                    <li class="tech-list__item"><i class="fa-brands fa-docker" aria-hidden="true"></i> Docker</li>
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/js.png" alt="" loading="lazy"> JavaScript</li>
+                                    <li class="tech-list__item">Cypress</li>
+                                    <li class="tech-list__item"><i class="fa-brands fa-slack" aria-hidden="true"></i> Slack</li>
+                                </ul>
+                                <span class="timeline__date">Dec. 2024 - Jan. 2025</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline__period">
+                            <p class="timeline__period-dates">2021 - 2024</p>
+                            <span class="timeline__period-logo"><img src="../assets/images/education/iut-logo.png" alt=""></span>
+                            <p class="timeline__period-school"><strong>IUT de Blagnac</strong> BUT in Computer Science</p>
+                        </div>
+
+                        <div class="timeline__entry tone-develop">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-1" aria-label="Show project: building a real application for a real client"></button>
+                            <div class="timeline__card" id="project-1">
+                                <h4 class="timeline__title"><span class="timeline__skill">Develop</span>Building a real application for a real client, as a team</h4>
+                                <div class="timeline__meta">
+                                    <span><i class="fa-regular fa-calendar" aria-hidden="true"></i>Sept. - Dec. 2023</span>
+                                </div>
+                                <p><strong>Goal:</strong> Build a back office that lets the site administrator edit their data without touching the source code.</p>
+                                <p><strong>What I learned:</strong><br>
+                                    <span class="bullet tone-develop">•</span> Evolving an existing application.<br>
+                                    <span class="bullet tone-optimize">•</span> Profiling, analysing and explaining the behaviour of existing code.<br>
+                                    <span class="bullet tone-team">•</span> Organising and sharing a technology and information watch.
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE-S5-Slave-Narratives">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                    <a class="btn-secondary" href="http://saes5.chaounne.xyz/">
+                                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                        Visit the website
+                                    </a>
+                                </div>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/html5.png" alt="" loading="lazy"> HTML5</li>
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/css3.png" alt="" loading="lazy"> CSS3</li>
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/js.png" alt="" loading="lazy"> JavaScript</li>
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/mysql.png" alt="" loading="lazy"> MySQL</li>
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/codeigniter.png" alt="" loading="lazy"> CodeIgniter</li>
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/powershell.png" alt="" loading="lazy"> PowerShell</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="timeline__entry tone-data">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-2" aria-label="Show project: database normalisation"></button>
+                            <div class="timeline__card" id="project-2">
+                                <h4 class="timeline__title"><span class="timeline__skill">Manage data</span>Database normalisation</h4>
+                                <p><strong>Goal:</strong> Write PHP tests for a database to be normalised to 3NF+.</p>
+                                <p><strong>What I learned:</strong><br>
+                                    <span class="bullet tone-develop">•</span> Checking and validating the application's quality through testing.<br>
+                                    <span class="bullet tone-data">•</span> Handling heterogeneous data.<br>
+                                    <span class="bullet tone-data">•</span> Presenting data through programming and visualisation.
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE4.0">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                </div>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/php.png" alt="" loading="lazy"> PHP</li>
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/mysql.png" alt="" loading="lazy"> MySQL</li>
+                                </ul>
+                                <span class="timeline__date">21/03/2023</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline__entry tone-develop">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-dailybank" aria-label="Show project: DailyBank"></button>
+                            <div class="timeline__card" id="project-dailybank">
+                                <h4 class="timeline__title"><span class="timeline__skill">Develop</span>DailyBank: bank account management</h4>
+                                <p><strong>Goal:</strong> Build an application to manage the current accounts of existing customers, with the ability to debit, credit or make a transfer.</p>
+                                <p><strong>What I learned:</strong><br>
+                                    <span class="bullet tone-develop">•</span> Developing user interfaces.<br>
+                                    <span class="bullet tone-develop">•</span> Implementing simple designs.<br>
+                                    <span class="bullet tone-project">•</span> Formalising the client's needs and defining a project monitoring approach.
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE2.01-2.05">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                </div>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/java.png" alt="" loading="lazy"> Java</li>
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/javafx.png" alt="" loading="lazy"> JavaFX</li>
+                                </ul>
+                                <span class="timeline__date">March - June 2022</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline__entry tone-optimize">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-3" aria-label="Show project: comparing advanced algorithmic approaches"></button>
+                            <div class="timeline__card" id="project-3">
+                                <h4 class="timeline__title"><span class="timeline__skill">Optimise</span>Comparing advanced algorithmic approaches</h4>
+                                <p><strong>Goal:</strong> Deepen algorithmic thinking by evaluating various solutions against comparison criteria.</p>
+                                <p><strong>What I learned:</strong><br>
+                                    <span class="bullet tone-optimize">•</span> Analysing a problem methodically (data structures, breaking it down into simple algorithmic steps, etc.).
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE2.02">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                </div>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/java.png" alt="" loading="lazy"> Java</li>
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/python.png" alt="" loading="lazy"> Python</li>
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/c.png" alt="" loading="lazy"> C</li>
+                                </ul>
+                                <span class="timeline__date">17/06/2022</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline__entry tone-team">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-4" aria-label="Show project: organising teamwork"></button>
+                            <div class="timeline__card" id="project-4">
+                                <h4 class="timeline__title"><span class="timeline__skill">Teamwork</span>Organising teamwork</h4>
+                                <p><strong>Goal:</strong> Present a project review and the strategies used to make teamwork effective.</p>
+                                <p><strong>What I learned:</strong><br>
+                                    <span class="bullet tone-team">•</span> Developing the interpersonal skills needed for teamwork.
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE2.06">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                </div>
+                                <span class="timeline__date">13/06/2022</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline__entry tone-data">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-5" aria-label="Show project: working with a database"></button>
+                            <div class="timeline__card" id="project-5">
+                                <h4 class="timeline__title"><span class="timeline__skill">Manage data</span>Working with a database</h4>
+                                <p><strong>Goal:</strong> Analyse an existing database and implement a compliant, efficient version of it.</p>
+                                <p><strong>What I learned:</strong><br>
+                                    <span class="bullet tone-data">•</span> Visualising data and querying a relational database directly.
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE2.04">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                </div>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/oracle.png" alt="" loading="lazy"> Oracle SQL</li>
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/windesign.png" alt="" loading="lazy"> Win'Design</li>
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/python.png" alt="" loading="lazy"> Python</li>
+                                </ul>
+                                <span class="timeline__date">05/06/2022</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline__entry tone-admin">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-6" aria-label="Show project: installing a network service"></button>
+                            <div class="timeline__card" id="project-6">
+                                <h4 class="timeline__title"><span class="timeline__skill">Administer</span>Installing a network service</h4>
+                                <p><strong>Goal:</strong> Configure and install an Apache server for a website built earlier, <a class="text-link" href="https://mazlai.github.io/SAE1.06/pages/index.html">available here</a>.</p>
+                                <p><strong>What I learned:</strong><br>
+                                    <span class="bullet tone-admin">•</span> Installing and configuring an operating system and development tools.
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE2.03">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                </div>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/unix.png" alt="" loading="lazy"> UNIX</li>
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/apache.svg" alt="" loading="lazy"> Apache</li>
+                                </ul>
+                                <span class="timeline__date">22/04/2022</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline__entry tone-admin">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-7" aria-label="Show project: setting up a development workstation"></button>
+                            <div class="timeline__card" id="project-7">
+                                <h4 class="timeline__title"><span class="timeline__skill">Administer</span>Setting up a development workstation</h4>
+                                <p><strong>Goal:</strong> Try out the tasks involved in setting up a workstation.</p>
+                                <p><strong>What I learned:</strong><br>
+                                    <span class="bullet tone-admin">•</span> Identifying the various components (hardware and software) of a network service.
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE1.03">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                </div>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/virtualbox.png" alt="" loading="lazy"> VirtualBox</li>
+                                </ul>
+                                <span class="timeline__date">15/03/2022</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline__entry tone-data">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-8" aria-label="Show project: creating a database"></button>
+                            <div class="timeline__card" id="project-8">
+                                <h4 class="timeline__title"><span class="timeline__skill">Manage data</span>Creating a database</h4>
+                                <p><strong>Goal:</strong> Design a database for the collected data and check that the data is compliant.</p>
+                                <p><strong>What I learned:</strong><br>
+                                    <span class="bullet tone-data">•</span> Designing, updating and querying a relational database from a specification.
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE1.04">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                </div>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/windesign.png" alt="" loading="lazy"> Win'Design</li>
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/oracle.png" alt="" loading="lazy"> Oracle SQL</li>
+                                </ul>
+                                <span class="timeline__date">23/01/2022</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline__entry tone-optimize">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-9" aria-label="Show project: comparing algorithmic approaches"></button>
+                            <div class="timeline__card" id="project-9">
+                                <h4 class="timeline__title"><span class="timeline__skill">Optimise</span>Comparing algorithmic approaches</h4>
+                                <p><strong>Goal:</strong> Implement search algorithms while studying their complexity.</p>
+                                <p><strong>What I learned:</strong><br>
+                                    <span class="bullet tone-optimize">•</span> Comparing algorithms for classic problems (simple sorting, searching).
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE1.02">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                </div>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/java.png" alt="" loading="lazy"> Java</li>
+                                </ul>
+                                <span class="timeline__date">23/01/2022</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline__entry tone-team">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-10" aria-label="Show project: discovering an economic and ecological environment"></button>
+                            <div class="timeline__card" id="project-10">
+                                <h4 class="timeline__title"><span class="timeline__skill">Teamwork</span>Discovering an economic and ecological environment</h4>
+                                <p><strong>Goal:</strong> Develop an eco-designed website comparing the strategies of organisations involved in GreenTech.</p>
+                                <p><strong>What I learned:</strong><br>
+                                    <span class="bullet tone-team">•</span> Understanding the digital ecosystem.
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE1.06">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                    <a class="btn-secondary" href="https://mazlai.github.io/SAE1.06/pages/index.html">
+                                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                        Visit the website
+                                    </a>
+                                </div>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/html5.png" alt="" loading="lazy"> HTML5</li>
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/css3.png" alt="" loading="lazy"> CSS3</li>
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/js.png" alt="" loading="lazy"> JavaScript</li>
+                                </ul>
+                                <span class="timeline__date">14/12/2021</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline__entry tone-develop">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-11" aria-label="Show project: implementing a client requirement"></button>
+                            <div class="timeline__card" id="project-11">
+                                <h4 class="timeline__title"><span class="timeline__skill">Develop</span>Implementing a client requirement</h4>
+                                <p><strong>Goal:</strong> Write a Java program that analyses a list of students and draws one of them at random.</p>
+                                <p><strong>What I learned:</strong><br>
+                                    <span class="bullet tone-develop">•</span> Running trials and evaluating their results.
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE1.01">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                </div>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/java.png" alt="" loading="lazy"> Java</li>
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/javafx.png" alt="" loading="lazy"> JavaFX</li>
+                                </ul>
+                                <span class="timeline__date">30/10/2021</span>
+                            </div>
+                        </div>
+
+                        <div class="timeline__entry tone-project">
+                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-12" aria-label="Show project: gathering requirements"></button>
+                            <div class="timeline__card" id="project-12">
+                                <h4 class="timeline__title"><span class="timeline__skill">Lead a project</span>Gathering requirements</h4>
+                                <p><strong>Goal:</strong> Find an organisation, then gather and pass on the client's needs for a given project (application, product, activity, etc.).</p>
+                                <p><strong>What I learned:</strong><br>
+                                    <span class="bullet tone-project">•</span> Understanding the client's needs.
+                                </p>
+                                <div class="timeline__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE1.05">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                </div>
+                                <span class="timeline__date">29/10/2021</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="legend reveal">
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                        <span><strong>Note:</strong> all the coloured bullets match the colours of the skills shown above.</span>
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- Live widgets, filled in by assets/js/widgets.js -->
+            <section class="section" id="live">
+
+                <div class="section__inner">
+
+                    <div class="section-head">
+                        <p class="section-head__eyebrow">Live</p>
+                        <h2 class="section-head__title">Meanwhile, in Toulouse and in space</h2>
+                    </div>
+
+                    <div class="tile-grid">
+                        <div class="tile widget widget--weather reveal" data-widget="weather">
+                            <div class="widget__head">
+                                <h3 class="tile__label">Toulouse</h3>
+                                <p class="widget__clock" data-weather="clock"></p>
+                            </div>
+                            <p class="widget__temperature">
+                                <span data-weather="temperature">…</span>
+                                <i class="fa-solid fa-cloud-sun widget__weather-icon" data-weather="icon" aria-hidden="true"></i>
+                            </p>
+                            <p class="widget__summary" data-weather="summary">Loading the weather</p>
+                            <div class="sun-arc">
+                                <div class="sun-arc__sky" aria-hidden="true"><span class="sun-arc__sun"></span></div>
+                                <p class="sun-arc__times">
+                                    <span><span class="sr-only">Sunrise: </span><span data-weather="sunrise"></span></span>
+                                    <span><span class="sr-only">Sunset: </span><span data-weather="sunset"></span></span>
+                                </p>
+                            </div>
+                            <p class="widget__source">Data: <a href="https://open-meteo.com/">Open-Meteo</a></p>
+                        </div>
+
+                        <div class="tile tile--wide widget widget--iss reveal" data-widget="iss">
+                            <div class="widget__head">
+                                <h3 class="tile__label">The International Space Station</h3>
+                            </div>
+                            <p class="widget__headline" data-iss="headline">Locating the station…</p>
+                            <p class="widget__summary" data-iss="details">Once around the Earth in about 93 minutes</p>
+                            <div class="iss-map" role="img" aria-label="World map showing where the International Space Station and Toulouse are">
+                                <canvas class="iss-map__canvas"></canvas>
+                                <span class="iss-map__station"></span>
+                            </div>
+                            <p class="widget__source">Data: <a href="https://wheretheiss.at/">Where the ISS at?</a></p>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Contact -->
+            <section class="section" id="contact">
+                <!-- The WebGL planet rises here at the end of the page -->
+                <div class="horizon" aria-hidden="true"></div>
+                <div class="section__inner section__inner--center">
+                    <div class="contact-card reveal">
+
+                        <div class="section-head">
+                            <p class="section-head__eyebrow"><span class="section-head__index">04</span> Contact</p>
+                            <h2 class="section-head__title">Contact me</h2>
+                            <p class="contact-card__lead">A question, an opportunity or a CV request? Write to me using this form.</p>
+                        </div>
+
+                        <!-- Sent through Web3Forms. The access key is public by design: it can only deliver to the inbox it was issued for. -->
+                        <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+                            <input type="hidden" name="access_key" value="8a5691d4-9ecb-42b5-a7dd-59e2998c29a8">
+                            <input type="hidden" name="from_name" value="Portfolio Mickael FERNANDEZ">
+                            <input type="checkbox" name="botcheck" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                            <div class="form-grid">
+                                <div class="form-field">
+                                    <label for="contact-name">Name</label>
+                                    <input id="contact-name" name="name" type="text" class="form-input" autocomplete="name" placeholder="Your name" required minlength="2" maxlength="100">
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="contact-email">Email address</label>
+                                    <input id="contact-email" name="email" type="email" class="form-input" autocomplete="email" placeholder="you@example.com" required maxlength="254">
+                                </div>
+
+                                <div class="form-field form-field--full">
+                                    <label for="contact-subject">Subject</label>
+                                    <input id="contact-subject" name="subject" type="text" class="form-input" placeholder="What is your message about?" required minlength="2" maxlength="150">
+                                </div>
+
+                                <div class="form-field form-field--full">
+                                    <label for="contact-message">Message</label>
+                                    <textarea id="contact-message" name="message" class="form-input" placeholder="Your message" required maxlength="2000"></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Anti-spam check, rendered by main.js when the form comes into view. Public site key provided by Web3Forms for free plans. -->
+                            <div class="form-captcha" data-sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2"></div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary">
+                                    <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                                    Send
+                                </button>
+                                <p class="form-status" role="status" aria-live="polite"></p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="site-footer">
+            <div class="site-footer__inner">
+                <a class="site-footer__link" href="legal-notice.html">Made by Mickael FERNANDEZ - Legal notice</a>
+            </div>
+        </footer>
+
+    </body>
 
 </html>
