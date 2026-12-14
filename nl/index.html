@@ -118,6 +118,22 @@
                             <img class="hero__planet" src="../assets/images/planet.png" alt="">
                         </div>
 
+                        <!-- Live data: each button turns the planet towards its place (widgets.js) -->
+                        <div class="live" role="group" aria-label="Live" data-intro="fade">
+                            <div class="live__places">
+                                <button type="button" class="live__place" data-live="toulouse" aria-pressed="true">
+                                    <span class="live__name">Toulouse <span class="live__clock" data-weather="clock"></span></span>
+                                    <span class="live__value"><span data-weather="temperature">…</span> <i class="fa-solid fa-cloud-sun live__icon" data-weather="icon" aria-hidden="true"></i></span>
+                                </button>
+                                <button type="button" class="live__place live__place--iss" data-live="iss" aria-pressed="false">
+                                    <span class="live__name">Ruimtestation</span>
+                                    <span class="live__value" data-iss="distance">…</span>
+                                </button>
+                            </div>
+                            <p class="live__detail" id="live-toulouse"><span data-weather="summary">Weer wordt geladen</span> <a href="https://open-meteo.com/">Open-Meteo</a></p>
+                            <p class="live__detail" id="live-iss" hidden><span data-iss="details">Het station wordt gezocht…</span> <a href="https://wheretheiss.at/">Where the ISS at?</a></p>
+                        </div>
+
                     </div>
                 </div>
 
@@ -439,8 +455,94 @@
                         </div>
                     </div>
 
+                    <h3 class="section__subtitle reveal">Mijn persoonlijke projecten</h3>
+
+                    <div class="showcase-grid">
+                        <article class="showcase showcase--wide reveal">
+                            <div class="showcase__media">
+                                <img src="../assets/images/projects/microwave.webp" alt="Houten retromagnetron met open deur op een sokkel van terrazzo" width="1120" height="700" loading="lazy">
+                            </div>
+                            <div class="showcase__body">
+                                <p class="showcase__meta">3D-ervaring • 2023 - 2026</p>
+                                <h4 class="showcase__title">Ondine, de 3D-magnetron</h4>
+                                <p class="showcase__text">Een retro 3D-magnetron die echt werkt, gewoon in de browser. Open de deur, stel de timer in en warm een pizza op, popcorn… of een vork, op eigen risico.</p>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/threejs.svg" alt="" loading="lazy"> Three.js</li>
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/js.png" alt="" loading="lazy"> JavaScript</li>
+                                </ul>
+                                <div class="showcase__links">
+                                    <a class="btn-secondary" href="https://mazlai.github.io/Microwave-Project/">
+                                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                        Online proberen
+                                    </a>
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/Microwave-Project">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                </div>
+                                <p class="showcase__credit">3D-model van <a href="https://sketchfab.com/erinsavel">Maria Savelyeva</a>, aangepast (<a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>)</p>
+                            </div>
+                        </article>
+
+                        <article class="showcase reveal">
+                            <div class="showcase__media">
+                                <img src="../assets/images/projects/mazworld.webp" alt="Startpagina van MazWorld, in het Frans: ‘Vandaag reiziger, morgen magnaat’" width="960" height="600" loading="lazy">
+                            </div>
+                            <div class="showcase__body">
+                                <p class="showcase__meta">Webgame &amp; Discord-bot • 2026</p>
+                                <h4 class="showcase__title">MazWorld</h4>
+                                <p class="showcase__text">Een reis- en economiespel dat je op Discord of op het web speelt, met hetzelfde account. Je reist langs zes steden, werkt er en klimt in de ranglijst. Het is ook het project van mijn certificering op masterniveau.</p>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/angular.svg" alt="" loading="lazy"> Angular</li>
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/symfony.svg" alt="" loading="lazy"> Symfony</li>
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/nodejs.svg" alt="" loading="lazy"> Node.js</li>
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/typescript.svg" alt="" loading="lazy"> TypeScript</li>
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/mysql.svg" alt="" loading="lazy"> MySQL</li>
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/docker.svg" alt="" loading="lazy"> Docker</li>
+                                </ul>
+                                <div class="showcase__links">
+                                    <a class="btn-secondary" href="https://github.com/Mazlai/MazWorld">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        GitHub
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="showcase reveal">
+                            <div class="showcase__media">
+                                <img src="../assets/images/projects/testhouse.webp" alt="Huis in pixelart met een tuin eromheen" width="960" height="600" loading="lazy">
+                            </div>
+                            <div class="showcase__body">
+                                <p class="showcase__meta">Minigames • 2023 - 2026</p>
+                                <h4 class="showcase__title">TestHouse</h4>
+                                <p class="showcase__text">Een huis in pixelart waar je kamer voor kamer doorheen loopt. Er staan een Vier op een rij en een Wie is het?, en er zitten een paar goed verstopte verrassingen in.</p>
+                                <ul class="tech-list">
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/js.png" alt="" loading="lazy"> JavaScript</li>
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/html5.png" alt="" loading="lazy"> HTML5</li>
+                                    <li class="tech-list__item"><img src="../assets/images/technologies/css3.png" alt="" loading="lazy"> CSS3</li>
+                                </ul>
+                                <div class="showcase__links">
+                                    <a class="btn-secondary" href="https://mazlai.github.io/TestHouse/">
+                                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                        Bezoek het huis
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
                     <h3 class="section__subtitle reveal">Mijn studieprojecten</h3>
-                    <p class="timeline-hint reveal">Klik op een bolletje om de details van een project te zien.</p>
+                    <p class="timeline-hint reveal">Klik op een project om de details te zien, of filter op vaardigheid.</p>
+                    <div class="timeline-filter reveal" role="group" aria-label="Filteren op vaardigheid">
+                        <button type="button" class="timeline-filter__button" data-filter="all" aria-pressed="true">Alle <span class="timeline-filter__count">19</span></button>
+                        <button type="button" class="timeline-filter__button tone-develop" data-filter="develop" aria-pressed="false">Ontwikkelen <span class="timeline-filter__count">5</span></button>
+                        <button type="button" class="timeline-filter__button tone-optimize" data-filter="optimize" aria-pressed="false">Optimaliseren <span class="timeline-filter__count">2</span></button>
+                        <button type="button" class="timeline-filter__button tone-admin" data-filter="admin" aria-pressed="false">Beheren <span class="timeline-filter__count">4</span></button>
+                        <button type="button" class="timeline-filter__button tone-data" data-filter="data" aria-pressed="false">Gegevens beheren <span class="timeline-filter__count">3</span></button>
+                        <button type="button" class="timeline-filter__button tone-project" data-filter="project" aria-pressed="false">Project leiden <span class="timeline-filter__count">2</span></button>
+                        <button type="button" class="timeline-filter__button tone-team" data-filter="team" aria-pressed="false">Samenwerken <span class="timeline-filter__count">3</span></button>
+                    </div>
 
                     <!-- University projects, newest first -->
                     <div class="timeline reveal">
@@ -451,168 +553,204 @@
                             <p class="timeline__period-school"><strong>Ynov Campus</strong> Mastère</p>
                         </div>
 
-                        <div class="timeline__entry tone-develop">
-                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-time-travel-agency" aria-label="Toon project: TimeTravelAgency"></button>
-                            <div class="timeline__card" id="project-time-travel-agency">
-                                <h4 class="timeline__title"><span class="timeline__skill">Ontwikkelen</span>TimeTravelAgency: een reisbureau voor tijdreizen en zijn virtuele adviseur</h4>
-                                <p><strong>Doel:</strong> De presentatiewebsite maken van een fictief reisbureau voor tijdreizen, met een galerij van bestemmingen en een chatassistent.</p>
-                                <p><strong>Wat ik leerde:</strong><br>
-                                    <span class="bullet tone-develop">•</span> Een meeslepende interface ontwerpen met Next.js en React.<br>
-                                    <span class="bullet tone-admin">•</span> Een assistent van Mistral AI integreren zonder de API-sleutel prijs te geven.<br>
-                                    <span class="bullet tone-project">•</span> De productie van code en beelden aansturen met generatieve AI.
-                                </p>
-                                <div class="timeline__links">
-                                    <a class="btn-secondary" href="https://github.com/Mazlai/TimeTravelAgency">
-                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
-                                        GitHub
-                                    </a>
-                                    <a class="btn-secondary" href="https://time-travel-agency-ashy.vercel.app/">
-                                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                                        Naar de website
-                                    </a>
+                        <div class="timeline__entry tone-develop" data-skill="develop">
+                            <div class="timeline__card">
+                                <h4 class="timeline__title">
+                                    <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-time-travel-agency">
+                                        <span class="timeline__skill">Ontwikkelen</span>
+                                        <span class="timeline__name">TimeTravelAgency: een reisbureau voor tijdreizen en zijn virtuele adviseur</span>
+                                        <span class="timeline__date">mei 2026</span>
+                                    </button>
+                                </h4>
+                                <div class="timeline__details" id="project-time-travel-agency">
+                                    <p><strong>Doel:</strong> De presentatiewebsite maken van een fictief reisbureau voor tijdreizen, met een galerij van bestemmingen en een chatassistent.</p>
+                                    <p><strong>Wat ik leerde:</strong><br>
+                                        <span class="bullet tone-develop">•</span> Een meeslepende interface ontwerpen met Next.js en React.<br>
+                                        <span class="bullet tone-admin">•</span> Een assistent van Mistral AI integreren zonder de API-sleutel prijs te geven.<br>
+                                        <span class="bullet tone-project">•</span> De productie van code en beelden aansturen met generatieve AI.
+                                    </p>
+                                    <div class="timeline__links">
+                                        <a class="btn-secondary" href="https://github.com/Mazlai/TimeTravelAgency">
+                                            <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                            GitHub
+                                        </a>
+                                        <a class="btn-secondary" href="https://time-travel-agency-ashy.vercel.app/">
+                                            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                            Naar de website
+                                        </a>
+                                    </div>
+                                    <ul class="tech-list">
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/react.svg" alt="" loading="lazy"> React</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/nextjs.svg" alt="" loading="lazy"> Next.js</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/typescript.svg" alt="" loading="lazy"> TypeScript</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/tailwindcss.svg" alt="" loading="lazy"> Tailwind CSS</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/mistralai.svg" alt="" loading="lazy"> Mistral AI</li>
+                                    </ul>
                                 </div>
-                                <ul class="tech-list">
-                                    <li class="tech-list__item"><i class="fa-brands fa-react" aria-hidden="true"></i> React</li>
-                                    <li class="tech-list__item">Next.js</li>
-                                    <li class="tech-list__item">TypeScript</li>
-                                    <li class="tech-list__item">Tailwind CSS</li>
-                                    <li class="tech-list__item">Mistral AI</li>
-                                </ul>
-                                <span class="timeline__date">mei 2026</span>
                             </div>
                         </div>
 
-                        <div class="timeline__entry tone-project">
-                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-farmland" aria-label="Toon project: FarmLand"></button>
-                            <div class="timeline__card" id="project-farmland">
-                                <h4 class="timeline__title"><span class="timeline__skill">Project leiden</span>FarmLand: voorraadbeheer op maat van boeren</h4>
-                                <p><strong>Doel:</strong> Boeren in staat stellen hun veestapel en materieel bij te houden vanaf elk apparaat. Een eerste versie werd gemaakt in het eerste masterjaar (M1), versie 2.0 in het tweede (M2).</p>
-                                <p><strong>Wat ik leerde:</strong><br>
-                                    <span class="bullet tone-project">•</span> De branches, versies en opleveringen van een team organiseren.<br>
-                                    <span class="bullet tone-develop">•</span> Een microservicesarchitectuur ontwikkelen.<br>
-                                    <span class="bullet tone-optimize">•</span> Componenten en API's documenteren en testen (Storybook, Swagger).
-                                </p>
-                                <div class="timeline__links">
-                                    <a class="btn-secondary" href="https://github.com/Mazlai/FarmLand-2.0">
-                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
-                                        GitHub
-                                    </a>
+                        <div class="timeline__entry tone-project" data-skill="project">
+                            <div class="timeline__card">
+                                <h4 class="timeline__title">
+                                    <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-farmland">
+                                        <span class="timeline__skill">Project leiden</span>
+                                        <span class="timeline__name">FarmLand: voorraadbeheer op maat van boeren</span>
+                                        <span class="timeline__date">juni 2025 - april 2026</span>
+                                    </button>
+                                </h4>
+                                <div class="timeline__details" id="project-farmland">
+                                    <p><strong>Doel:</strong> Boeren in staat stellen hun veestapel en materieel bij te houden vanaf elk apparaat. Een eerste versie werd gemaakt in het eerste masterjaar (M1), versie 2.0 in het tweede (M2).</p>
+                                    <p><strong>Wat ik leerde:</strong><br>
+                                        <span class="bullet tone-project">•</span> De branches, versies en opleveringen van een team organiseren.<br>
+                                        <span class="bullet tone-develop">•</span> Een microservicesarchitectuur ontwikkelen.<br>
+                                        <span class="bullet tone-optimize">•</span> Componenten en API's documenteren en testen (Storybook, Swagger).
+                                    </p>
+                                    <div class="timeline__links">
+                                        <a class="btn-secondary" href="https://github.com/Mazlai/FarmLand-2.0">
+                                            <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                            GitHub
+                                        </a>
+                                    </div>
+                                    <ul class="tech-list">
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/angular.svg" alt="" loading="lazy"> Angular</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/nodejs.svg" alt="" loading="lazy"> Node.js</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/typescript.svg" alt="" loading="lazy"> TypeScript</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/postgresql.svg" alt="" loading="lazy"> PostgreSQL</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/docker.svg" alt="" loading="lazy"> Docker</li>
+                                    </ul>
                                 </div>
-                                <ul class="tech-list">
-                                    <li class="tech-list__item"><i class="fa-brands fa-angular" aria-hidden="true"></i> Angular</li>
-                                    <li class="tech-list__item"><i class="fa-brands fa-node-js" aria-hidden="true"></i> Node.js</li>
-                                    <li class="tech-list__item">TypeScript</li>
-                                    <li class="tech-list__item">PostgreSQL</li>
-                                    <li class="tech-list__item"><i class="fa-brands fa-docker" aria-hidden="true"></i> Docker</li>
-                                </ul>
-                                <span class="timeline__date">juni 2025 - april 2026</span>
                             </div>
                         </div>
 
-                        <div class="timeline__entry tone-team">
-                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-nyx" aria-label="Toon project: NYX"></button>
-                            <div class="timeline__card" id="project-nyx">
-                                <h4 class="timeline__title"><span class="timeline__skill">Samenwerken</span>NYX: evenementen plannen en diensten aanbieden</h4>
-                                <p><strong>Doel:</strong> Tijdens de YDays in team een webapplicatie ontwerpen om evenementen te plannen en diensten aan te bieden.</p>
-                                <p><strong>Wat ik leerde:</strong><br>
-                                    <span class="bullet tone-team">•</span> Een gezamenlijk project twee studiejaren lang vooruithelpen.<br>
-                                    <span class="bullet tone-develop">•</span> Een beveiligde API ontwikkelen (JWT, rollen) en de pagina's die ze gebruiken.<br>
-                                    <span class="bullet tone-data">•</span> De gegevens modelleren en laten meegroeien (gebruikers, evenementen, advertenties).
-                                </p>
-                                <div class="timeline__links">
-                                    <a class="btn-secondary" href="https://github.com/orgs/NYX-YDays/repositories">
-                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
-                                        GitHub
-                                    </a>
+                        <div class="timeline__entry tone-team" data-skill="team">
+                            <div class="timeline__card">
+                                <h4 class="timeline__title">
+                                    <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-nyx">
+                                        <span class="timeline__skill">Samenwerken</span>
+                                        <span class="timeline__name">NYX: evenementen plannen en diensten aanbieden</span>
+                                        <span class="timeline__date">jan. 2025 - maart 2026</span>
+                                    </button>
+                                </h4>
+                                <div class="timeline__details" id="project-nyx">
+                                    <p><strong>Doel:</strong> Tijdens de YDays in team een webapplicatie ontwerpen om evenementen te plannen en diensten aan te bieden.</p>
+                                    <p><strong>Wat ik leerde:</strong><br>
+                                        <span class="bullet tone-team">•</span> Een gezamenlijk project twee studiejaren lang vooruithelpen.<br>
+                                        <span class="bullet tone-develop">•</span> Een beveiligde API ontwikkelen (JWT, rollen) en de pagina's die ze gebruiken.<br>
+                                        <span class="bullet tone-data">•</span> De gegevens modelleren en laten meegroeien (gebruikers, evenementen, advertenties).
+                                    </p>
+                                    <div class="timeline__links">
+                                        <a class="btn-secondary" href="https://github.com/orgs/NYX-YDays/repositories">
+                                            <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                            GitHub
+                                        </a>
+                                    </div>
+                                    <ul class="tech-list">
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/angular.svg" alt="" loading="lazy"> Angular</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/symfony.svg" alt="" loading="lazy"> Symfony</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/php.png" alt="" loading="lazy"> PHP</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/mysql.svg" alt="" loading="lazy"> MySQL</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/bootstrap.svg" alt="" loading="lazy"> Bootstrap</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/docker.svg" alt="" loading="lazy"> Docker</li>
+                                    </ul>
                                 </div>
-                                <ul class="tech-list">
-                                    <li class="tech-list__item"><i class="fa-brands fa-angular" aria-hidden="true"></i> Angular</li>
-                                    <li class="tech-list__item"><i class="fa-brands fa-symfony" aria-hidden="true"></i> Symfony</li>
-                                    <li class="tech-list__item"><img src="../assets/images/technologies/php.png" alt="" loading="lazy"> PHP</li>
-                                    <li class="tech-list__item"><img src="../assets/images/technologies/mysql.png" alt="" loading="lazy"> MySQL</li>
-                                    <li class="tech-list__item"><i class="fa-brands fa-bootstrap" aria-hidden="true"></i> Bootstrap</li>
-                                    <li class="tech-list__item"><i class="fa-brands fa-docker" aria-hidden="true"></i> Docker</li>
-                                </ul>
-                                <span class="timeline__date">jan. 2025 - maart 2026</span>
                             </div>
                         </div>
 
-                        <div class="timeline__entry tone-admin">
-                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-dev-for-docker" aria-label="Toon project: DevForDocker"></button>
-                            <div class="timeline__card" id="project-dev-for-docker">
-                                <h4 class="timeline__title"><span class="timeline__skill">Beheren</span>DevForDocker: een Docker-architectuur vanaf nul opgebouwd</h4>
-                                <p><strong>Doel:</strong> Een volledige architectuur opzetten (front-end, API, webserver, monitoring) zonder kant-en-klare Docker-images.</p>
-                                <p><strong>Wat ik leerde:</strong><br>
-                                    <span class="bullet tone-admin">•</span> Eigen Docker-images bouwen en orkestreren.<br>
-                                    <span class="bullet tone-admin">•</span> Containers monitoren en hun afsluiting in de hand houden.<br>
-                                    <span class="bullet tone-optimize">•</span> Images lichter maken en de resources van elke dienst beperken.
-                                </p>
-                                <div class="timeline__links">
-                                    <a class="btn-secondary" href="https://github.com/Mazlai/DevForDocker">
-                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
-                                        GitHub
-                                    </a>
+                        <div class="timeline__entry tone-admin" data-skill="admin">
+                            <div class="timeline__card">
+                                <h4 class="timeline__title">
+                                    <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-dev-for-docker">
+                                        <span class="timeline__skill">Beheren</span>
+                                        <span class="timeline__name">DevForDocker: een Docker-architectuur vanaf nul opgebouwd</span>
+                                        <span class="timeline__date">jan. - feb. 2026</span>
+                                    </button>
+                                </h4>
+                                <div class="timeline__details" id="project-dev-for-docker">
+                                    <p><strong>Doel:</strong> Een volledige architectuur opzetten (front-end, API, webserver, monitoring) zonder kant-en-klare Docker-images.</p>
+                                    <p><strong>Wat ik leerde:</strong><br>
+                                        <span class="bullet tone-admin">•</span> Eigen Docker-images bouwen en orkestreren.<br>
+                                        <span class="bullet tone-admin">•</span> Containers monitoren en hun afsluiting in de hand houden.<br>
+                                        <span class="bullet tone-optimize">•</span> Images lichter maken en de resources van elke dienst beperken.
+                                    </p>
+                                    <div class="timeline__links">
+                                        <a class="btn-secondary" href="https://github.com/Mazlai/DevForDocker">
+                                            <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                            GitHub
+                                        </a>
+                                    </div>
+                                    <ul class="tech-list">
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/docker.svg" alt="" loading="lazy"> Docker</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/ubuntu.svg" alt="" loading="lazy"> Ubuntu</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/nginx.svg" alt="" loading="lazy"> Nginx</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/angular.svg" alt="" loading="lazy"> Angular</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/php.png" alt="" loading="lazy"> PHP</li>
+                                    </ul>
                                 </div>
-                                <ul class="tech-list">
-                                    <li class="tech-list__item"><i class="fa-brands fa-docker" aria-hidden="true"></i> Docker</li>
-                                    <li class="tech-list__item"><i class="fa-brands fa-ubuntu" aria-hidden="true"></i> Ubuntu</li>
-                                    <li class="tech-list__item">Nginx</li>
-                                    <li class="tech-list__item"><i class="fa-brands fa-angular" aria-hidden="true"></i> Angular</li>
-                                    <li class="tech-list__item"><img src="../assets/images/technologies/php.png" alt="" loading="lazy"> PHP</li>
-                                </ul>
-                                <span class="timeline__date">jan. - feb. 2026</span>
                             </div>
                         </div>
 
-                        <div class="timeline__entry tone-develop">
-                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-virtual-reality" aria-label="Toon project: puzzelspel in virtual reality"></button>
-                            <div class="timeline__card" id="project-virtual-reality">
-                                <h4 class="timeline__title"><span class="timeline__skill">Ontwikkelen</span>Puzzelspel in virtual reality</h4>
-                                <p><strong>Doel:</strong> Een virtualrealityspel maken waarin de speler, geholpen door een toverstaf die op kristallen reageert, sokkels activeert om de uitgang te laten verschijnen.</p>
-                                <p><strong>Wat ik leerde:</strong><br>
-                                    <span class="bullet tone-develop">•</span> Interacties voor een VR-headset programmeren in C#.<br>
-                                    <span class="bullet tone-develop">•</span> Een menu, een richtsysteem en trillingen ontwerpen die bij de controller passen.<br>
-                                    <span class="bullet tone-team">•</span> Met z'n drieën in vier dagen een speelbare scène bouwen.
-                                </p>
-                                <div class="timeline__links">
-                                    <a class="btn-secondary" href="https://github.com/Mazlai/AR-VRYnov">
-                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
-                                        GitHub
-                                    </a>
+                        <div class="timeline__entry tone-develop" data-skill="develop">
+                            <div class="timeline__card">
+                                <h4 class="timeline__title">
+                                    <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-virtual-reality">
+                                        <span class="timeline__skill">Ontwikkelen</span>
+                                        <span class="timeline__name">Puzzelspel in virtual reality</span>
+                                        <span class="timeline__date">okt. 2025</span>
+                                    </button>
+                                </h4>
+                                <div class="timeline__details" id="project-virtual-reality">
+                                    <p><strong>Doel:</strong> Een virtualrealityspel maken waarin de speler, geholpen door een toverstaf die op kristallen reageert, sokkels activeert om de uitgang te laten verschijnen.</p>
+                                    <p><strong>Wat ik leerde:</strong><br>
+                                        <span class="bullet tone-develop">•</span> Interacties voor een VR-headset programmeren in C#.<br>
+                                        <span class="bullet tone-develop">•</span> Een menu, een richtsysteem en trillingen ontwerpen die bij de controller passen.<br>
+                                        <span class="bullet tone-team">•</span> Met z'n drieën in vier dagen een speelbare scène bouwen.
+                                    </p>
+                                    <div class="timeline__links">
+                                        <a class="btn-secondary" href="https://github.com/Mazlai/AR-VRYnov">
+                                            <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                            GitHub
+                                        </a>
+                                    </div>
+                                    <ul class="tech-list">
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/unity.svg" alt="" loading="lazy"> Unity</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/csharp.svg" alt="" loading="lazy"> C#</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/meta.svg" alt="" loading="lazy"> Meta XR</li>
+                                    </ul>
                                 </div>
-                                <ul class="tech-list">
-                                    <li class="tech-list__item"><i class="fa-brands fa-unity" aria-hidden="true"></i> Unity</li>
-                                    <li class="tech-list__item">C#</li>
-                                    <li class="tech-list__item">Meta XR</li>
-                                </ul>
-                                <span class="timeline__date">okt. 2025</span>
                             </div>
                         </div>
 
-                        <div class="timeline__entry tone-admin">
-                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-microflow" aria-label="Toon project: MicroFlow"></button>
-                            <div class="timeline__card" id="project-microflow">
-                                <h4 class="timeline__title"><span class="timeline__skill">Beheren</span>MicroFlow: van commit tot productie, zonder tussenkomst</h4>
-                                <p><strong>Doel:</strong> Het testen en uitrollen van een eenvoudige applicatie industrialiseren om een DevOps-aanpak te illustreren.</p>
-                                <p><strong>Wat ik leerde:</strong><br>
-                                    <span class="bullet tone-admin">•</span> Testen, builden en uitrollen automatiseren.<br>
-                                    <span class="bullet tone-optimize">•</span> De codekwaliteit controleren vóór elke commit (ESLint, Prettier, Husky).<br>
-                                    <span class="bullet tone-project">•</span> Branches en versies structureren, met meldingen in Slack.
-                                </p>
-                                <div class="timeline__links">
-                                    <span class="timeline__private">
-                                        <i class="fa-solid fa-lock" aria-hidden="true"></i>
-                                        Privérepository
-                                    </span>
+                        <div class="timeline__entry tone-admin" data-skill="admin">
+                            <div class="timeline__card">
+                                <h4 class="timeline__title">
+                                    <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-microflow">
+                                        <span class="timeline__skill">Beheren</span>
+                                        <span class="timeline__name">MicroFlow: van commit tot productie, zonder tussenkomst</span>
+                                        <span class="timeline__date">dec. 2024 - jan. 2025</span>
+                                    </button>
+                                </h4>
+                                <div class="timeline__details" id="project-microflow">
+                                    <p><strong>Doel:</strong> Het testen en uitrollen van een eenvoudige applicatie industrialiseren om een DevOps-aanpak te illustreren.</p>
+                                    <p><strong>Wat ik leerde:</strong><br>
+                                        <span class="bullet tone-admin">•</span> Testen, builden en uitrollen automatiseren.<br>
+                                        <span class="bullet tone-optimize">•</span> De codekwaliteit controleren vóór elke commit (ESLint, Prettier, Husky).<br>
+                                        <span class="bullet tone-project">•</span> Branches en versies structureren, met meldingen in Slack.
+                                    </p>
+                                    <div class="timeline__links">
+                                        <span class="timeline__private">
+                                            <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                                            Privérepository
+                                        </span>
+                                    </div>
+                                    <ul class="tech-list">
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/github-actions.svg" alt="" loading="lazy"> GitHub Actions</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/docker.svg" alt="" loading="lazy"> Docker</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/js.png" alt="" loading="lazy"> JavaScript</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/cypress.svg" alt="" loading="lazy"> Cypress</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/slack.svg" alt="" loading="lazy"> Slack</li>
+                                    </ul>
                                 </div>
-                                <ul class="tech-list">
-                                    <li class="tech-list__item"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub Actions</li>
-                                    <li class="tech-list__item"><i class="fa-brands fa-docker" aria-hidden="true"></i> Docker</li>
-                                    <li class="tech-list__item"><img src="../assets/images/technologies/js.png" alt="" loading="lazy"> JavaScript</li>
-                                    <li class="tech-list__item">Cypress</li>
-                                    <li class="tech-list__item"><i class="fa-brands fa-slack" aria-hidden="true"></i> Slack</li>
-                                </ul>
-                                <span class="timeline__date">dec. 2024 - jan. 2025</span>
                             </div>
                         </div>
 
@@ -622,302 +760,378 @@
                             <p class="timeline__period-school"><strong>IUT de Blagnac</strong> BUT Informatica</p>
                         </div>
 
-                        <div class="timeline__entry tone-develop">
-                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-1" aria-label="Toon project: een echte applicatie bouwen voor een echte klant"></button>
-                            <div class="timeline__card" id="project-1">
-                                <h4 class="timeline__title"><span class="timeline__skill">Ontwikkelen</span>Een echte applicatie bouwen voor een echte klant, in teamverband</h4>
-                                <div class="timeline__meta">
-                                    <span><i class="fa-regular fa-calendar" aria-hidden="true"></i>sept. - dec. 2023</span>
+                        <div class="timeline__entry tone-develop" data-skill="develop">
+                            <div class="timeline__card">
+                                <h4 class="timeline__title">
+                                    <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-1">
+                                        <span class="timeline__skill">Ontwikkelen</span>
+                                        <span class="timeline__name">Een echte applicatie bouwen voor een echte klant, in teamverband</span>
+                                        <span class="timeline__date">sept. - dec. 2023</span>
+                                    </button>
+                                </h4>
+                                <div class="timeline__details" id="project-1">
+                                    <p><strong>Doel:</strong> Een back-office bouwen waarmee de beheerder van de site zijn gegevens kan wijzigen zonder de broncode aan te passen.</p>
+                                    <p><strong>Wat ik leerde:</strong><br>
+                                        <span class="bullet tone-develop">•</span> Een bestaande applicatie doorontwikkelen.<br>
+                                        <span class="bullet tone-optimize">•</span> Het gedrag van bestaande code profileren, analyseren en verklaren.<br>
+                                        <span class="bullet tone-team">•</span> Technologische en informatieve ontwikkelingen opvolgen en delen.
+                                    </p>
+                                    <div class="timeline__links">
+                                        <a class="btn-secondary" href="https://github.com/Mazlai/SAE-S5-Slave-Narratives">
+                                            <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                            GitHub
+                                        </a>
+                                        <a class="btn-secondary" href="http://saes5.chaounne.xyz/">
+                                            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                            Naar de website
+                                        </a>
+                                    </div>
+                                    <ul class="tech-list">
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/html5.png" alt="" loading="lazy"> HTML5</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/css3.png" alt="" loading="lazy"> CSS3</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/js.png" alt="" loading="lazy"> JavaScript</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/mysql.svg" alt="" loading="lazy"> MySQL</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/codeigniter.png" alt="" loading="lazy"> CodeIgniter</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/powershell.png" alt="" loading="lazy"> PowerShell</li>
+                                    </ul>
                                 </div>
-                                <p><strong>Doel:</strong> Een back-office bouwen waarmee de beheerder van de site zijn gegevens kan wijzigen zonder de broncode aan te passen.</p>
-                                <p><strong>Wat ik leerde:</strong><br>
-                                    <span class="bullet tone-develop">•</span> Een bestaande applicatie doorontwikkelen.<br>
-                                    <span class="bullet tone-optimize">•</span> Het gedrag van bestaande code profileren, analyseren en verklaren.<br>
-                                    <span class="bullet tone-team">•</span> Technologische en informatieve ontwikkelingen opvolgen en delen.
-                                </p>
-                                <div class="timeline__links">
-                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE-S5-Slave-Narratives">
-                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
-                                        GitHub
-                                    </a>
-                                    <a class="btn-secondary" href="http://saes5.chaounne.xyz/">
-                                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                                        Naar de website
-                                    </a>
-                                </div>
-                                <ul class="tech-list">
-                                    <li class="tech-list__item"><img src="../assets/images/technologies/html5.png" alt="" loading="lazy"> HTML5</li>
-                                    <li class="tech-list__item"><img src="../assets/images/technologies/css3.png" alt="" loading="lazy"> CSS3</li>
-                                    <li class="tech-list__item"><img src="../assets/images/technologies/js.png" alt="" loading="lazy"> JavaScript</li>
-                                    <li class="tech-list__item"><img src="../assets/images/technologies/mysql.png" alt="" loading="lazy"> MySQL</li>
-                                    <li class="tech-list__item"><img src="../assets/images/technologies/codeigniter.png" alt="" loading="lazy"> CodeIgniter</li>
-                                    <li class="tech-list__item"><img src="../assets/images/technologies/powershell.png" alt="" loading="lazy"> PowerShell</li>
-                                </ul>
                             </div>
                         </div>
 
-                        <div class="timeline__entry tone-data">
-                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-2" aria-label="Toon project: normalisatie van een database"></button>
-                            <div class="timeline__card" id="project-2">
-                                <h4 class="timeline__title"><span class="timeline__skill">Gegevens beheren</span>Normalisatie van een database</h4>
-                                <p><strong>Doel:</strong> PHP-tests schrijven voor een database die naar 3NF+ genormaliseerd moet worden.</p>
-                                <p><strong>Wat ik leerde:</strong><br>
-                                    <span class="bullet tone-develop">•</span> De kwaliteit van de applicatie controleren en valideren met tests.<br>
-                                    <span class="bullet tone-data">•</span> Met heterogene gegevens werken.<br>
-                                    <span class="bullet tone-data">•</span> Gegevens presenteren via programmeren en visualisatie.
-                                </p>
-                                <div class="timeline__links">
-                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE4.0">
-                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
-                                        GitHub
-                                    </a>
+                        <div class="timeline__entry tone-data" data-skill="data">
+                            <div class="timeline__card">
+                                <h4 class="timeline__title">
+                                    <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-2">
+                                        <span class="timeline__skill">Gegevens beheren</span>
+                                        <span class="timeline__name">Normalisatie van een database</span>
+                                        <span class="timeline__date">21/03/2023</span>
+                                    </button>
+                                </h4>
+                                <div class="timeline__details" id="project-2">
+                                    <p><strong>Doel:</strong> PHP-tests schrijven voor een database die naar 3NF+ genormaliseerd moet worden.</p>
+                                    <p><strong>Wat ik leerde:</strong><br>
+                                        <span class="bullet tone-develop">•</span> De kwaliteit van de applicatie controleren en valideren met tests.<br>
+                                        <span class="bullet tone-data">•</span> Met heterogene gegevens werken.<br>
+                                        <span class="bullet tone-data">•</span> Gegevens presenteren via programmeren en visualisatie.
+                                    </p>
+                                    <div class="timeline__links">
+                                        <a class="btn-secondary" href="https://github.com/Mazlai/SAE4.0">
+                                            <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                            GitHub
+                                        </a>
+                                    </div>
+                                    <ul class="tech-list">
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/php.png" alt="" loading="lazy"> PHP</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/mysql.svg" alt="" loading="lazy"> MySQL</li>
+                                    </ul>
                                 </div>
-                                <ul class="tech-list">
-                                    <li class="tech-list__item"><img src="../assets/images/technologies/php.png" alt="" loading="lazy"> PHP</li>
-                                    <li class="tech-list__item"><img src="../assets/images/technologies/mysql.png" alt="" loading="lazy"> MySQL</li>
-                                </ul>
-                                <span class="timeline__date">21/03/2023</span>
                             </div>
                         </div>
 
-                        <div class="timeline__entry tone-develop">
-                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-dailybank" aria-label="Toon project: DailyBank"></button>
-                            <div class="timeline__card" id="project-dailybank">
-                                <h4 class="timeline__title"><span class="timeline__skill">Ontwikkelen</span>DailyBank: beheer van bankrekeningen</h4>
-                                <p><strong>Doel:</strong> Een applicatie bouwen om de betaalrekeningen van bestaande klanten te beheren, met de mogelijkheid om te debiteren, te crediteren of een overschrijving te doen.</p>
-                                <p><strong>Wat ik leerde:</strong><br>
-                                    <span class="bullet tone-develop">•</span> Gebruikersinterfaces ontwikkelen.<br>
-                                    <span class="bullet tone-develop">•</span> Eenvoudige ontwerpen implementeren.<br>
-                                    <span class="bullet tone-project">•</span> De behoeften van de klant formaliseren en een aanpak voor projectopvolging bepalen.
-                                </p>
-                                <div class="timeline__links">
-                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE2.01-2.05">
-                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
-                                        GitHub
-                                    </a>
+                        <div class="timeline__entry tone-develop" data-skill="develop">
+                            <div class="timeline__card">
+                                <h4 class="timeline__title">
+                                    <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-dailybank">
+                                        <span class="timeline__skill">Ontwikkelen</span>
+                                        <span class="timeline__name">DailyBank: beheer van bankrekeningen</span>
+                                        <span class="timeline__date">maart - juni 2022</span>
+                                    </button>
+                                </h4>
+                                <div class="timeline__details" id="project-dailybank">
+                                    <p><strong>Doel:</strong> Een applicatie bouwen om de betaalrekeningen van bestaande klanten te beheren, met de mogelijkheid om te debiteren, te crediteren of een overschrijving te doen.</p>
+                                    <p><strong>Wat ik leerde:</strong><br>
+                                        <span class="bullet tone-develop">•</span> Gebruikersinterfaces ontwikkelen.<br>
+                                        <span class="bullet tone-develop">•</span> Eenvoudige ontwerpen implementeren.<br>
+                                        <span class="bullet tone-project">•</span> De behoeften van de klant formaliseren en een aanpak voor projectopvolging bepalen.
+                                    </p>
+                                    <div class="timeline__links">
+                                        <a class="btn-secondary" href="https://github.com/Mazlai/SAE2.01-2.05">
+                                            <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                            GitHub
+                                        </a>
+                                    </div>
+                                    <ul class="tech-list">
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/java.png" alt="" loading="lazy"> Java</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/javafx.png" alt="" loading="lazy"> JavaFX</li>
+                                    </ul>
                                 </div>
-                                <ul class="tech-list">
-                                    <li class="tech-list__item"><img src="../assets/images/technologies/java.png" alt="" loading="lazy"> Java</li>
-                                    <li class="tech-list__item"><img src="../assets/images/technologies/javafx.png" alt="" loading="lazy"> JavaFX</li>
-                                </ul>
-                                <span class="timeline__date">maart - juni 2022</span>
                             </div>
                         </div>
 
-                        <div class="timeline__entry tone-optimize">
-                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-3" aria-label="Toon project: geavanceerde algoritmische benaderingen vergelijken"></button>
-                            <div class="timeline__card" id="project-3">
-                                <h4 class="timeline__title"><span class="timeline__skill">Optimaliseren</span>Geavanceerde algoritmische benaderingen vergelijken</h4>
-                                <p><strong>Doel:</strong> Het algoritmisch denken verdiepen door uiteenlopende oplossingen te beoordelen aan de hand van vergelijkingscriteria.</p>
-                                <p><strong>Wat ik leerde:</strong><br>
-                                    <span class="bullet tone-optimize">•</span> Een probleem methodisch analyseren (datastructuren, opdelen in eenvoudige algoritmische stappen enz.).
-                                </p>
-                                <div class="timeline__links">
-                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE2.02">
-                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
-                                        GitHub
-                                    </a>
+                        <div class="timeline__entry tone-optimize" data-skill="optimize">
+                            <div class="timeline__card">
+                                <h4 class="timeline__title">
+                                    <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-3">
+                                        <span class="timeline__skill">Optimaliseren</span>
+                                        <span class="timeline__name">Geavanceerde algoritmische benaderingen vergelijken</span>
+                                        <span class="timeline__date">17/06/2022</span>
+                                    </button>
+                                </h4>
+                                <div class="timeline__details" id="project-3">
+                                    <p><strong>Doel:</strong> Het algoritmisch denken verdiepen door uiteenlopende oplossingen te beoordelen aan de hand van vergelijkingscriteria.</p>
+                                    <p><strong>Wat ik leerde:</strong><br>
+                                        <span class="bullet tone-optimize">•</span> Een probleem methodisch analyseren (datastructuren, opdelen in eenvoudige algoritmische stappen enz.).
+                                    </p>
+                                    <div class="timeline__links">
+                                        <a class="btn-secondary" href="https://github.com/Mazlai/SAE2.02">
+                                            <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                            GitHub
+                                        </a>
+                                    </div>
+                                    <ul class="tech-list">
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/java.png" alt="" loading="lazy"> Java</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/python.png" alt="" loading="lazy"> Python</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/c.png" alt="" loading="lazy"> C</li>
+                                    </ul>
                                 </div>
-                                <ul class="tech-list">
-                                    <li class="tech-list__item"><img src="../assets/images/technologies/java.png" alt="" loading="lazy"> Java</li>
-                                    <li class="tech-list__item"><img src="../assets/images/technologies/python.png" alt="" loading="lazy"> Python</li>
-                                    <li class="tech-list__item"><img src="../assets/images/technologies/c.png" alt="" loading="lazy"> C</li>
-                                </ul>
-                                <span class="timeline__date">17/06/2022</span>
                             </div>
                         </div>
 
-                        <div class="timeline__entry tone-team">
-                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-4" aria-label="Toon project: teamwerk organiseren"></button>
-                            <div class="timeline__card" id="project-4">
-                                <h4 class="timeline__title"><span class="timeline__skill">Samenwerken</span>Teamwerk organiseren</h4>
-                                <p><strong>Doel:</strong> Een projectevaluatie presenteren, samen met de strategieën voor efficiënt teamwerk.</p>
-                                <p><strong>Wat ik leerde:</strong><br>
-                                    <span class="bullet tone-team">•</span> De interpersoonlijke vaardigheden verwerven om in team te werken.
-                                </p>
-                                <div class="timeline__links">
-                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE2.06">
-                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
-                                        GitHub
-                                    </a>
+                        <div class="timeline__entry tone-team" data-skill="team">
+                            <div class="timeline__card">
+                                <h4 class="timeline__title">
+                                    <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-4">
+                                        <span class="timeline__skill">Samenwerken</span>
+                                        <span class="timeline__name">Teamwerk organiseren</span>
+                                        <span class="timeline__date">13/06/2022</span>
+                                    </button>
+                                </h4>
+                                <div class="timeline__details" id="project-4">
+                                    <p><strong>Doel:</strong> Een projectevaluatie presenteren, samen met de strategieën voor efficiënt teamwerk.</p>
+                                    <p><strong>Wat ik leerde:</strong><br>
+                                        <span class="bullet tone-team">•</span> De interpersoonlijke vaardigheden verwerven om in team te werken.
+                                    </p>
+                                    <div class="timeline__links">
+                                        <a class="btn-secondary" href="https://github.com/Mazlai/SAE2.06">
+                                            <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                            GitHub
+                                        </a>
+                                    </div>
                                 </div>
-                                <span class="timeline__date">13/06/2022</span>
                             </div>
                         </div>
 
-                        <div class="timeline__entry tone-data">
-                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-5" aria-label="Toon project: werken met een database"></button>
-                            <div class="timeline__card" id="project-5">
-                                <h4 class="timeline__title"><span class="timeline__skill">Gegevens beheren</span>Werken met een database</h4>
-                                <p><strong>Doel:</strong> Een bestaande database analyseren en er een conforme, efficiënte versie van implementeren.</p>
-                                <p><strong>Wat ik leerde:</strong><br>
-                                    <span class="bullet tone-data">•</span> Gegevens visualiseren en een relationele database rechtstreeks bevragen.
-                                </p>
-                                <div class="timeline__links">
-                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE2.04">
-                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
-                                        GitHub
-                                    </a>
+                        <div class="timeline__entry tone-data" data-skill="data">
+                            <div class="timeline__card">
+                                <h4 class="timeline__title">
+                                    <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-5">
+                                        <span class="timeline__skill">Gegevens beheren</span>
+                                        <span class="timeline__name">Werken met een database</span>
+                                        <span class="timeline__date">05/06/2022</span>
+                                    </button>
+                                </h4>
+                                <div class="timeline__details" id="project-5">
+                                    <p><strong>Doel:</strong> Een bestaande database analyseren en er een conforme, efficiënte versie van implementeren.</p>
+                                    <p><strong>Wat ik leerde:</strong><br>
+                                        <span class="bullet tone-data">•</span> Gegevens visualiseren en een relationele database rechtstreeks bevragen.
+                                    </p>
+                                    <div class="timeline__links">
+                                        <a class="btn-secondary" href="https://github.com/Mazlai/SAE2.04">
+                                            <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                            GitHub
+                                        </a>
+                                    </div>
+                                    <ul class="tech-list">
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/oracle.png" alt="" loading="lazy"> Oracle SQL</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/windesign.png" alt="" loading="lazy"> Win'Design</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/python.png" alt="" loading="lazy"> Python</li>
+                                    </ul>
                                 </div>
-                                <ul class="tech-list">
-                                    <li class="tech-list__item"><img src="../assets/images/technologies/oracle.png" alt="" loading="lazy"> Oracle SQL</li>
-                                    <li class="tech-list__item"><img src="../assets/images/technologies/windesign.png" alt="" loading="lazy"> Win'Design</li>
-                                    <li class="tech-list__item"><img src="../assets/images/technologies/python.png" alt="" loading="lazy"> Python</li>
-                                </ul>
-                                <span class="timeline__date">05/06/2022</span>
                             </div>
                         </div>
 
-                        <div class="timeline__entry tone-admin">
-                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-6" aria-label="Toon project: een netwerkdienst installeren"></button>
-                            <div class="timeline__card" id="project-6">
-                                <h4 class="timeline__title"><span class="timeline__skill">Beheren</span>Een netwerkdienst installeren</h4>
-                                <p><strong>Doel:</strong> Een Apache-server configureren en installeren voor een eerder gemaakte website, <a class="text-link" href="https://mazlai.github.io/SAE1.06/pages/index.html">hier te bekijken</a>.</p>
-                                <p><strong>Wat ik leerde:</strong><br>
-                                    <span class="bullet tone-admin">•</span> Een besturingssysteem en ontwikkeltools installeren en configureren.
-                                </p>
-                                <div class="timeline__links">
-                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE2.03">
-                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
-                                        GitHub
-                                    </a>
+                        <div class="timeline__entry tone-admin" data-skill="admin">
+                            <div class="timeline__card">
+                                <h4 class="timeline__title">
+                                    <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-6">
+                                        <span class="timeline__skill">Beheren</span>
+                                        <span class="timeline__name">Een netwerkdienst installeren</span>
+                                        <span class="timeline__date">22/04/2022</span>
+                                    </button>
+                                </h4>
+                                <div class="timeline__details" id="project-6">
+                                    <p><strong>Doel:</strong> Een Apache-server configureren en installeren voor een eerder gemaakte website, <a class="text-link" href="https://mazlai.github.io/SAE1.06/pages/index.html">hier te bekijken</a>.</p>
+                                    <p><strong>Wat ik leerde:</strong><br>
+                                        <span class="bullet tone-admin">•</span> Een besturingssysteem en ontwikkeltools installeren en configureren.
+                                    </p>
+                                    <div class="timeline__links">
+                                        <a class="btn-secondary" href="https://github.com/Mazlai/SAE2.03">
+                                            <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                            GitHub
+                                        </a>
+                                    </div>
+                                    <ul class="tech-list">
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/unix.png" alt="" loading="lazy"> UNIX</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/apache.svg" alt="" loading="lazy"> Apache</li>
+                                    </ul>
                                 </div>
-                                <ul class="tech-list">
-                                    <li class="tech-list__item"><img src="../assets/images/technologies/unix.png" alt="" loading="lazy"> UNIX</li>
-                                    <li class="tech-list__item"><img src="../assets/images/technologies/apache.svg" alt="" loading="lazy"> Apache</li>
-                                </ul>
-                                <span class="timeline__date">22/04/2022</span>
                             </div>
                         </div>
 
-                        <div class="timeline__entry tone-admin">
-                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-7" aria-label="Toon project: een ontwikkelwerkplek inrichten"></button>
-                            <div class="timeline__card" id="project-7">
-                                <h4 class="timeline__title"><span class="timeline__skill">Beheren</span>Een ontwikkelwerkplek inrichten</h4>
-                                <p><strong>Doel:</strong> De taken bij het inrichten van een werkplek uitproberen.</p>
-                                <p><strong>Wat ik leerde:</strong><br>
-                                    <span class="bullet tone-admin">•</span> De verschillende onderdelen (hardware en software) van een netwerkdienst herkennen.
-                                </p>
-                                <div class="timeline__links">
-                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE1.03">
-                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
-                                        GitHub
-                                    </a>
+                        <div class="timeline__entry tone-admin" data-skill="admin">
+                            <div class="timeline__card">
+                                <h4 class="timeline__title">
+                                    <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-7">
+                                        <span class="timeline__skill">Beheren</span>
+                                        <span class="timeline__name">Een ontwikkelwerkplek inrichten</span>
+                                        <span class="timeline__date">15/03/2022</span>
+                                    </button>
+                                </h4>
+                                <div class="timeline__details" id="project-7">
+                                    <p><strong>Doel:</strong> De taken bij het inrichten van een werkplek uitproberen.</p>
+                                    <p><strong>Wat ik leerde:</strong><br>
+                                        <span class="bullet tone-admin">•</span> De verschillende onderdelen (hardware en software) van een netwerkdienst herkennen.
+                                    </p>
+                                    <div class="timeline__links">
+                                        <a class="btn-secondary" href="https://github.com/Mazlai/SAE1.03">
+                                            <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                            GitHub
+                                        </a>
+                                    </div>
+                                    <ul class="tech-list">
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/virtualbox.png" alt="" loading="lazy"> VirtualBox</li>
+                                    </ul>
                                 </div>
-                                <ul class="tech-list">
-                                    <li class="tech-list__item"><img src="../assets/images/technologies/virtualbox.png" alt="" loading="lazy"> VirtualBox</li>
-                                </ul>
-                                <span class="timeline__date">15/03/2022</span>
                             </div>
                         </div>
 
-                        <div class="timeline__entry tone-data">
-                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-8" aria-label="Toon project: een database maken"></button>
-                            <div class="timeline__card" id="project-8">
-                                <h4 class="timeline__title"><span class="timeline__skill">Gegevens beheren</span>Een database maken</h4>
-                                <p><strong>Doel:</strong> Een database ontwerpen voor de verzamelde gegevens en controleren of die conform zijn.</p>
-                                <p><strong>Wat ik leerde:</strong><br>
-                                    <span class="bullet tone-data">•</span> Een relationele database ontwerpen, bijwerken en bevragen op basis van specificaties.
-                                </p>
-                                <div class="timeline__links">
-                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE1.04">
-                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
-                                        GitHub
-                                    </a>
+                        <div class="timeline__entry tone-data" data-skill="data">
+                            <div class="timeline__card">
+                                <h4 class="timeline__title">
+                                    <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-8">
+                                        <span class="timeline__skill">Gegevens beheren</span>
+                                        <span class="timeline__name">Een database maken</span>
+                                        <span class="timeline__date">23/01/2022</span>
+                                    </button>
+                                </h4>
+                                <div class="timeline__details" id="project-8">
+                                    <p><strong>Doel:</strong> Een database ontwerpen voor de verzamelde gegevens en controleren of die conform zijn.</p>
+                                    <p><strong>Wat ik leerde:</strong><br>
+                                        <span class="bullet tone-data">•</span> Een relationele database ontwerpen, bijwerken en bevragen op basis van specificaties.
+                                    </p>
+                                    <div class="timeline__links">
+                                        <a class="btn-secondary" href="https://github.com/Mazlai/SAE1.04">
+                                            <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                            GitHub
+                                        </a>
+                                    </div>
+                                    <ul class="tech-list">
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/windesign.png" alt="" loading="lazy"> Win'Design</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/oracle.png" alt="" loading="lazy"> Oracle SQL</li>
+                                    </ul>
                                 </div>
-                                <ul class="tech-list">
-                                    <li class="tech-list__item"><img src="../assets/images/technologies/windesign.png" alt="" loading="lazy"> Win'Design</li>
-                                    <li class="tech-list__item"><img src="../assets/images/technologies/oracle.png" alt="" loading="lazy"> Oracle SQL</li>
-                                </ul>
-                                <span class="timeline__date">23/01/2022</span>
                             </div>
                         </div>
 
-                        <div class="timeline__entry tone-optimize">
-                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-9" aria-label="Toon project: algoritmische benaderingen vergelijken"></button>
-                            <div class="timeline__card" id="project-9">
-                                <h4 class="timeline__title"><span class="timeline__skill">Optimaliseren</span>Algoritmische benaderingen vergelijken</h4>
-                                <p><strong>Doel:</strong> Zoekalgoritmen implementeren en tegelijk hun complexiteit bestuderen.</p>
-                                <p><strong>Wat ik leerde:</strong><br>
-                                    <span class="bullet tone-optimize">•</span> Algoritmen vergelijken voor klassieke problemen (eenvoudig sorteren, zoeken).
-                                </p>
-                                <div class="timeline__links">
-                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE1.02">
-                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
-                                        GitHub
-                                    </a>
+                        <div class="timeline__entry tone-optimize" data-skill="optimize">
+                            <div class="timeline__card">
+                                <h4 class="timeline__title">
+                                    <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-9">
+                                        <span class="timeline__skill">Optimaliseren</span>
+                                        <span class="timeline__name">Algoritmische benaderingen vergelijken</span>
+                                        <span class="timeline__date">23/01/2022</span>
+                                    </button>
+                                </h4>
+                                <div class="timeline__details" id="project-9">
+                                    <p><strong>Doel:</strong> Zoekalgoritmen implementeren en tegelijk hun complexiteit bestuderen.</p>
+                                    <p><strong>Wat ik leerde:</strong><br>
+                                        <span class="bullet tone-optimize">•</span> Algoritmen vergelijken voor klassieke problemen (eenvoudig sorteren, zoeken).
+                                    </p>
+                                    <div class="timeline__links">
+                                        <a class="btn-secondary" href="https://github.com/Mazlai/SAE1.02">
+                                            <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                            GitHub
+                                        </a>
+                                    </div>
+                                    <ul class="tech-list">
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/java.png" alt="" loading="lazy"> Java</li>
+                                    </ul>
                                 </div>
-                                <ul class="tech-list">
-                                    <li class="tech-list__item"><img src="../assets/images/technologies/java.png" alt="" loading="lazy"> Java</li>
-                                </ul>
-                                <span class="timeline__date">23/01/2022</span>
                             </div>
                         </div>
 
-                        <div class="timeline__entry tone-team">
-                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-10" aria-label="Toon project: een economische en ecologische omgeving verkennen"></button>
-                            <div class="timeline__card" id="project-10">
-                                <h4 class="timeline__title"><span class="timeline__skill">Samenwerken</span>Een economische en ecologische omgeving verkennen</h4>
-                                <p><strong>Doel:</strong> Een ecologisch ontworpen website ontwikkelen die de strategieën vergelijkt van organisaties die actief zijn in GreenTech.</p>
-                                <p><strong>Wat ik leerde:</strong><br>
-                                    <span class="bullet tone-team">•</span> Het digitale ecosysteem leren begrijpen.
-                                </p>
-                                <div class="timeline__links">
-                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE1.06">
-                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
-                                        GitHub
-                                    </a>
-                                    <a class="btn-secondary" href="https://mazlai.github.io/SAE1.06/pages/index.html">
-                                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                                        Naar de website
-                                    </a>
+                        <div class="timeline__entry tone-team" data-skill="team">
+                            <div class="timeline__card">
+                                <h4 class="timeline__title">
+                                    <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-10">
+                                        <span class="timeline__skill">Samenwerken</span>
+                                        <span class="timeline__name">Een economische en ecologische omgeving verkennen</span>
+                                        <span class="timeline__date">14/12/2021</span>
+                                    </button>
+                                </h4>
+                                <div class="timeline__details" id="project-10">
+                                    <p><strong>Doel:</strong> Een ecologisch ontworpen website ontwikkelen die de strategieën vergelijkt van organisaties die actief zijn in GreenTech.</p>
+                                    <p><strong>Wat ik leerde:</strong><br>
+                                        <span class="bullet tone-team">•</span> Het digitale ecosysteem leren begrijpen.
+                                    </p>
+                                    <div class="timeline__links">
+                                        <a class="btn-secondary" href="https://github.com/Mazlai/SAE1.06">
+                                            <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                            GitHub
+                                        </a>
+                                        <a class="btn-secondary" href="https://mazlai.github.io/SAE1.06/pages/index.html">
+                                            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                            Naar de website
+                                        </a>
+                                    </div>
+                                    <ul class="tech-list">
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/html5.png" alt="" loading="lazy"> HTML5</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/css3.png" alt="" loading="lazy"> CSS3</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/js.png" alt="" loading="lazy"> JavaScript</li>
+                                    </ul>
                                 </div>
-                                <ul class="tech-list">
-                                    <li class="tech-list__item"><img src="../assets/images/technologies/html5.png" alt="" loading="lazy"> HTML5</li>
-                                    <li class="tech-list__item"><img src="../assets/images/technologies/css3.png" alt="" loading="lazy"> CSS3</li>
-                                    <li class="tech-list__item"><img src="../assets/images/technologies/js.png" alt="" loading="lazy"> JavaScript</li>
-                                </ul>
-                                <span class="timeline__date">14/12/2021</span>
                             </div>
                         </div>
 
-                        <div class="timeline__entry tone-develop">
-                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-11" aria-label="Toon project: een klantbehoefte implementeren"></button>
-                            <div class="timeline__card" id="project-11">
-                                <h4 class="timeline__title"><span class="timeline__skill">Ontwikkelen</span>Een klantbehoefte implementeren</h4>
-                                <p><strong>Doel:</strong> Een Java-programma schrijven dat een lijst studenten analyseert en er willekeurig één uit trekt.</p>
-                                <p><strong>Wat ik leerde:</strong><br>
-                                    <span class="bullet tone-develop">•</span> Tests uitvoeren en de resultaten beoordelen.
-                                </p>
-                                <div class="timeline__links">
-                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE1.01">
-                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
-                                        GitHub
-                                    </a>
+                        <div class="timeline__entry tone-develop" data-skill="develop">
+                            <div class="timeline__card">
+                                <h4 class="timeline__title">
+                                    <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-11">
+                                        <span class="timeline__skill">Ontwikkelen</span>
+                                        <span class="timeline__name">Een klantbehoefte implementeren</span>
+                                        <span class="timeline__date">30/10/2021</span>
+                                    </button>
+                                </h4>
+                                <div class="timeline__details" id="project-11">
+                                    <p><strong>Doel:</strong> Een Java-programma schrijven dat een lijst studenten analyseert en er willekeurig één uit trekt.</p>
+                                    <p><strong>Wat ik leerde:</strong><br>
+                                        <span class="bullet tone-develop">•</span> Tests uitvoeren en de resultaten beoordelen.
+                                    </p>
+                                    <div class="timeline__links">
+                                        <a class="btn-secondary" href="https://github.com/Mazlai/SAE1.01">
+                                            <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                            GitHub
+                                        </a>
+                                    </div>
+                                    <ul class="tech-list">
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/java.png" alt="" loading="lazy"> Java</li>
+                                        <li class="tech-list__item"><img src="../assets/images/technologies/javafx.png" alt="" loading="lazy"> JavaFX</li>
+                                    </ul>
                                 </div>
-                                <ul class="tech-list">
-                                    <li class="tech-list__item"><img src="../assets/images/technologies/java.png" alt="" loading="lazy"> Java</li>
-                                    <li class="tech-list__item"><img src="../assets/images/technologies/javafx.png" alt="" loading="lazy"> JavaFX</li>
-                                </ul>
-                                <span class="timeline__date">30/10/2021</span>
                             </div>
                         </div>
 
-                        <div class="timeline__entry tone-project">
-                            <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-12" aria-label="Toon project: behoeften verzamelen"></button>
-                            <div class="timeline__card" id="project-12">
-                                <h4 class="timeline__title"><span class="timeline__skill">Project leiden</span>Behoeften verzamelen</h4>
-                                <p><strong>Doel:</strong> Een organisatie zoeken en de behoeften van de klant voor een bepaald project (applicatie, product, activiteit enz.) verzamelen en doorgeven.</p>
-                                <p><strong>Wat ik leerde:</strong><br>
-                                    <span class="bullet tone-project">•</span> De behoeften van de klant begrijpen.
-                                </p>
-                                <div class="timeline__links">
-                                    <a class="btn-secondary" href="https://github.com/Mazlai/SAE1.05">
-                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
-                                        GitHub
-                                    </a>
+                        <div class="timeline__entry tone-project" data-skill="project">
+                            <div class="timeline__card">
+                                <h4 class="timeline__title">
+                                    <button type="button" class="timeline__toggle" aria-expanded="false" aria-controls="project-12">
+                                        <span class="timeline__skill">Project leiden</span>
+                                        <span class="timeline__name">Behoeften verzamelen</span>
+                                        <span class="timeline__date">29/10/2021</span>
+                                    </button>
+                                </h4>
+                                <div class="timeline__details" id="project-12">
+                                    <p><strong>Doel:</strong> Een organisatie zoeken en de behoeften van de klant voor een bepaald project (applicatie, product, activiteit enz.) verzamelen en doorgeven.</p>
+                                    <p><strong>Wat ik leerde:</strong><br>
+                                        <span class="bullet tone-project">•</span> De behoeften van de klant begrijpen.
+                                    </p>
+                                    <div class="timeline__links">
+                                        <a class="btn-secondary" href="https://github.com/Mazlai/SAE1.05">
+                                            <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                            GitHub
+                                        </a>
+                                    </div>
                                 </div>
-                                <span class="timeline__date">29/10/2021</span>
                             </div>
                         </div>
                     </div>
@@ -926,54 +1140,6 @@
                         <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
                         <span><strong>Opmerking:</strong> alle gekleurde bolletjes verwijzen naar de kleuren van de vaardigheden hierboven.</span>
                     </p>
-                </div>
-
-            </section>
-
-            <!-- Live widgets, filled in by assets/js/widgets.js -->
-            <section class="section" id="live">
-
-                <div class="section__inner">
-
-                    <div class="section-head">
-                        <p class="section-head__eyebrow">Live</p>
-                        <h2 class="section-head__title">Ondertussen in Toulouse en in de ruimte</h2>
-                    </div>
-
-                    <div class="tile-grid">
-                        <div class="tile widget widget--weather reveal" data-widget="weather">
-                            <div class="widget__head">
-                                <h3 class="tile__label">Toulouse</h3>
-                                <p class="widget__clock" data-weather="clock"></p>
-                            </div>
-                            <p class="widget__temperature">
-                                <span data-weather="temperature">…</span>
-                                <i class="fa-solid fa-cloud-sun widget__weather-icon" data-weather="icon" aria-hidden="true"></i>
-                            </p>
-                            <p class="widget__summary" data-weather="summary">Het weer wordt geladen</p>
-                            <div class="sun-arc">
-                                <div class="sun-arc__sky" aria-hidden="true"><span class="sun-arc__sun"></span></div>
-                                <p class="sun-arc__times">
-                                    <span><span class="sr-only">Zonsopkomst: </span><span data-weather="sunrise"></span></span>
-                                    <span><span class="sr-only">Zonsondergang: </span><span data-weather="sunset"></span></span>
-                                </p>
-                            </div>
-                            <p class="widget__source">Gegevens: <a href="https://open-meteo.com/">Open-Meteo</a></p>
-                        </div>
-
-                        <div class="tile tile--wide widget widget--iss reveal" data-widget="iss">
-                            <div class="widget__head">
-                                <h3 class="tile__label">Het Internationaal Ruimtestation</h3>
-                            </div>
-                            <p class="widget__headline" data-iss="headline">Station wordt gezocht…</p>
-                            <p class="widget__summary" data-iss="details">Eén rondje om de aarde in ongeveer 93 minuten</p>
-                            <div class="iss-map" role="img" aria-label="Wereldkaart met de positie van het Internationaal Ruimtestation en die van Toulouse">
-                                <canvas class="iss-map__canvas"></canvas>
-                                <span class="iss-map__station"></span>
-                            </div>
-                            <p class="widget__source">Gegevens: <a href="https://wheretheiss.at/">Where the ISS at?</a></p>
-                        </div>
-                    </div>
                 </div>
 
             </section>

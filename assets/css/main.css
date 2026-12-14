@@ -176,6 +176,19 @@ button {
     opacity: 1;
 }
 
+/* Places and orbit drawn over the planet by widgets.js, still behind the page */
+.space-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.no-webgl .space-overlay {
+    display: none;
+}
+
 /* The CSS star field and the illustration are the fallback when WebGL is unavailable */
 @media (scripting: enabled) {
     html:not(.no-webgl) .hero__stars,
@@ -607,7 +620,6 @@ html.lenis {
 #about { --nebula: 0.10 0.20 0.72; }
 #skills { --nebula: 0.02 0.42 0.40; }
 #projects { --nebula: 0.58 0.24 0.04; }
-#live { --nebula: 0.34 0.10 0.66; }
 #contact { --nebula: 0.40 0.05 0.05; }
 
 /* Subtle divider between sections. --divider is animated from 0 by motion.js */
@@ -712,19 +724,22 @@ html.lenis {
     position: relative;
     z-index: 1;
     width: min(90%, var(--header-w));
-    padding-block: var(--space-8) var(--space-9);
+    padding-block: var(--space-7);
 }
 
 .hero__layout {
-    display: flex;
+    display: grid;
+    grid-template:
+        "content planet" auto
+        "content live" auto
+        / minmax(0, 1fr) min(40%, 560px, max(340px, 100vh - 350px)); /* the panel stays above the fold */
+    column-gap: var(--space-7);
     align-items: center;
-    justify-content: space-between;
-    gap: var(--space-7);
 }
 
 /* width: 100% is required: a size container gets no width from its own content */
 .hero__content {
-    flex: 1 1 auto;
+    grid-area: content;
     width: 100%;
     min-width: 0;
     max-width: 720px;
@@ -840,11 +855,12 @@ html.lenis {
     transform: translateY(-2px);
 }
 
-/* Planet slot: the WebGL planet is drawn over this box. --planet-light is read by background.js */
+/* Planet slot: the WebGL planet is drawn over this box. background.js reads --planet-light and
+   --planet-parallax (share of the scroll the planet stays behind) */
 .hero__visual {
     --planet-light: 1;
-    flex: 0 0 40%;
-    max-width: 560px;
+    --planet-parallax: 0.14;
+    grid-area: planet;
     aspect-ratio: 1 / 1;
     display: flex;
     align-items: center;
@@ -859,6 +875,127 @@ html.lenis {
 @keyframes float {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-14px); }
+}
+
+/*---| Live data around the planet |---*/
+
+.live {
+    grid-area: live;
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+}
+
+/* Without scripts it would stay empty */
+@media (scripting: none) {
+    .live {
+        display: none;
+    }
+}
+
+.live__places {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    background: rgba(11, 11, 12, 0.55);
+}
+
+.live__place {
+    --tone: #ff5a4d;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    padding: var(--space-3) var(--space-4);
+    border: 0;
+    border-radius: inherit;
+    background: none;
+    font: inherit;
+    text-align: left;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.live__place--iss {
+    --tone: #8fb4ff;
+}
+
+.live__place:hover {
+    color: var(--text);
+}
+
+.live__place[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--tone) 15%, transparent);
+    color: var(--text);
+}
+
+.live__name {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--fs-sm);
+    white-space: nowrap;
+}
+
+/* Same colour as the marker on the planet */
+.live__name::before {
+    content: '';
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--tone);
+}
+
+.live__clock {
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+}
+
+.live__value {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-display);
+    font-size: var(--fs-xl);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+}
+
+.live__icon {
+    font-size: 0.9em;
+    color: #ffd27a;
+}
+
+/* Reserved lines: choosing a place must not move the page */
+.live__detail {
+    min-height: calc(2 * 1.6em);
+    margin: var(--space-3) 0 0;
+    padding: 0 var(--space-2);
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+@media (max-width: 1200px) {
+    .live__detail {
+        min-height: calc(3 * 1.6em);
+    }
+}
+
+.live__detail a {
+    white-space: nowrap;
+    text-decoration-color: currentColor;
+    text-underline-offset: 3px;
+}
+
+.live__detail a:hover {
+    color: var(--text);
 }
 
 /*---| Scroll cue |---*/
@@ -1118,191 +1255,6 @@ html.lenis {
 
 .job-path__step.is-current span {
     color: var(--success);
-}
-
-/*---| Live widgets ---|*/
-
-/* Without scripts the widgets would stay empty */
-@media (scripting: none) {
-    #live {
-        display: none;
-    }
-}
-
-.widget__head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-3);
-}
-
-.widget__summary {
-    font-size: var(--fs-sm);
-    color: var(--text-muted);
-}
-
-.widget__source {
-    font-size: var(--fs-xs);
-    color: var(--text-muted);
-}
-
-.widget__source a {
-    text-decoration-color: currentColor;
-    text-underline-offset: 3px;
-}
-
-.widget__source a:hover {
-    color: var(--text);
-}
-
-/* Weather: the tile takes the colour of the sky (data-sky set by widgets.js) */
-.widget--weather {
-    --sky-top: #1b2140;
-    --sky-bottom: #33304f;
-    --sky-ink: #dfe3f5;
-    --tone: #9db4ff;
-    overflow: hidden;
-    background: linear-gradient(180deg, var(--sky-top), var(--sky-bottom));
-}
-
-.widget--weather[data-sky="clear"] {
-    --sky-top: #0f4c86;
-    --sky-bottom: #2b6ea3;
-    --sky-ink: #e6f3ff;
-    --tone: #ffd27a;
-}
-
-.widget--weather[data-sky="grey"] {
-    --sky-top: #303a4b;
-    --sky-bottom: #475468;
-    --sky-ink: #e6ebf3;
-    --tone: #c9d8ee;
-}
-
-.widget--weather .tile__label,
-.widget--weather .widget__summary,
-.widget--weather .widget__source,
-.widget--weather .sun-arc__times {
-    color: var(--sky-ink);
-}
-
-.widget__clock {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    color: #fff;
-}
-
-.widget__temperature {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: var(--space-3) 0 var(--space-1);
-    font-family: var(--font-display);
-    font-size: 3.5rem;
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: -0.04em;
-    color: #fff;
-}
-
-.widget__weather-icon {
-    font-size: 2.5rem;
-    color: var(--tone);
-}
-
-.sun-arc {
-    margin: auto 0 var(--space-4);
-    padding-top: var(--space-5);
-}
-
-.sun-arc__sky {
-    position: relative;
-    height: 92px;
-    margin: 0 8px;
-    border: 1px dashed rgba(255, 255, 255, 0.45);
-    border-bottom: 0;
-    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-}
-
-.sun-arc__sun {
-    position: absolute;
-    bottom: calc(var(--sun-y, 0) * 100%);
-    left: calc(var(--sun-x, 0) * 100%);
-    width: 16px;
-    height: 16px;
-    margin: 0 0 -8px -8px;
-    border-radius: 50%;
-    background: #ffd27a;
-    box-shadow: 0 0 18px 4px rgba(255, 210, 122, 0.55);
-    opacity: 0;
-    transition: opacity 0.6s ease;
-}
-
-.is-sun-up .sun-arc__sun {
-    opacity: 1;
-}
-
-/* Nothing to show until the weather is known */
-.widget--weather:not(.is-loaded) .widget__weather-icon,
-.widget--weather:not(.is-loaded) .sun-arc {
-    visibility: hidden;
-}
-
-.sun-arc__times {
-    display: flex;
-    justify-content: space-between;
-    padding-top: var(--space-2);
-    border-top: 1px solid rgba(255, 255, 255, 0.28);
-    font-size: var(--fs-xs);
-    font-variant-numeric: tabular-nums;
-}
-
-/* Space station */
-.widget--iss {
-    --tone: #8fb4ff;
-    background: radial-gradient(90% 120% at 100% 0%, rgba(88, 101, 242, 0.2), transparent 65%), var(--card);
-}
-
-.widget__headline {
-    padding-top: var(--space-3);
-    font-family: var(--font-display);
-    font-size: var(--fs-xl);
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.01em;
-}
-
-.iss-map {
-    position: relative;
-    margin: var(--space-4) 0 var(--space-3);
-    aspect-ratio: 360 / 135;
-}
-
-.iss-map__canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-}
-
-.iss-map__station {
-    position: absolute;
-    width: 12px;
-    height: 12px;
-    margin: -6px 0 0 -6px;
-    border-radius: 50%;
-    background: #fff;
-    opacity: 0;
-    animation: station-pulse 2s ease-out infinite;
-}
-
-.is-loaded .iss-map__station {
-    opacity: 1;
-}
-
-@keyframes station-pulse {
-    from { box-shadow: 0 0 12px 2px rgba(143, 180, 255, 0.9), 0 0 0 0 rgba(143, 180, 255, 0.6); }
-    to { box-shadow: 0 0 12px 2px rgba(143, 180, 255, 0.9), 0 0 0 18px rgba(143, 180, 255, 0); }
 }
 
 /*---| Education path ---|*/
@@ -1668,12 +1620,165 @@ html.lenis {
     background: var(--accent-soft);
 }
 
+/*---| Personal projects ---|*/
+
+.showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+}
+
+.showcase {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+.showcase__media {
+    overflow: hidden;
+    border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
+}
+
+.showcase__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease-out);
+}
+
+.showcase:hover .showcase__media img {
+    transform: scale(1.03);
+}
+
+.showcase__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: var(--space-6);
+}
+
+.showcase__body p {
+    margin: 0;
+}
+
+.showcase__meta {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+}
+
+.showcase__title {
+    margin: var(--space-1) 0 var(--space-3);
+    font-size: var(--fs-xl);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.showcase__text {
+    max-width: 60ch;
+    line-height: 1.7;
+    color: var(--text-muted);
+}
+
+.showcase__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: auto;
+    padding-top: var(--space-5);
+}
+
+.showcase__body .showcase__credit {
+    margin-top: var(--space-4);
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+}
+
+.showcase__credit a {
+    text-underline-offset: 3px;
+}
+
+@media (min-width: 961px) {
+    .showcase--wide {
+        grid-column: 1 / -1;
+        flex-direction: row;
+    }
+
+    .showcase--wide .showcase__media {
+        flex: 0 0 56%;
+        border-radius: calc(var(--radius-lg) - 1px) 0 0 calc(var(--radius-lg) - 1px);
+    }
+
+    .showcase--wide .showcase__body {
+        justify-content: center;
+    }
+
+    .showcase--wide .showcase__links {
+        margin-top: 0;
+    }
+}
+
 /*---| Other projects timeline ---|*/
 
 .timeline-hint {
     margin: 0;
     font-size: var(--fs-sm);
     color: var(--text-subtle);
+}
+
+/* Filter by skill, in the colour code of the skills section */
+.timeline-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-5);
+}
+
+@media (scripting: none) {
+    .timeline-filter {
+        display: none;
+    }
+}
+
+.timeline-filter__button:not([class*="tone-"]) {
+    --tone: #fff;
+}
+
+.timeline-filter__button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    background: rgba(11, 11, 12, 0.5);
+    font: inherit;
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.timeline-filter__button:hover {
+    border-color: var(--tone);
+    color: var(--text);
+}
+
+.timeline-filter__button[aria-pressed="true"] {
+    border-color: var(--tone);
+    background: color-mix(in srgb, var(--tone) 18%, transparent);
+    color: var(--text);
+}
+
+.timeline-filter__count {
+    font-size: var(--fs-xs);
+    font-variant-numeric: tabular-nums;
+    color: var(--tone);
 }
 
 .timeline {
@@ -1709,8 +1814,7 @@ html.lenis {
 
 .timeline__entry {
     position: relative;
-    min-height: 32px;
-    margin: var(--space-6) 0;
+    margin: var(--space-3) 0;
 }
 
 .timeline__entry:first-child {
@@ -1719,6 +1823,10 @@ html.lenis {
 
 .timeline__entry:last-child {
     margin-bottom: 0;
+}
+
+.timeline > [hidden] {
+    display: none;
 }
 
 /* School change: its logo sits on the line, on a rule crossing the whole timeline */
@@ -1782,71 +1890,71 @@ html.lenis {
     font-variant-numeric: tabular-nums;
 }
 
-/* Dot button: a "+" that turns into a "×" once open */
+/* One clickable row per project: its dot on the line, its skill, title and date */
 .timeline__toggle {
+    display: grid;
+    gap: 2px;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    text-align: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+/* The dot is placed from the entry: a "+" that turns into a "×" once open */
+.timeline__toggle::before {
+    content: '';
     position: absolute;
     z-index: 1;
-    top: 4px;
+    top: 14px;
     left: 6px;
     width: 32px;
     height: 32px;
-    padding: 0;
-    border: 0;
     border-radius: 50%;
-    background: var(--bg);
+    background:
+        linear-gradient(var(--dot-sign, var(--tone)) 0 0) center / 12px 2px no-repeat,
+        linear-gradient(var(--dot-sign, var(--tone)) 0 0) center / 2px 12px no-repeat,
+        var(--dot-fill, var(--bg));
     box-shadow: inset 0 0 0 2px var(--tone), 0 0 0 6px var(--bg);
-    cursor: pointer;
-    transition: background-color 0.25s ease;
-}
-
-.timeline__toggle::before,
-.timeline__toggle::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 12px;
-    height: 2px;
-    margin: -1px 0 0 -6px;
-    border-radius: 2px;
-    background: var(--tone);
-    transition: transform 0.3s var(--ease-out), background-color 0.25s ease;
-}
-
-.timeline__toggle::after {
-    transform: rotate(90deg);
+    transition: transform 0.3s var(--ease-out);
 }
 
 .timeline__toggle:hover {
-    background: color-mix(in srgb, var(--tone) 18%, var(--bg));
+    --dot-fill: color-mix(in srgb, var(--tone) 22%, var(--bg));
 }
 
 .timeline__toggle[aria-expanded="true"] {
-    background: var(--tone);
+    --dot-fill: var(--tone);
+    --dot-sign: var(--bg);
 }
 
 .timeline__toggle[aria-expanded="true"]::before {
     transform: rotate(45deg);
-    background: var(--bg);
-}
-
-.timeline__toggle[aria-expanded="true"]::after {
-    transform: rotate(135deg);
-    background: var(--bg);
 }
 
 .timeline__card {
-    display: none;
-    position: relative;
     margin-left: 56px;
-    padding: var(--space-5) var(--space-6);
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid transparent;
     border-radius: var(--radius);
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.timeline__card:hover {
+    background: rgba(255, 255, 255, 0.04);
 }
 
 .timeline__card.is-open {
-    display: block;
+    padding: var(--space-4) var(--space-6) var(--space-5);
+    background: var(--bg-elevated);
+    border-color: var(--border);
+}
+
+.timeline__details {
+    padding-top: var(--space-3);
     animation: fadeUp 0.45s var(--ease-out);
 }
 
@@ -1856,15 +1964,13 @@ html.lenis {
 }
 
 .timeline__title {
-    margin-bottom: var(--space-3);
     font-size: var(--fs-base);
     font-weight: 600;
     line-height: 1.4;
+    text-wrap: balance;
 }
 
 .timeline__skill {
-    display: block;
-    margin-bottom: var(--space-1);
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.14em;
@@ -1883,22 +1989,6 @@ html.lenis {
     margin-right: 4px;
     font-weight: 700;
     color: var(--tone);
-}
-
-.timeline__meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-5);
-    margin-bottom: var(--space-3);
-    padding: var(--space-2) var(--space-3);
-    border-radius: var(--radius-sm);
-    background: var(--surface-2);
-    font-size: var(--fs-xs);
-    color: var(--text-muted);
-}
-
-.timeline__meta i {
-    margin-right: 6px;
 }
 
 .timeline__links {
@@ -1944,19 +2034,11 @@ html.lenis {
     object-fit: contain;
 }
 
-.tech-list__item .fa-brands { font-size: 14px; }
-.tech-list__item .fa-angular { color: #ff4d6a; }
-.tech-list__item .fa-react { color: #61dafb; }
-.tech-list__item .fa-docker { color: #3fa9f5; }
-.tech-list__item .fa-bootstrap { color: #a98bdc; }
-.tech-list__item .fa-node-js { color: #7cc26a; }
-.tech-list__item .fa-ubuntu { color: #f0724a; }
-
 .timeline__date {
-    display: block;
-    margin-top: var(--space-4);
+    font-family: var(--font-body);
     font-size: var(--fs-xs);
-    color: var(--text-subtle);
+    font-weight: 400;
+    color: var(--text-muted);
 }
 
 .legend {
@@ -1983,7 +2065,7 @@ html.lenis {
 }
 
 .horizon {
-    --planet-light: 0.75;
+    --planet-light: 0.6;
     --size: max(200vw, 1500px);
     position: absolute;
     /* The drawn planet fills 86% of its slot: 7% of margin above it */
@@ -2294,14 +2376,19 @@ textarea.form-input {
         margin-left: -1px;
     }
 
-    .timeline__toggle {
+    .timeline__toggle::before {
         left: 50%;
         margin-left: -16px;
     }
 
+    /* Left of the line first, its closed rows aligned towards it */
     .timeline__card {
-        width: 45%;
+        width: 46%;
         margin-left: 0;
+    }
+
+    .timeline__card:not(.is-open) {
+        text-align: right;
     }
 
     .timeline__period {
@@ -2350,8 +2437,10 @@ textarea.form-input {
         background: linear-gradient(90deg, var(--border-strong), transparent);
     }
 
-    .timeline__entry:nth-child(even) .timeline__card {
+    /* Then alternating sides, among the projects left by the filter */
+    .timeline__entry:nth-child(even of .timeline__entry:not([hidden])) .timeline__card {
         margin-left: auto;
+        text-align: left;
     }
 }
 
@@ -2489,24 +2578,20 @@ textarea.form-input {
         border: 0;
     }
 
-    /* Hero: the planet rises from the bottom right corner, dimmed behind the text */
+    /* Hero: one column, the planet and its live data under the text */
     .hero__layout {
-        flex-direction: column;
-        align-items: flex-start;
+        display: block;
+    }
+
+    .live {
+        max-width: 480px;
+        margin-top: var(--space-4);
     }
 
     .hero__visual {
-        --planet-light: 0.6;
-        position: absolute;
-        right: -32vw;
-        bottom: -18vw;
-        width: 88vw;
-        max-width: 620px;
-        pointer-events: none;
-    }
-
-    .hero__planet {
-        opacity: 0.45;
+        --planet-parallax: 0;
+        width: min(100%, 480px);
+        margin: var(--space-5) auto 0;
     }
 
     .scroll-cue {
@@ -2516,10 +2601,6 @@ textarea.form-input {
     /* Tiles */
     .tile-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .sun-arc__sky {
-        height: 46px;
     }
 
     /* Education path */
@@ -2589,8 +2670,13 @@ textarea.form-input {
         bottom: var(--space-5);
     }
 
-    .tile-grid {
+    .tile-grid,
+    .showcase-grid {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .showcase__body {
+        padding: var(--space-5);
     }
 
     .tile--wide {
@@ -2602,8 +2688,9 @@ textarea.form-input {
         padding: var(--space-5);
     }
 
-    .timeline__card {
-        padding: var(--space-4) var(--space-5);
+    .timeline__card,
+    .timeline__card.is-open {
+        padding-inline: var(--space-4);
     }
 
     .contact-card,

@@ -152,17 +152,39 @@ const CONTACT_EMAIL = ['moc.liamg', '00313zednanref.leakcim']
     update();
 })();
 
-/*---| Other projects timeline: open / close the cards |---*/
+/*---| University projects: open / close, filter by skill |---*/
 (function initTimeline() {
-    document.querySelectorAll('.timeline__toggle[aria-controls]').forEach((button) => {
-        const card = document.getElementById(button.getAttribute('aria-controls'));
-        if (!card) return;
+    const timeline = document.querySelector('.timeline');
+    if (!timeline) return;
 
+    timeline.querySelectorAll('.timeline__toggle').forEach((button) => {
+        const details = document.getElementById(button.getAttribute('aria-controls'));
+        const card = button.closest('.timeline__card');
+        details.hidden = true;
         button.addEventListener('click', () => {
             const open = card.classList.toggle('is-open');
+            details.hidden = !open;
             button.setAttribute('aria-expanded', String(open));
         });
     });
+
+    const filters = document.querySelectorAll('.timeline-filter__button');
+    filters.forEach((filter) => filter.addEventListener('click', () => {
+        filters.forEach((other) => other.setAttribute('aria-pressed', String(other === filter)));
+        const skill = filter.dataset.filter;
+
+        // Bottom to top, so a school without any project left is hidden too
+        let anyInPeriod = false;
+        [...timeline.children].reverse().forEach((item) => {
+            if (item.classList.contains('timeline__period')) {
+                item.hidden = !anyInPeriod;
+                anyInPeriod = false;
+            } else {
+                item.hidden = skill !== 'all' && item.dataset.skill !== skill;
+                anyInPeriod = anyInPeriod || !item.hidden;
+            }
+        });
+    }));
 })();
 
 /*---| Links that pre-fill the contact subject (e.g. "Demande de CV") |---*/

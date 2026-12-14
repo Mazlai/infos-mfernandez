@@ -1,9 +1,9 @@
 /*
- * Live widgets of the "En direct" section: weather and time in Toulouse, position of the
- * International Space Station.
+ * Live data around the home page's planet: weather and time in Toulouse, position of the
+ * International Space Station. Choosing a place turns the planet towards it (GLOBE, background.js).
  *
- * Both services are free, need no key and set no cookie. They are only contacted when the widgets
- * get close to the viewport, and each widget stays readable if its service does not answer.
+ * Both services are free, need no key and set no cookie. They are contacted once the page has loaded,
+ * and only while the home section is on screen. The panel stays readable if they do not answer.
  *
  * Texts follow the page language, PAGE_LANG, set by main.js (loaded first).
  */
@@ -23,20 +23,23 @@ async function fetchJson(url, timeoutMs) {
     }
 }
 
-// Calls onChange(true) when the element gets within `margin` px of the viewport, onChange(false) when it leaves
-function watchVisibility(element, margin, onChange) {
-    if (!('IntersectionObserver' in window)) {
-        onChange(true);
-        return;
+// Calls onChange with true or false when the element enters or leaves the screen, once the page has loaded
+function watchVisibility(element, onChange) {
+    function start() {
+        if (!('IntersectionObserver' in window)) {
+            onChange(true);
+            return;
+        }
+        new IntersectionObserver((entries) => onChange(entries[entries.length - 1].isIntersecting)).observe(element);
     }
-    new IntersectionObserver((entries) => onChange(entries[entries.length - 1].isIntersecting),
-        { rootMargin: `${margin}px 0px` }).observe(element);
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
 }
 
 /*---| Weather and local time (Open-Meteo) |---*/
 (function initWeatherWidget() {
-    const widget = document.querySelector('[data-widget="weather"]');
-    if (!widget) return;
+    const panel = document.querySelector('.live');
+    if (!panel) return;
 
     const API_URL = 'https://api.open-meteo.com/v1/forecast'
         + `?latitude=${TOULOUSE.latitude}&longitude=${TOULOUSE.longitude}`
@@ -44,24 +47,22 @@ function watchVisibility(element, margin, onChange) {
         + '&daily=sunrise,sunset&timezone=Europe%2FParis&forecast_days=1';
     const REFRESH_MS = 15 * 60 * 1000;
 
-    const clock = widget.querySelector('[data-weather="clock"]');
-    const icon = widget.querySelector('[data-weather="icon"]');
-    const temperature = widget.querySelector('[data-weather="temperature"]');
-    const summary = widget.querySelector('[data-weather="summary"]');
-    const sunrise = widget.querySelector('[data-weather="sunrise"]');
-    const sunset = widget.querySelector('[data-weather="sunset"]');
+    const clock = panel.querySelector('[data-weather="clock"]');
+    const icon = panel.querySelector('[data-weather="icon"]');
+    const temperature = panel.querySelector('[data-weather="temperature"]');
+    const summary = panel.querySelector('[data-weather="summary"]');
 
-    // WMO weather codes, grouped: [codes, condition, day icon, night icon, sky]
+    // WMO weather codes, grouped: [codes, condition, day icon, night icon]
     const CONDITIONS = [
-        [[0], 'clear', 'fa-sun', 'fa-moon', 'clear'],
-        [[1, 2], 'fewClouds', 'fa-cloud-sun', 'fa-cloud-moon', 'clear'],
-        [[3], 'overcast', 'fa-cloud', 'fa-cloud', 'grey'],
-        [[45, 48], 'fog', 'fa-smog', 'fa-smog', 'grey'],
-        [[51, 53, 55, 56, 57], 'drizzle', 'fa-cloud-rain', 'fa-cloud-rain', 'grey'],
-        [[61, 63, 65, 66, 67], 'rain', 'fa-cloud-showers-heavy', 'fa-cloud-showers-heavy', 'grey'],
-        [[80, 81, 82], 'showers', 'fa-cloud-showers-heavy', 'fa-cloud-showers-heavy', 'grey'],
-        [[71, 73, 75, 77, 85, 86], 'snow', 'fa-snowflake', 'fa-snowflake', 'grey'],
-        [[95, 96, 99], 'storm', 'fa-cloud-bolt', 'fa-cloud-bolt', 'grey'],
+        [[0], 'clear', 'fa-sun', 'fa-moon'],
+        [[1, 2], 'fewClouds', 'fa-cloud-sun', 'fa-cloud-moon'],
+        [[3], 'overcast', 'fa-cloud', 'fa-cloud'],
+        [[45, 48], 'fog', 'fa-smog', 'fa-smog'],
+        [[51, 53, 55, 56, 57], 'drizzle', 'fa-cloud-rain', 'fa-cloud-rain'],
+        [[61, 63, 65, 66, 67], 'rain', 'fa-cloud-showers-heavy', 'fa-cloud-showers-heavy'],
+        [[80, 81, 82], 'showers', 'fa-cloud-showers-heavy', 'fa-cloud-showers-heavy'],
+        [[71, 73, 75, 77, 85, 86], 'snow', 'fa-snowflake', 'fa-snowflake'],
+        [[95, 96, 99], 'storm', 'fa-cloud-bolt', 'fa-cloud-bolt'],
     ];
 
     const TEXT = {
@@ -71,6 +72,7 @@ function watchVisibility(element, margin, onChange) {
                 drizzle: 'Bruine', rain: 'Pluie', showers: 'Averses', snow: 'Neige', storm: 'Orage',
             },
             feelsLike: 'ressenti',
+            sun: (rise, set) => `Soleil de ${rise} à ${set}.`,
             unavailable: 'Météo indisponible pour le moment',
         },
         en: {
@@ -79,6 +81,7 @@ function watchVisibility(element, margin, onChange) {
                 drizzle: 'Drizzle', rain: 'Rain', showers: 'Showers', snow: 'Snow', storm: 'Thunderstorm',
             },
             feelsLike: 'feels like',
+            sun: (rise, set) => `Sun from ${rise} to ${set}.`,
             unavailable: 'Weather unavailable right now',
         },
         nl: {
@@ -87,33 +90,20 @@ function watchVisibility(element, margin, onChange) {
                 drizzle: 'Motregen', rain: 'Regen', showers: 'Buien', snow: 'Sneeuw', storm: 'Onweer',
             },
             feelsLike: 'voelt als',
+            sun: (rise, set) => `Zon van ${rise} tot ${set}.`,
             unavailable: 'Weer op dit moment niet beschikbaar',
         },
     }[PAGE_LANG];
 
-    // 24-hour "HH:MM" in every language: toMinutes() also reads the clock's text
+    // 24-hour "HH:MM" in every language
     const timeFormat = new Intl.DateTimeFormat('fr-FR', {
         hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Paris',
     });
-    let sunTimes = null; // { rise, set }, minutes since midnight in Toulouse
     let lastFetch = 0;
-
-    // "2026-12-12T08:18" or "08:18" -> minutes since midnight
-    function toMinutes(text) {
-        const [hours, minutes] = text.slice(-5).split(':').map(Number);
-        return hours * 60 + minutes;
-    }
+    let loaded = false;
 
     function updateClock() {
-        const now = timeFormat.format(new Date());
-        clock.textContent = now;
-        if (!sunTimes) return;
-        // Position of the sun on its arc: 0 at sunrise, 1 at sunset
-        const progress = (toMinutes(now) - sunTimes.rise) / (sunTimes.set - sunTimes.rise);
-        const angle = Math.PI * (1 - Math.min(1, Math.max(0, progress)));
-        widget.style.setProperty('--sun-x', ((Math.cos(angle) + 1) / 2).toFixed(4));
-        widget.style.setProperty('--sun-y', Math.sin(angle).toFixed(4));
-        widget.classList.toggle('is-sun-up', progress > 0 && progress < 1);
+        clock.textContent = timeFormat.format(new Date());
     }
 
     async function refresh() {
@@ -122,23 +112,17 @@ function watchVisibility(element, margin, onChange) {
         try {
             const { current, daily } = await fetchJson(API_URL, 12000);
             const condition = CONDITIONS.find(([codes]) => codes.includes(current.weather_code));
-            const [, conditionKey, dayIcon, nightIcon, sky] = condition || [null, null, 'fa-cloud', 'fa-cloud', 'grey'];
+            const [, conditionKey, dayIcon, nightIcon] = condition || [null, null, 'fa-cloud', 'fa-cloud'];
             const label = conditionKey ? TEXT.conditions[conditionKey] : 'Toulouse';
-            const isDay = current.is_day === 1;
+            const feelsLike = `${TEXT.feelsLike} ${Math.round(current.apparent_temperature)}°`;
 
             temperature.textContent = `${Math.round(current.temperature_2m)}°`;
-            summary.textContent = `${label}, ${TEXT.feelsLike} ${Math.round(current.apparent_temperature)}°`;
-            icon.className = `fa-solid ${isDay ? dayIcon : nightIcon} widget__weather-icon`;
-            widget.dataset.sky = isDay ? sky : 'night';
-
-            sunTimes = { rise: toMinutes(daily.sunrise[0]), set: toMinutes(daily.sunset[0]) };
-            sunrise.textContent = daily.sunrise[0].slice(-5);
-            sunset.textContent = daily.sunset[0].slice(-5);
-            updateClock();
-            widget.classList.add('is-loaded');
+            summary.textContent = `${label}, ${feelsLike}. ${TEXT.sun(daily.sunrise[0].slice(-5), daily.sunset[0].slice(-5))}`;
+            icon.className = `fa-solid ${current.is_day === 1 ? dayIcon : nightIcon} live__icon`;
+            loaded = true;
         } catch (error) {
-            lastFetch = 0; // try again next time the widget comes into view
-            if (!widget.classList.contains('is-loaded')) {
+            lastFetch = 0; // try again next time the panel comes into view
+            if (!loaded) {
                 temperature.textContent = '–';
                 summary.textContent = TEXT.unavailable;
             }
@@ -147,67 +131,37 @@ function watchVisibility(element, margin, onChange) {
 
     updateClock();
     setInterval(updateClock, 10000);
-    watchVisibility(widget, 400, (visible) => {
+    watchVisibility(panel, (visible) => {
         if (visible) refresh();
     });
 })();
 
 /*---| International Space Station (Where the ISS at?) |---*/
 (function initIssWidget() {
-    const widget = document.querySelector('[data-widget="iss"]');
-    if (!widget) return;
+    const panel = document.querySelector('.live');
+    if (!panel) return;
 
-    const canvas = widget.querySelector('.iss-map__canvas');
-    const marker = widget.querySelector('.iss-map__station');
-    const headline = widget.querySelector('[data-iss="headline"]');
-    const details = widget.querySelector('[data-iss="details"]');
-    const context = canvas.getContext('2d');
+    const buttons = [...panel.querySelectorAll('[data-live]')];
+    const distanceText = panel.querySelector('[data-iss="distance"]');
+    const details = panel.querySelector('[data-iss="details"]');
 
     const TEXT = {
         fr: {
             locale: 'fr-FR',
-            passing: (km) => `Elle passe à ${km} km de Toulouse`,
-            away: (km) => `À ${km} km de Toulouse`,
-            details: (altitude, speed) => `${altitude} km d'altitude, ${speed} km/h`,
+            details: (altitude, speed) => `À vol d'oiseau de Toulouse. Elle file à ${speed} km/h, à ${altitude} km d'altitude.`,
             unavailable: 'Position indisponible pour le moment',
         },
         en: {
             locale: 'en-GB',
-            passing: (km) => `Passing ${km} km from Toulouse`,
-            away: (km) => `${km} km from Toulouse`,
-            details: (altitude, speed) => `${altitude} km above the Earth, ${speed} km/h`,
+            details: (altitude, speed) => `As the crow flies from Toulouse. Travelling at ${speed} km/h, ${altitude} km above the Earth.`,
             unavailable: 'Position unavailable right now',
         },
         nl: {
             locale: 'nl-NL',
-            passing: (km) => `Vliegt voorbij op ${km} km van Toulouse`,
-            away: (km) => `Op ${km} km van Toulouse`,
-            details: (altitude, speed) => `${altitude} km boven de aarde, ${speed} km/u`,
+            details: (altitude, speed) => `Hemelsbreed vanaf Toulouse. Vliegt met ${speed} km/u, op ${altitude} km hoogte.`,
             unavailable: 'Positie op dit moment niet beschikbaar',
         },
     }[PAGE_LANG];
-
-    // World map: one hex string per row of 120 dots, 3 degrees apart, from 79.5° N to 52.5° S
-    const LAND_ROWS = [
-        '00000007f3fffc00e0000000000000', '0000000007fffc000000000f000000', '00001000007ff800000381ffe00000',
-        '01e007c0787ff0001c001fffffff80', 'c7ffffff9e3f80007f1fffffffffff', '07ffffff3e1e0e01efffffffffffff',
-        '07fffffc300c0003dffffffffffffe', '0183fff83e000003cfffffffffe060', '0000ffff3f0000311fffffffffc0c0',
-        '00007fffff800077ffffffffffe080', '00003ffffec0003fffffffffffe000', '00003ffffe00001fffffffffffc000',
-        '00001ffff800001dfc77ffffff9000', '00001ffff0000070fff3fffffe1000', '00001fffe000007007fbfffff22000',
-        '00000fffc000003f00fffffff0c000', '000007ff8000007ffdfffffff00000', '000003f0800000fffff7fffff00000',
-        '000000f0000001fffffafffff00000', '000000f0400001ffffff1fffc00000', '00000076000003fffffe0f9f000000',
-        '0000001e000003ffffb80e1f080000', '00000003000003ffffe00607080000', '000000019e0001fffff80403040000',
-        '000000007f8000fffff80000040000', '000000003fe00003fff00000300000', '000000003fe00001ffe00000e00000',
-        '000000007ff80001ffc00004680000', '000000007fff0000ffc00002087000', '000000007fff0000ff800000403800',
-        '000000003fff0000ff800000000000', '000000003ffe0000ff880000019000', '000000001ffe0000ff98000007f000',
-        '000000000ffe0000ff1000001ff800', '000000000ffc0000ff3000003ffc00', '000000000ff800007f0000003ffe00',
-        '000000000ff000007e0000003ffe00', '000000000fe000003c0000003ffe00', '000000000fc0000000000000107e00',
-        '000000000f80000000000000001c02', '000000000e00000000000000000000', '000000001c0000000000000000000c',
-        '000000001c00000000000000000000', '000000001800000000000000000000', '000000000800000000000000000000',
-    ];
-    const STEP = 3;
-    const TOP = 81; // latitude of the map's upper edge
-    const BOTTOM = TOP - LAND_ROWS.length * STEP;
 
     const RAD = Math.PI / 180;
     const EARTH_RADIUS_KM = 6371;
@@ -217,16 +171,7 @@ function watchVisibility(element, margin, onChange) {
     const NODE_DRIFT = -7.2921e-5 - 1.01e-6; // rad/s: Earth rotation + orbit precession
     const SYNC_MS = 10 * 60 * 1000;
     const RETRY_MS = 60 * 1000;
-
-    const landDots = [];
-    LAND_ROWS.forEach((row, rowIndex) => {
-        const bits = [...row].map((digit) => parseInt(digit, 16).toString(2).padStart(4, '0')).join('');
-        [...bits].forEach((bit, column) => {
-            if (bit === '1') {
-                landDots.push({ latitude: TOP - STEP / 2 - rowIndex * STEP, longitude: -180 + STEP / 2 + column * STEP });
-            }
-        });
-    });
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let orbit = null; // { time, argument, node, altitude, velocity }
     let nextSync = 0;
@@ -274,77 +219,178 @@ function watchVisibility(element, margin, onChange) {
         };
     }
 
-    /*---| Drawing |---*/
+    /*---| Planet: places and orbit drawn over it |---*/
 
-    function project(point, width, height) {
-        return {
-            x: ((point.longitude + 180) / 360) * width,
-            y: ((TOP - point.latitude) / (TOP - BOTTOM)) * height,
-        };
+    const ORBIT_RADIUS = 1.14; // in planet radii: the real one, 1.07, would be lost in the atmosphere
+    const ORBIT_STEPS = 160;
+    // Where the planet turns for each place. It sits a little to the left: that side is lit.
+    const FACING = {
+        toulouse: () => ({ latitude: 26, longitude: 17 }),
+        iss: () => {
+            const station = positionAt(Date.now());
+            return { latitude: station.latitude * 0.6, longitude: station.longitude + 22 };
+        },
+    };
+    let place = 'toulouse';
+
+    // Unit vector from the centre of the Earth, on the axes used by background.js
+    function toVector({ latitude, longitude }, radius = 1) {
+        const around = Math.cos(latitude * RAD) * radius;
+        return [around * Math.sin(longitude * RAD), Math.sin(latitude * RAD) * radius, around * Math.cos(longitude * RAD)];
     }
 
-    function draw() {
-        const width = canvas.clientWidth;
-        const height = canvas.clientHeight;
-        if (!width || !height) return;
-        const ratio = Math.min(window.devicePixelRatio || 1, 2);
-        if (canvas.width !== Math.round(width * ratio) || canvas.height !== Math.round(height * ratio)) {
-            canvas.width = Math.round(width * ratio);
-            canvas.height = Math.round(height * ratio);
-        }
-        context.setTransform(ratio, 0, 0, ratio, 0, 0);
-        context.clearRect(0, 0, width, height);
+    const toulouseVector = toVector(TOULOUSE);
+    let orbitPath = []; // closed loop starting at the station, going backwards: the trail comes first
+    let stationVector = null;
 
-        const now = Date.now();
-        const station = orbit && positionAt(now);
-        const dotRadius = Math.max(0.7, (width / 120) * 0.3);
-
-        // Land: the dots that can see the station light up
-        landDots.forEach((dot) => {
-            const { x, y } = project(dot, width, height);
-            const light = station ? Math.max(0, 1 - distance(dot, station) / 2600) : 0;
-            context.fillStyle = light > 0
-                ? `rgba(${Math.round(150 - 20 * light)}, ${Math.round(160 + 45 * light)}, 255, ${0.3 + 0.7 * light})`
-                : 'rgba(160, 165, 200, 0.28)';
-            context.beginPath();
-            context.arc(x, y, dotRadius * (1 + light * 0.5), 0, 2 * Math.PI);
-            context.fill();
+    // The orbit as a ring around the planet at this instant
+    function updateOrbitPath() {
+        const seconds = (Date.now() - orbit.time) / 1000;
+        const argument = orbit.argument + MEAN_MOTION * seconds;
+        const node = orbit.node + NODE_DRIFT * seconds;
+        orbitPath = Array.from({ length: ORBIT_STEPS + 1 }, (_, index) => {
+            const angle = argument - (index / ORBIT_STEPS) * 2 * Math.PI;
+            return toVector({
+                latitude: Math.asin(Math.sin(INCLINATION) * Math.sin(angle)) / RAD,
+                longitude: (node + longitudeFromNode(angle)) / RAD,
+            }, ORBIT_RADIUS);
         });
+        [stationVector] = orbitPath;
+    }
 
-        // Ground track: the last and next 45 minutes
-        if (station) {
-            for (let minutes = -45; minutes <= 45; minutes += 0.75) {
-                const { x, y } = project(positionAt(now + minutes * 60000), width, height);
-                const fade = 1 - Math.abs(minutes) / 48;
-                context.fillStyle = minutes < 0 ? `rgba(255, 120, 110, ${fade})` : `rgba(255, 255, 255, ${fade * 0.45})`;
+    const layer = document.createElement('div');
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d');
+    layer.className = 'space-overlay';
+    layer.setAttribute('aria-hidden', 'true');
+    layer.append(canvas);
+
+    const MARGIN = 90; // room for the labels around the orbit, px
+    const LABEL_FONT = '500 12px Inter, sans-serif';
+    let size = 0;
+
+    function resizeCanvas(radius) {
+        const wanted = Math.ceil(radius * ORBIT_RADIUS * 2 + MARGIN * 2);
+        if (wanted === size) return;
+        size = wanted;
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = size * ratio;
+        canvas.height = size * ratio;
+        canvas.style.width = `${size}px`;
+        canvas.style.height = `${size}px`;
+        context.scale(ratio, ratio);
+    }
+
+    function drawLabel(text, x, y, active) {
+        context.font = LABEL_FONT;
+        const width = context.measureText(text).width + 16;
+        context.beginPath();
+        if (context.roundRect) context.roundRect(x - width / 2, y - 11, width, 22, 11);
+        else context.rect(x - width / 2, y - 11, width, 22);
+        context.fillStyle = 'rgba(11, 11, 12, 0.78)';
+        context.fill();
+        context.strokeStyle = active ? 'rgba(255, 255, 255, 0.4)' : 'rgba(255, 255, 255, 0.14)';
+        context.lineWidth = 1;
+        context.stroke();
+        context.fillStyle = active ? '#fff' : 'rgba(255, 255, 255, 0.72)';
+        context.textAlign = 'center';
+        context.textBaseline = 'middle';
+        context.fillText(text, x, y + 0.5);
+    }
+
+    function drawMarker({ x, y }, label, color, active) {
+        if (active) {
+            const pulse = reduceMotion ? 0.35 : (performance.now() / 2200) % 1;
+            context.beginPath();
+            context.arc(x, y, 5 + pulse * 15, 0, 2 * Math.PI);
+            context.strokeStyle = color;
+            context.globalAlpha = 1 - pulse;
+            context.lineWidth = 1.5;
+            context.stroke();
+            context.globalAlpha = 1;
+        }
+        context.beginPath();
+        context.arc(x, y, 4.5, 0, 2 * Math.PI);
+        context.fillStyle = '#fff';
+        context.shadowColor = color;
+        context.shadowBlur = 14;
+        context.fill();
+        context.shadowBlur = 0;
+        context.lineWidth = 2;
+        context.strokeStyle = color;
+        context.stroke();
+        drawLabel(label, x, y - 24, active);
+    }
+
+    // Called by background.js after each frame, so the drawing never lags behind the planet
+    function drawOverlay(frame) {
+        layer.hidden = !frame || frame.visibility < 0.02;
+        if (layer.hidden) return;
+
+        const { centerX, centerY, radius, visibility, rotation } = frame;
+        resizeCanvas(radius);
+        canvas.style.transform = `translate(${centerX - size / 2}px, ${centerY - size / 2}px)`;
+        canvas.style.opacity = visibility;
+        context.clearRect(0, 0, size, size);
+
+        const toScreen = ([x, y, z]) => {
+            const right = rotation[0] * x + rotation[1] * y + rotation[2] * z;
+            const up = rotation[3] * x + rotation[4] * y + rotation[5] * z;
+            const depth = rotation[6] * x + rotation[7] * y + rotation[8] * z;
+            return {
+                x: size / 2 + right * radius,
+                y: size / 2 - up * radius,
+                inFront: depth > 0,
+                hidden: depth < 0 && Math.hypot(right, up) < 1,
+            };
+        };
+
+        if (stationVector) {
+            const points = orbitPath.map(toScreen);
+            context.lineWidth = 1.4;
+            for (let index = 0; index < ORBIT_STEPS; index++) {
+                const [from, to] = [points[index], points[index + 1]];
+                if (from.hidden || to.hidden) continue;
+                const trail = Math.exp(-index / 22); // brightest just behind the station
+                const alpha = (0.2 + 0.8 * trail) * (from.inFront ? 1 : 0.5);
+                context.strokeStyle = `rgba(190, 208, 255, ${alpha})`;
                 context.beginPath();
-                context.arc(x, y, minutes < 0 ? 1.1 : 0.8, 0, 2 * Math.PI);
-                context.fill();
+                context.moveTo(from.x, from.y);
+                context.lineTo(to.x, to.y);
+                context.stroke();
             }
-            const { x, y } = project(station, width, height);
-            marker.style.left = `${(x / width) * 100}%`;
-            marker.style.top = `${(y / height) * 100}%`;
         }
 
-        // Toulouse
-        const home = project(TOULOUSE, width, height);
-        context.strokeStyle = '#ff6b5e';
-        context.fillStyle = '#ff6b5e';
-        context.lineWidth = 1.25;
-        context.beginPath();
-        context.arc(home.x, home.y, 5, 0, 2 * Math.PI);
-        context.stroke();
-        context.beginPath();
-        context.arc(home.x, home.y, 2, 0, 2 * Math.PI);
-        context.fill();
+        const home = toScreen(toulouseVector);
+        if (home.inFront) drawMarker(home, 'Toulouse', '#ff5a4d', place === 'toulouse');
+        const station = stationVector && toScreen(stationVector);
+        if (station && !station.hidden) drawMarker(station, 'ISS', '#8fb4ff', place === 'iss');
     }
+
+    document.querySelector('.space-canvas')?.after(layer);
+    GLOBE.focus = FACING.toulouse();
+    GLOBE.onDraw = drawOverlay;
+    GLOBE.redraw();
+
+    function choose(name) {
+        place = name;
+        buttons.forEach((button) => {
+            const active = button.dataset.live === name;
+            button.setAttribute('aria-pressed', String(active));
+            document.getElementById(`live-${button.dataset.live}`).hidden = !active;
+        });
+        if (name !== 'iss' || orbit) GLOBE.focus = FACING[name]();
+        GLOBE.redraw();
+    }
+
+    buttons.forEach((button) => button.addEventListener('click', () => choose(button.dataset.live)));
+
+    /*---| Text |---*/
 
     function updateText() {
-        if (!orbit) return;
         const km = distance(positionAt(Date.now()), TOULOUSE);
         // Rounded to 10 km: the figure moves, without flickering
-        const rounded = (Math.round(km / 10) * 10).toLocaleString(TEXT.locale);
-        headline.textContent = km < 2200 ? TEXT.passing(rounded) : TEXT.away(rounded);
+        distanceText.textContent = `${(Math.round(km / 10) * 10).toLocaleString(TEXT.locale)} km`;
         details.textContent = TEXT.details(Math.round(orbit.altitude), Math.round(orbit.velocity).toLocaleString(TEXT.locale));
     }
 
@@ -361,24 +407,27 @@ function watchVisibility(element, margin, onChange) {
             );
             setOrbit(positions[0], positions[1]);
             nextSync = Date.now() + SYNC_MS;
-            widget.classList.add('is-loaded');
             tick();
         } catch (error) {
             nextSync = Date.now() + RETRY_MS;
-            if (!orbit) headline.textContent = TEXT.unavailable;
+            if (!orbit) {
+                distanceText.textContent = '–';
+                details.textContent = TEXT.unavailable;
+            }
         } finally {
             syncing = false;
         }
     }
 
     function tick() {
-        draw();
+        if (!orbit) return;
+        updateOrbitPath();
         updateText();
+        if (place === 'iss') GLOBE.focus = FACING.iss(); // keeps up with the station
+        GLOBE.redraw();
     }
 
-    tick();
-    window.addEventListener('resize', draw);
-    watchVisibility(widget, 900, (visible) => {
+    watchVisibility(panel, (visible) => {
         clearInterval(timer);
         if (!visible) return;
         synchronise();

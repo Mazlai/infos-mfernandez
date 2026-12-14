@@ -1,15 +1,23 @@
 /*
- * Continuous WebGL background: three parallax star layers, a faint nebula and a procedural planet,
- * drawn by a single full-screen fragment shader (no library).
+ * Continuous WebGL background: three parallax star layers, a faint nebula and the Earth in the site's
+ * colours, drawn by a single full-screen fragment shader (no library).
  *
  * The planet follows two placeholders, so the CSS decides where it sits on every screen size:
  * `.hero__visual` on the home section, then `.horizon` at the end of the page. Each section sets its
  * nebula colour with the `--nebula` property; neighbours blend along their boundary, which makes the
  * transition from one section to the next. Fast scrolling stretches the stars.
  *
+ * GLOBE is the link with widgets.js, which turns the planet towards a place and draws over it.
+ *
  * Without WebGL the page gets the `no-webgl` class and falls back to the CSS star field and the
  * planet illustration.
  */
+const GLOBE = {
+    focus: { latitude: 22, longitude: 20 }, // the place facing the visitor; the planet turns when it changes
+    onDraw: null, // called after each frame with the planet's place on screen, or null once out of sight
+    redraw() {}, // asks for a new frame when nothing is animated (reduced motion)
+};
+
 (function initSpaceBackground() {
     const canvas = document.querySelector('.space-canvas');
     if (!canvas) return;
@@ -62,7 +70,8 @@
         uniform vec2 uPointer;      // smoothed pointer position, -1..1
         uniform vec4 uPlanet;       // centre x, centre y, radius (buffer px, origin bottom-left), visibility 0..1
         uniform float uPlanetLight; // brightness multiplier set by the CSS (dimmer on small screens)
-        uniform float uSpin;        // planet rotation, radians
+        uniform mat3 uRotation;     // from the planet seen on screen to its own axes (y: north, z: 0° 0°)
+        uniform sampler2D uLand;    // land mask, 3 degrees per texel, from south to north
         uniform float uGlow;        // nebula intensity 0..1
         uniform vec3 uNebula[3];    // nebula colours: previous, current and next section
         uniform vec2 uBoundary;     // top and bottom of the current section, CSS px from the bottom of the canvas
@@ -156,26 +165,40 @@
             return tint * (core + halo) * twinkle * guard * mix(0.4, 1.0, h2);
         }
 
-        vec3 planetSurface(vec3 n) {
-            // Tilt the axis, then spin around it
-            float tilt = 0.38;
-            vec3 p = vec3(n.x * cos(tilt) - n.y * sin(tilt), n.x * sin(tilt) + n.y * cos(tilt), n.z);
-            float cs = cos(uSpin);
-            float sn = sin(uSpin);
-            p = vec3(p.x * cs + p.z * sn, p.y, -p.x * sn + p.z * cs);
-
+        // Returns the surface colour, and how much land there is in the alpha channel
+        vec4 planetSurface(vec3 p) {
             float turbulence = fbm3(p * 2.3 + vec3(0.0, 0.0, uTime * 0.01));
             float bands = sin(p.y * 9.0 + turbulence * 4.5) * 0.5 + 0.5;
             float detail = fbm3(p * 6.5 + 7.0);
+            float grain = noise3(p * 34.0);
 
-            vec3 deep = vec3(0.30, 0.09, 0.07);
+            vec3 deep = vec3(0.21, 0.055, 0.045);
             vec3 rust = vec3(0.60, 0.26, 0.17);
-            vec3 dust = vec3(0.86, 0.62, 0.48);
+            vec3 dust = vec3(0.92, 0.66, 0.50);
 
-            vec3 color = mix(deep, rust, bands);
-            color = mix(color, dust, smoothstep(0.58, 0.9, detail) * 0.3);
-            color *= mix(0.72, 1.0, 1.0 - abs(p.y));
-            return color;
+            // The mask is coarse: noise gives the coasts their shape
+            vec2 uv = vec2(atan(p.x, p.z) / 6.2831853 + 0.5, asin(clamp(p.y, -1.0, 1.0)) / 3.1415927 + 0.5);
+            float coast = texture2D(uLand, uv).r + (detail - 0.48) * 0.7 + (grain - 0.5) * 0.22;
+            float land = smoothstep(0.44, 0.54, coast);
+
+            vec3 ocean = mix(deep, rust * 0.62, bands * 0.55);
+            ocean += rust * 0.30 * smoothstep(0.22, 0.46, coast); // shallow waters
+            vec3 ground = mix(rust, dust, smoothstep(0.30, 0.72, detail + (grain - 0.5) * 0.25));
+            vec3 color = mix(ocean, ground, land);
+            color *= mix(0.78, 1.0, 1.0 - abs(p.y));
+            return vec4(color, land);
+        }
+
+        // Towns on the night side: one light at most per cell, gathered in a few regions
+        float cityLights(vec3 p) {
+            vec3 cell = p * 46.0;
+            vec3 id = floor(cell);
+            float h = hash13(id);
+            float crowded = smoothstep(0.46, 0.72, noise3(p * 5.0 + 3.0));
+            float lit = step(h, 0.10 + 0.5 * crowded);
+            vec3 jitter = vec3(hash13(id + 7.0), hash13(id + 19.0), hash13(id + 31.0)) - 0.5;
+            float d = length(fract(cell) - 0.5 - jitter * 0.6);
+            return lit * exp(-d * d * 14.0) * mix(0.35, 1.0, fract(h * 57.0));
         }
 
         void main() {
@@ -224,9 +247,12 @@
                     vec3 normal = vec3(q, z);
                     float ndl = dot(normal, light);
 
-                    vec3 surface = planetSurface(normal);
+                    vec3 ground = uRotation * normal;
+                    vec4 surface = planetSurface(ground);
                     float diffuse = smoothstep(-0.12, 0.85, ndl);
-                    vec3 lit = surface * (0.025 + diffuse * 1.15);
+                    vec3 lit = surface.rgb * (0.045 + diffuse * 1.15);
+                    float night = 1.0 - smoothstep(-0.16, 0.10, ndl);
+                    lit += vec3(1.0, 0.62, 0.36) * cityLights(ground) * surface.a * night * z * 0.75;
 
                     // Atmosphere: a red rim, bright on the lit side, nearly gone on the night side
                     float fresnel = pow(1.0 - z, 2.2);
@@ -280,9 +306,54 @@
     gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
 
     const uniforms = {};
-    ['uPixelRatio', 'uViewport', 'uTime', 'uScroll', 'uPointer', 'uPlanet', 'uPlanetLight', 'uSpin', 'uGlow',
+    ['uPixelRatio', 'uViewport', 'uTime', 'uScroll', 'uPointer', 'uPlanet', 'uPlanetLight', 'uRotation', 'uLand', 'uGlow',
         'uNebula', 'uBoundary', 'uWarp']
         .forEach((name) => { uniforms[name] = gl.getUniformLocation(program, name); });
+
+    /*---| Land mask |---*/
+
+    // One hex string per row of 120 cells, 3 degrees apart, from 79.5° N to 52.5° S
+    const LAND_ROWS = [
+        '00000007f3fffc00e0000000000000', '0000000007fffc000000000f000000', '00001000007ff800000381ffe00000',
+        '01e007c0787ff0001c001fffffff80', 'c7ffffff9e3f80007f1fffffffffff', '07ffffff3e1e0e01efffffffffffff',
+        '07fffffc300c0003dffffffffffffe', '0183fff83e000003cfffffffffe060', '0000ffff3f0000311fffffffffc0c0',
+        '00007fffff800077ffffffffffe080', '00003ffffec0003fffffffffffe000', '00003ffffe00001fffffffffffc000',
+        '00001ffff800001dfc77ffffff9000', '00001ffff0000070fff3fffffe1000', '00001fffe000007007fbfffff22000',
+        '00000fffc000003f00fffffff0c000', '000007ff8000007ffdfffffff00000', '000003f0800000fffff7fffff00000',
+        '000000f0000001fffffafffff00000', '000000f0400001ffffff1fffc00000', '00000076000003fffffe0f9f000000',
+        '0000001e000003ffffb80e1f080000', '00000003000003ffffe00607080000', '000000019e0001fffff80403040000',
+        '000000007f8000fffff80000040000', '000000003fe00003fff00000300000', '000000003fe00001ffe00000e00000',
+        '000000007ff80001ffc00004680000', '000000007fff0000ffc00002087000', '000000007fff0000ff800000403800',
+        '000000003fff0000ff800000000000', '000000003ffe0000ff880000019000', '000000001ffe0000ff98000007f000',
+        '000000000ffe0000ff1000001ff800', '000000000ffc0000ff3000003ffc00', '000000000ff800007f0000003ffe00',
+        '000000000ff000007e0000003ffe00', '000000000fe000003c0000003ffe00', '000000000fc0000000000000107e00',
+        '000000000f80000000000000001c02', '000000000e00000000000000000000', '000000001c0000000000000000000c',
+        '000000001c00000000000000000000', '000000001800000000000000000000', '000000000800000000000000000000',
+    ];
+    const MASK_WIDTH = 120;
+    const MASK_HEIGHT = 60; // pole to pole
+    const NORTH_ROW = 56; // row of 79.5° N, counted from the south pole
+
+    (function uploadLandMask() {
+        const mask = new Uint8Array(MASK_WIDTH * MASK_HEIGHT);
+        LAND_ROWS.forEach((row, index) => {
+            [...row].forEach((digit, position) => {
+                const bits = parseInt(digit, 16);
+                for (let bit = 0; bit < 4; bit++) {
+                    if (bits & (8 >> bit)) mask[(NORTH_ROW - index) * MASK_WIDTH + position * 4 + bit] = 255;
+                }
+            });
+        });
+        mask.fill(255, 0, MASK_WIDTH * 7); // Antarctica
+
+        gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, MASK_WIDTH, MASK_HEIGHT, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, mask);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.uniform1i(uniforms.uLand, 0);
+    })();
 
     /*---| Sizing |---*/
 
@@ -296,9 +367,9 @@
     const nebulaColors = new Float32Array(9); // previous, current and next section
     let sectionColors = [];
 
-    function planetLightOf(slot) {
-        const value = slot ? parseFloat(getComputedStyle(slot).getPropertyValue('--planet-light')) : 1;
-        return Number.isFinite(value) ? value : 1;
+    function numberOf(slot, property, fallbackValue) {
+        const value = slot ? parseFloat(getComputedStyle(slot).getPropertyValue(property)) : fallbackValue;
+        return Number.isFinite(value) ? value : fallbackValue;
     }
 
     function nebulaOf(section) {
@@ -307,6 +378,7 @@
     }
 
     const planetLights = { hero: 1, horizon: 1 };
+    let heroParallax = 0;
 
     function resize() {
         cssWidth = canvas.clientWidth;
@@ -323,14 +395,15 @@
         }
         gl.viewport(0, 0, width, height);
 
-        planetLights.hero = planetLightOf(planetSlot);
-        planetLights.horizon = planetLightOf(horizonSlot);
+        planetLights.hero = numberOf(planetSlot, '--planet-light', 1);
+        planetLights.horizon = numberOf(horizonSlot, '--planet-light', 1);
+        heroParallax = reduceMotion ? 0 : numberOf(planetSlot, '--planet-parallax', 0);
         sectionColors = sections.map(nebulaOf);
     }
 
     /*---| Scene state |---*/
 
-    const PLANET_PARALLAX = reduceMotion ? 0 : 0.4; // the planet scrolls slower than the page
+    const HORIZON_PARALLAX = reduceMotion ? 0 : 0.2; // the last planet scrolls slower than the page
     const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
     let glow = 1;
     let warp = 0;
@@ -340,6 +413,43 @@
     function smoothstep(edge0, edge1, x) {
         const t = Math.min(1, Math.max(0, (x - edge0) / (edge1 - edge0)));
         return t * t * (3 - 2 * t);
+    }
+
+    /*---| Planet orientation |---*/
+
+    const RAD = Math.PI / 180;
+    const AXIAL_TILT = 23.4 * RAD;
+    const view = { latitude: GLOBE.focus.latitude, longitude: GLOBE.focus.longitude };
+    let lastTurn = 0;
+
+    // Rows of the matrix going from the planet's own axes to the screen, with (latitude, longitude) at the centre.
+    // Sent as is, WebGL reads it by columns: the shader gets the inverse, from the screen to the planet.
+    function rotationTowards(latitude, longitude) {
+        const [sinLat, cosLat] = [Math.sin(latitude * RAD), Math.cos(latitude * RAD)];
+        const [sinLon, cosLon] = [Math.sin(longitude * RAD), Math.cos(longitude * RAD)];
+        const [sinTilt, cosTilt] = [Math.sin(AXIAL_TILT), Math.cos(AXIAL_TILT)];
+        const right = [cosLon, 0, -sinLon];
+        const up = [-sinLat * sinLon, cosLat, -sinLat * cosLon];
+        return [
+            ...right.map((value, axis) => value * cosTilt + up[axis] * sinTilt),
+            ...up.map((value, axis) => value * cosTilt - right[axis] * sinTilt),
+            cosLat * sinLon, sinLat, cosLat * cosLon,
+        ];
+    }
+
+    // Eases towards GLOBE.focus the short way round, with a slow sway; scrolling turns the planet too
+    function heroRotation(time, scrollY) {
+        const elapsed = Math.min(0.1, Math.max(0, time - lastTurn));
+        lastTurn = time;
+        const step = reduceMotion ? 1 : 1 - Math.exp(-elapsed * 2.2);
+        const turn = ((((GLOBE.focus.longitude - view.longitude + 180) % 360) + 360) % 360) - 180;
+        view.longitude += turn * step;
+        view.latitude += (GLOBE.focus.latitude - view.latitude) * step;
+        if (reduceMotion) return rotationTowards(view.latitude, view.longitude);
+        return rotationTowards(
+            view.latitude + Math.sin(time * 0.23) * 1.5,
+            view.longitude + Math.sin(time * 0.17) * 5 - (scrollY / cssHeight) * 45,
+        );
     }
 
     const HIDDEN_PLANET = { position: [0, 0, 0, 0], light: 1 };
@@ -357,19 +467,23 @@
         return {
             position: [centerX * pixelRatio, (cssHeight - centerY) * pixelRatio, radius * pixelRatio, visibility],
             light,
+            isHero: slot === planetSlot,
+            onScreen: { centerX, centerY, radius, visibility },
         };
     }
 
     // The planet leaves with the hero, then rises again as a horizon at the very end of the page
     function currentPlanet(scrollY) {
-        const heroVisibility = reduceMotion ? 1 : 1 - smoothstep(0.2, 1.3, scrollY / cssHeight);
-        if (planetSlot && heroVisibility > 0 && planetSlot.getBoundingClientRect().bottom > -cssHeight) {
-            return placePlanet(planetSlot, scrollY * PLANET_PARALLAX, heroVisibility, planetLights.hero);
+        if (planetSlot) {
+            const rect = planetSlot.getBoundingClientRect();
+            const center = (rect.top + rect.height / 2) / cssHeight; // 0: top of the screen, 1: bottom
+            const visibility = reduceMotion ? Number(rect.bottom > 0) : smoothstep(-0.6, 0.2, center);
+            if (visibility > 0) return placePlanet(planetSlot, scrollY * heroParallax, visibility, planetLights.hero);
         }
         const remaining = scrollLeft(scrollY) / cssHeight;
         if (horizonSlot && remaining < 1) {
             const visibility = reduceMotion ? 1 : 1 - smoothstep(0.1, 0.9, remaining);
-            return placePlanet(horizonSlot, remaining * cssHeight * PLANET_PARALLAX * 0.5, visibility, planetLights.horizon);
+            return placePlanet(horizonSlot, remaining * cssHeight * HORIZON_PARALLAX, visibility, planetLights.horizon);
         }
         return HIDDEN_PLANET;
     }
@@ -409,8 +523,6 @@
         pointer.x += (pointer.targetX - pointer.x) * 0.05;
         pointer.y += (pointer.targetY - pointer.y) * 0.05;
 
-        const spin = reduceMotion ? 0.6 : time * 0.02 + (scrollY / cssHeight) * 0.6;
-
         gl.uniform1f(uniforms.uPixelRatio, pixelRatio);
         gl.uniform2f(uniforms.uViewport, cssWidth, cssHeight);
         gl.uniform1f(uniforms.uTime, time);
@@ -419,14 +531,16 @@
         const planet = currentPlanet(scrollY);
         gl.uniform4fv(uniforms.uPlanet, planet.position);
         gl.uniform1f(uniforms.uPlanetLight, planet.light);
+        const rotation = planet.isHero ? heroRotation(time, scrollY) : rotationTowards(18, reduceMotion ? 10 : 10 - time * 1.2);
+        gl.uniformMatrix3fv(uniforms.uRotation, false, rotation);
         gl.uniform2fv(uniforms.uBoundary, updateNebula());
         gl.uniform3fv(uniforms.uNebula, nebulaColors);
         gl.uniform1f(uniforms.uWarp, warp);
-        gl.uniform1f(uniforms.uSpin, spin);
         gl.uniform1f(uniforms.uGlow, glow);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
 
         if (!canvas.classList.contains('is-ready')) canvas.classList.add('is-ready');
+        if (GLOBE.onDraw) GLOBE.onDraw(planet.isHero ? { ...planet.onScreen, rotation } : null);
     }
 
     /*---| Rendering |---*/
@@ -490,6 +604,7 @@
 
     if (reduceMotion) {
         window.addEventListener('scroll', requestStill, { passive: true });
+        GLOBE.redraw = requestStill;
         requestStill();
     } else {
         window.addEventListener('pointermove', (event) => {

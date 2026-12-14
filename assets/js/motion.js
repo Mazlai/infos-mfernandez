@@ -133,7 +133,7 @@
 
     /*---| Cards: light following the pointer |---*/
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        document.querySelectorAll('.tile, .skill-card, .education-card').forEach((card) => {
+        document.querySelectorAll('.tile, .skill-card, .education-card, .showcase').forEach((card) => {
             card.classList.add('has-spotlight');
             card.addEventListener('pointermove', (event) => {
                 const rect = card.getBoundingClientRect();
