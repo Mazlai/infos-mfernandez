@@ -49,6 +49,8 @@ HTML, CSS, JavaScript, WebGL (GLSL) · [GSAP](https://gsap.com/) et ScrollTrigge
 index.html, legal-notice.html   Version française (racine du site)
 en/                             Version anglaise
 nl/                             Version néerlandaise
+404.html                        Page « introuvable », commune aux trois langues
+sitemap.xml                     Liste des pages pour les moteurs de recherche
 assets/
   css/main.css                  Styles de toutes les pages
   js/main.js                    Menu, carrousel, frise, formulaire de contact
@@ -59,7 +61,7 @@ assets/
   vendor/                       Bibliothèques tierces, avec leurs licences
 ```
 
-Les textes figurent dans les trois versions des pages. Une modification du contenu se fait donc dans `index.html`, `en/index.html` et `nl/index.html`. Les quelques textes affichés par JavaScript sont regroupés par langue dans `main.js` et `widgets.js`.
+Les textes figurent dans les trois versions des pages. Une modification du contenu se fait donc dans `index.html`, `en/index.html` et `nl/index.html`. Les quelques textes affichés par JavaScript sont regroupés par langue dans `main.js` et `widgets.js`. Une nouvelle page s'ajoute aussi, dans ses trois langues, à `sitemap.xml`.
 
 ## Lancer le site en local
 
