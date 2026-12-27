@@ -776,9 +776,10 @@ html.lenis {
     color: var(--text-muted);
 }
 
-/* The planet's red glow reaches the end of the name */
+/* The planet's red glow reaches the end of the name; the 404 page's code uses the same gradient */
 @supports (background-clip: text) or (-webkit-background-clip: text) {
-    .hero__last {
+    .hero__last,
+    .not-found__code {
         width: fit-content;
         background: linear-gradient(100deg, #fff 30%, #ffc4b5 62%, #ff5a4d 100%);
         -webkit-background-clip: text;
@@ -2303,6 +2304,73 @@ textarea.form-input {
 .email-link:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
+}
+
+/*|==============================================| Page not found (404.html) |==============================================|*/
+
+/* Same card as the legal notice, narrower and centred */
+.not-found {
+    width: min(90%, 620px);
+    align-self: center;
+}
+
+.not-found__card {
+    text-align: center;
+}
+
+.not-found__image {
+    display: block;
+    width: 190px;
+    height: auto;
+    margin: 0 auto calc(-1 * var(--space-5));
+}
+
+/* Same gradient as the name (Home section), which makes it only as wide as its text: auto margins centre it */
+.not-found__code {
+    margin-inline: auto;
+    font-family: var(--font-display);
+    font-size: clamp(4.5rem, 3rem + 6vw, 7rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+
+.not-found__title {
+    margin: var(--space-4) 0 var(--space-3);
+    font-size: var(--fs-xl);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.not-found__text {
+    margin-bottom: var(--space-6);
+    color: var(--text-muted);
+}
+
+/* The other two languages, under a line */
+.not-found__others {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-7);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--border);
+}
+
+.not-found__other {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+}
+
+.not-found__lang {
+    display: inline-block;
+    margin-right: var(--space-2);
+    padding: 2px 8px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text);
 }
 
 /*|==============================================| Entrance animations |==============================================|*/

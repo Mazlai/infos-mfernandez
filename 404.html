@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<!--
+    Page shown by GitHub Pages for any address that does not exist, in every folder (/en/, /nl/…).
+    That is why its links start with /infos-mfernandez/ instead of being relative to the page.
+    One page for the three languages: GitHub Pages serves a single 404.html.
+-->
+
+<head>
+    <meta charset="UTF-8">
+    <!-- GitHub Pages cannot send HTTP headers: the security policy is declared here instead -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://kit.fontawesome.com https://ka-f.fontawesome.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://ka-f.fontawesome.com; font-src 'self' https://fonts.gstatic.com https://ka-f.fontawesome.com; img-src 'self' data:; connect-src 'self' https://ka-f.fontawesome.com; form-action 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Page introuvable — Mickael FERNANDEZ</title>
+    <meta name="theme-color" content="#0b0b0c">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="icon" href="/infos-mfernandez/assets/images/favicon.ico">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:ital,wght@0,500;0,600;0,700;1,300&display=swap">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/infos-mfernandez/assets/css/main.css">
+
+    <!-- Scripts -->
+    <script src="https://kit.fontawesome.com/1f1ef13669.js" crossorigin="anonymous"></script>
+    <script src="/infos-mfernandez/assets/js/main.js" defer></script>
+    <script src="/infos-mfernandez/assets/js/background.js" defer></script>
+</head>
+
+<body>
+    <!-- Continuous background (stars, nebula), drawn by assets/js/background.js -->
+    <canvas class="space-canvas" aria-hidden="true"></canvas>
+
+    <header class="site-header site-header--simple">
+        <div class="site-header__panel">
+            <a class="brand" href="/infos-mfernandez/" aria-label="Mickael FERNANDEZ, retour à l'accueil">
+                <span class="brand__first">MICKAEL</span>
+                <span class="brand__last">FERNANDEZ</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="legal">
+            <div class="legal__inner not-found">
+                <div class="legal__card not-found__card fade-in">
+                    <img class="not-found__image" src="/infos-mfernandez/assets/images/planet.png" alt="" width="500" height="500">
+                    <p class="not-found__code" aria-hidden="true">404</p>
+
+                    <h1 class="not-found__title">Cette page s'est perdue dans l'espace</h1>
+                    <p class="not-found__text">L'adresse est peut-être mal saisie, ou la page a été déplacée.</p>
+                    <a class="btn-primary" href="/infos-mfernandez/">
+                        <i class="fa-solid fa-house" aria-hidden="true"></i>
+                        Retour à l'accueil
+                    </a>
+
+                    <div class="not-found__others">
+                        <p class="not-found__other" lang="en">
+                            <span class="not-found__lang" aria-hidden="true">EN</span>
+                            This page got lost in space.
+                            <a class="text-link" href="/infos-mfernandez/en/">Back to the home page</a>
+                        </p>
+                        <p class="not-found__other" lang="nl">
+                            <span class="not-found__lang" aria-hidden="true">NL</span>
+                            Deze pagina is verdwaald in de ruimte.
+                            <a class="text-link" href="/infos-mfernandez/nl/">Terug naar de homepage</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <a class="site-footer__link" href="/infos-mfernandez/legal-notice.html">Réalisé par Mickael FERNANDEZ - Mentions légales</a>
+        </div>
+    </footer>
+
+</body>
+
+</html>

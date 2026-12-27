@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Pages of the site for search engines, each with its versions in the other languages.
+    Add a page here when one is created, in its three languages.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    <url>
+        <loc>https://mazlai.github.io/infos-mfernandez/</loc>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://mazlai.github.io/infos-mfernandez/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mazlai.github.io/infos-mfernandez/en/"/>
+        <xhtml:link rel="alternate" hreflang="nl" href="https://mazlai.github.io/infos-mfernandez/nl/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://mazlai.github.io/infos-mfernandez/"/>
+    </url>
+    <url>
+        <loc>https://mazlai.github.io/infos-mfernandez/en/</loc>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://mazlai.github.io/infos-mfernandez/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mazlai.github.io/infos-mfernandez/en/"/>
+        <xhtml:link rel="alternate" hreflang="nl" href="https://mazlai.github.io/infos-mfernandez/nl/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://mazlai.github.io/infos-mfernandez/"/>
+    </url>
+    <url>
+        <loc>https://mazlai.github.io/infos-mfernandez/nl/</loc>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://mazlai.github.io/infos-mfernandez/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mazlai.github.io/infos-mfernandez/en/"/>
+        <xhtml:link rel="alternate" hreflang="nl" href="https://mazlai.github.io/infos-mfernandez/nl/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://mazlai.github.io/infos-mfernandez/"/>
+    </url>
+    <url>
+        <loc>https://mazlai.github.io/infos-mfernandez/legal-notice.html</loc>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://mazlai.github.io/infos-mfernandez/legal-notice.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mazlai.github.io/infos-mfernandez/en/legal-notice.html"/>
+        <xhtml:link rel="alternate" hreflang="nl" href="https://mazlai.github.io/infos-mfernandez/nl/legal-notice.html"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://mazlai.github.io/infos-mfernandez/legal-notice.html"/>
+    </url>
+    <url>
+        <loc>https://mazlai.github.io/infos-mfernandez/en/legal-notice.html</loc>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://mazlai.github.io/infos-mfernandez/legal-notice.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mazlai.github.io/infos-mfernandez/en/legal-notice.html"/>
+        <xhtml:link rel="alternate" hreflang="nl" href="https://mazlai.github.io/infos-mfernandez/nl/legal-notice.html"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://mazlai.github.io/infos-mfernandez/legal-notice.html"/>
+    </url>
+    <url>
+        <loc>https://mazlai.github.io/infos-mfernandez/nl/legal-notice.html</loc>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://mazlai.github.io/infos-mfernandez/legal-notice.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mazlai.github.io/infos-mfernandez/en/legal-notice.html"/>
+        <xhtml:link rel="alternate" hreflang="nl" href="https://mazlai.github.io/infos-mfernandez/nl/legal-notice.html"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://mazlai.github.io/infos-mfernandez/legal-notice.html"/>
+    </url>
+</urlset>
