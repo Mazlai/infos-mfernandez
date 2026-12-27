@@ -87,6 +87,7 @@ en/                             Version anglaise
 nl/                             Version néerlandaise
 404.html                        Page « introuvable », commune aux trois langues
 sitemap.xml                     Liste des pages pour les moteurs de recherche
+googlece90231207839bb8.html     Validation Search Console, à ne pas supprimer
 assets/
   css/main.css                  Styles de toutes les pages
   js/main.js                    Menu, carrousel, frise, formulaire de contact
