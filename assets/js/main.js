@@ -74,6 +74,48 @@ const CONTACT_EMAIL = ['moc.liamg', '00313zednanref.leakcim']
     mobileQuery.addEventListener('change', () => setOpen(false));
 })();
 
+/*---| Light / dark theme button |---*/
+// The theme itself is set by theme.js (THEME). The new one is revealed by a disc growing from the
+// button, like an eclipse; without view transitions, or with reduced motion, it simply switches.
+(function initThemeToggle() {
+    const button = document.querySelector('[data-theme-toggle]');
+    if (!button || typeof THEME === 'undefined') return;
+
+    const LABELS = {
+        fr: { light: 'Passer en mode clair (carte du ciel)', dark: 'Passer en mode sombre (ciel de nuit)' },
+        en: { light: 'Switch to light mode (star chart)', dark: 'Switch to dark mode (night sky)' },
+        nl: { light: 'Lichte modus (sterrenkaart)', dark: 'Donkere modus (nachthemel)' },
+    }[PAGE_LANG];
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const next = () => (THEME.current === 'light' ? 'dark' : 'light');
+
+    function updateLabel() {
+        button.setAttribute('aria-label', LABELS[next()]);
+        button.title = LABELS[next()];
+    }
+    updateLabel();
+    document.addEventListener('themechange', updateLabel);
+
+    button.addEventListener('click', () => {
+        const theme = next();
+        if (reduceMotion || !document.startViewTransition) {
+            THEME.set(theme);
+            return;
+        }
+        const rect = button.getBoundingClientRect();
+        const x = rect.left + rect.width / 2;
+        const y = rect.top + rect.height / 2;
+        const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+        const transition = document.startViewTransition(() => THEME.set(theme));
+        transition.ready.then(() => {
+            document.documentElement.animate(
+                { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+                { duration: 800, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', pseudoElement: '::view-transition-new(root)' },
+            );
+        });
+    });
+})();
+
 /*---| Scroll reveal |---*/
 (function initReveal() {
     const items = document.querySelectorAll('.reveal');
@@ -303,15 +345,27 @@ const CONTACT_EMAIL = ['moc.liamg', '00313zednanref.leakcim']
         const SCRIPT_URL = `https://js.hcaptcha.com/1/api.js?render=explicit&recaptchacompat=off&hl=${PAGE_LANG}&onload=onHCaptchaLoad`;
         const NORMAL_WIDTH = 303; // width of the "normal" widget, in px
         let widgetId = null;
+        let widgetTheme = null;
         let requested = false;
 
-        window.onHCaptchaLoad = () => {
+        const currentTheme = () => (typeof THEME === 'undefined' ? 'dark' : THEME.current);
+
+        // hCaptcha cannot recolour a widget: for another theme, it is removed and drawn again
+        function draw() {
+            if (widgetId !== null) window.hcaptcha.remove(widgetId);
+            widgetTheme = currentTheme();
             widgetId = window.hcaptcha.render(container, {
                 sitekey: container.dataset.sitekey,
-                theme: 'dark',
+                theme: widgetTheme,
                 size: container.clientWidth < NORMAL_WIDTH ? 'compact' : 'normal',
             });
-        };
+        }
+        window.onHCaptchaLoad = draw;
+
+        // A check already passed is kept: the widget then takes the new theme at the next reset
+        document.addEventListener('themechange', () => {
+            if (widgetId !== null && widgetTheme !== currentTheme() && !window.hcaptcha.getResponse(widgetId)) draw();
+        });
 
         function load() {
             if (requested) return;
@@ -339,7 +393,9 @@ const CONTACT_EMAIL = ['moc.liamg', '00313zednanref.leakcim']
             isReady: () => widgetId !== null,
             getToken: () => (widgetId !== null ? window.hcaptcha.getResponse(widgetId) : ''),
             reset: () => {
-                if (widgetId !== null) window.hcaptcha.reset(widgetId);
+                if (widgetId === null) return;
+                if (widgetTheme !== currentTheme()) draw();
+                else window.hcaptcha.reset(widgetId);
             },
         };
     }

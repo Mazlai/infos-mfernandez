@@ -267,6 +267,14 @@ function watchVisibility(element, onChange) {
 
     const MARGIN = 90; // room for the labels around the orbit, px
     const LABEL_FONT = '500 12px Inter, sans-serif';
+
+    // Colours of the drawing, for each theme: in the light one (a star chart) it is printed in ink.
+    // `text` and `orbit` are RGB channels, used with several opacities.
+    const PALETTES = {
+        dark: { home: '#ff5a4d', station: '#8fb4ff', orbit: '190, 208, 255', dot: '#fff', glow: 14, label: 'rgba(11, 11, 12, 0.78)', text: '255, 255, 255' },
+        light: { home: '#b8261a', station: '#2a52a8', orbit: '42, 82, 168', dot: '#f8f3ea', glow: 0, label: 'rgba(248, 243, 234, 0.92)', text: '31, 27, 22' },
+    };
+    const palette = () => PALETTES[document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'];
     let size = 0;
 
     function resizeCanvas(radius) {
@@ -287,12 +295,13 @@ function watchVisibility(element, onChange) {
         context.beginPath();
         if (context.roundRect) context.roundRect(x - width / 2, y - 11, width, 22, 11);
         else context.rect(x - width / 2, y - 11, width, 22);
-        context.fillStyle = 'rgba(11, 11, 12, 0.78)';
+        const colors = palette();
+        context.fillStyle = colors.label;
         context.fill();
-        context.strokeStyle = active ? 'rgba(255, 255, 255, 0.4)' : 'rgba(255, 255, 255, 0.14)';
+        context.strokeStyle = `rgba(${colors.text}, ${active ? 0.4 : 0.14})`;
         context.lineWidth = 1;
         context.stroke();
-        context.fillStyle = active ? '#fff' : 'rgba(255, 255, 255, 0.72)';
+        context.fillStyle = `rgba(${colors.text}, ${active ? 1 : 0.72})`;
         context.textAlign = 'center';
         context.textBaseline = 'middle';
         context.fillText(text, x, y + 0.5);
@@ -311,9 +320,9 @@ function watchVisibility(element, onChange) {
         }
         context.beginPath();
         context.arc(x, y, 4.5, 0, 2 * Math.PI);
-        context.fillStyle = '#fff';
+        context.fillStyle = palette().dot;
         context.shadowColor = color;
-        context.shadowBlur = 14;
+        context.shadowBlur = palette().glow;
         context.fill();
         context.shadowBlur = 0;
         context.lineWidth = 2;
@@ -345,6 +354,7 @@ function watchVisibility(element, onChange) {
             };
         };
 
+        const colors = palette();
         if (stationVector) {
             const points = orbitPath.map(toScreen);
             context.lineWidth = 1.4;
@@ -353,7 +363,7 @@ function watchVisibility(element, onChange) {
                 if (from.hidden || to.hidden) continue;
                 const trail = Math.exp(-index / 22); // brightest just behind the station
                 const alpha = (0.2 + 0.8 * trail) * (from.inFront ? 1 : 0.5);
-                context.strokeStyle = `rgba(190, 208, 255, ${alpha})`;
+                context.strokeStyle = `rgba(${colors.orbit}, ${alpha})`;
                 context.beginPath();
                 context.moveTo(from.x, from.y);
                 context.lineTo(to.x, to.y);
@@ -362,9 +372,9 @@ function watchVisibility(element, onChange) {
         }
 
         const home = toScreen(toulouseVector);
-        if (home.inFront) drawMarker(home, 'Toulouse', '#ff5a4d', place === 'toulouse');
+        if (home.inFront) drawMarker(home, 'Toulouse', colors.home, place === 'toulouse');
         const station = stationVector && toScreen(stationVector);
-        if (station && !station.hidden) drawMarker(station, 'ISS', '#8fb4ff', place === 'iss');
+        if (station && !station.hidden) drawMarker(station, 'ISS', colors.station, place === 'iss');
     }
 
     document.querySelector('.space-canvas')?.after(layer);

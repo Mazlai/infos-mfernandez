@@ -16,6 +16,7 @@
     <meta name="robots" content="noindex">
     <title>Page introuvable — Mickael FERNANDEZ</title>
     <meta name="theme-color" content="#0b0b0c">
+    <meta name="color-scheme" content="dark light">
     <meta name="mobile-web-app-capable" content="yes">
     <link rel="icon" href="/infos-mfernandez/assets/images/favicon.ico">
 
@@ -26,6 +27,9 @@
 
     <!-- Styles -->
     <link rel="stylesheet" href="/infos-mfernandez/assets/css/main.css">
+
+    <!-- Sets the light or dark theme before the page is drawn: no defer -->
+    <script src="/infos-mfernandez/assets/js/theme.js"></script>
 
     <!-- Scripts -->
     <script src="https://kit.fontawesome.com/1f1ef13669.js" crossorigin="anonymous"></script>
@@ -43,6 +47,9 @@
                 <span class="brand__first">MICKAEL</span>
                 <span class="brand__last">FERNANDEZ</span>
             </a>
+            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Changer de thème">
+                <span class="theme-toggle__icon" aria-hidden="true"></span>
+            </button>
         </div>
     </header>
 

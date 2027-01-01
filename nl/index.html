@@ -11,6 +11,7 @@
         <title>Mickael FERNANDEZ — Portfolio webdeveloper</title>
         <meta name="description" content="Portfolio van Mickael FERNANDEZ, full-stack webdeveloper bij VAL Software: opleiding, vaardigheden, projecten en contact.">
         <meta name="theme-color" content="#0b0b0c">
+        <meta name="color-scheme" content="dark light">
         <meta name="apple-mobile-web-app-capable" content="yes">
         <meta name="mobile-web-app-capable" content="yes">
         <link rel="icon" href="../assets/images/favicon.ico">
@@ -45,6 +46,9 @@
 
         <!-- Styles -->
         <link rel="stylesheet" href="../assets/css/main.css">
+
+        <!-- Sets the light or dark theme before the page is drawn: no defer -->
+        <script src="../assets/js/theme.js"></script>
 
         <!-- Scripts (deferred scripts run in this order) -->
         <script src="https://kit.fontawesome.com/1f1ef13669.js" crossorigin="anonymous"></script>
@@ -83,6 +87,9 @@
                     <a class="lang-switch__link" href="index.html" hreflang="nl" lang="nl" aria-current="page">NL<span class="sr-only"> – Nederlands</span></a>
                 </nav>
                 <div class="site-header__cta">
+                    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Thema wijzigen">
+                        <span class="theme-toggle__icon" aria-hidden="true"></span>
+                    </button>
                     <a class="btn-primary site-header__cta-btn" href="#contact">Neem contact op</a>
                 </div>
             </div>

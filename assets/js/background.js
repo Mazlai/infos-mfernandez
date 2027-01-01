@@ -11,6 +11,10 @@
  *
  * Without WebGL the page gets the `no-webgl` class and falls back to the CSS star field and the
  * planet illustration.
+ *
+ * In the light theme (THEME, theme.js) the same scene is drawn as a printed star chart: ink stars,
+ * constellation lines and a celestial grid on cream paper, watercolour washes instead of the nebula,
+ * and an engraved planet.
  */
 const GLOBE = {
     focus: { latitude: 22, longitude: 20 }, // the place facing the visitor; the planet turns when it changes
@@ -76,9 +80,16 @@ const GLOBE = {
         uniform vec3 uNebula[3];    // nebula colours: previous, current and next section
         uniform vec2 uBoundary;     // top and bottom of the current section, CSS px from the bottom of the canvas
         uniform float uWarp;        // star stretching while scrolling fast, 0..1
+        uniform float uTheme;       // 0: night sky (dark theme), 1: star chart (light theme)
 
         const vec3 BG = vec3(0.043, 0.043, 0.047);
         const vec3 ACCENT = vec3(1.0, 0.231, 0.231);
+
+        // Star chart (light theme): ink on cream paper, the site's red as the annotations' ink
+        const vec3 PAPER = vec3(0.953, 0.925, 0.875);
+        const vec3 INK = vec3(0.125, 0.105, 0.086);
+        const vec3 RED_INK = vec3(0.72, 0.15, 0.10);
+        const float PI = 3.1415927;
 
         float hash12(vec2 p) {
             vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -201,8 +212,172 @@ const GLOBE = {
             return lit * exp(-d * d * 14.0) * mix(0.35, 1.0, fract(h * 57.0));
         }
 
+
+        /*---| Star chart (light theme) |---*/
+
+        // The star of a grid cell, in the same place as in starLayer, and whether the cell has one
+        vec2 starIn(vec2 id, float cell, float density, out float present) {
+            present = step(hash12(id), density);
+            return id * cell + mix(vec2(4.0), vec2(cell - 4.0), hash22(id + 17.0));
+        }
+
+        // One layer of stars printed in ink: a dot sized by brightness, a ring around the brightest
+        float inkStarLayer(vec2 p, float cell, float density, float maxSize) {
+            vec2 id = floor(p / cell);
+            float h = hash12(id);
+            if (h > density) return 0.0;
+
+            vec2 local = p - id * cell;
+            vec2 position = mix(vec2(4.0), vec2(cell - 4.0), hash22(id + 17.0));
+            vec2 offset = local - position;
+            offset.y /= 1.0 + uWarp * 7.0 * maxSize;
+            float d = length(offset);
+            float guard = mix(1.0, smoothstep(0.0, 12.0, min(local.y, cell - local.y)), min(1.0, uWarp * 8.0));
+
+            float h2 = hash12(id + 41.0);
+            float size = mix(0.55, maxSize * 1.15, h2 * h2);
+            float core = 1.0 - smoothstep(size - 0.45, size + 0.45, d);
+            float ring = step(0.82, h2) * (1.0 - smoothstep(0.25, 0.75, abs(d - size - 2.4)));
+            return max(core, ring * 0.7) * guard;
+        }
+
+        float segmentDistance(vec2 p, vec2 a, vec2 b) {
+            vec2 pa = p - a;
+            vec2 ba = b - a;
+            return length(pa - ba * clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0));
+        }
+
+        // Thin lines between some neighbouring stars of a layer, gathered in a few regions of the sky
+        float constellations(vec2 p, float cell, float density) {
+            vec2 id = floor(p / cell);
+            float ink = 0.0;
+            for (int y = -1; y <= 1; y++) {
+                for (int x = -1; x <= 1; x++) {
+                    vec2 c = id + vec2(float(x), float(y));
+                    if (noise2(c * 0.45 + 2.0) < 0.45) continue;
+                    float present;
+                    vec2 a = starIn(c, cell, density, present);
+                    if (present < 0.5) continue;
+                    float other;
+                    vec2 b = starIn(c + vec2(1.0, 0.0), cell, density, other);
+                    if (other > 0.5 && hash12(c + 3.7) < 0.6) ink = max(ink, 1.0 - smoothstep(0.25, 0.85, segmentDistance(p, a, b)));
+                    b = starIn(c + vec2(0.0, 1.0), cell, density, other);
+                    if (other > 0.5 && hash12(c + 8.1) < 0.6) ink = max(ink, 1.0 - smoothstep(0.25, 0.85, segmentDistance(p, a, b)));
+                }
+            }
+            return ink;
+        }
+
+        // Celestial coordinates around a pole above the top left corner: circles, and a spoke every 15°
+        float celestialGrid(vec2 p) {
+            vec2 v = p - vec2(-0.18 * uViewport.x, 1.25 * uViewport.y);
+            float r = length(v);
+            float circles = abs(fract(r / 170.0 + 0.5) - 0.5) * 170.0; // CSS px to the nearest circle
+            float step15 = PI / 12.0;
+            float spokes = abs(fract(atan(v.y, v.x) / step15 + 0.5) - 0.5) * step15 * r;
+            return 1.0 - smoothstep(0.3, 1.0, min(circles, spokes));
+        }
+
+        // Hatching lines wrapped around the sphere: circles of constant angle to the axis, about
+        // "spacing" CSS px apart at the centre of the disc. weight: 0 (no ink) to 1 (solid)
+        float hatching(vec3 normal, vec3 axis, float size, float spacing, float weight) {
+            float angle = acos(clamp(dot(normal, axis), -1.0, 1.0));
+            float t = angle * size / spacing;
+            float fromLine = abs(fract(t) - 0.5) * 2.0; // 0 on a line, 1 halfway between
+            float blur = clamp(1.2 / (spacing * max(length(cross(normal, axis)) * normal.z, 0.15)), 0.08, 1.0);
+            return 1.0 - smoothstep(weight - blur * 0.5, weight + blur * 0.5, fromLine);
+        }
+
+        // The planet engraved: fine hatching that tightens towards the night side, cross-hatching in the
+        // shadow, seas a shade darker than land, an inked coastline and a red graticule every 30°.
+        // q: point on the disc, -1..1; d: its distance to the centre; size: radius in CSS px
+        vec3 engravedPlanet(vec2 q, float d, float size) {
+            vec3 light = normalize(vec3(-0.78, 0.42, 0.42));
+            float z = sqrt(max(0.0, 1.0 - d * d));
+            vec3 normal = vec3(q, z);
+            vec3 ground = uRotation * normal;
+            float land = smoothstep(0.35, 0.65, planetSurface(ground).a);
+            float shade = smoothstep(-0.25, 0.85, dot(normal, light)); // 1: lit, 0: night
+            float darkness = (1.0 - shade) * 0.8 + (1.0 - land) * 0.3;
+
+            float spacing = clamp(size / 55.0, 2.6, 4.0);
+            float ink = hatching(normal, normalize(vec3(0.3, 1.0, 0.2)), size, spacing, mix(0.02, 0.62, darkness));
+            float crossInk = hatching(normal, normalize(vec3(1.0, -0.25, 0.35)), size, spacing * 1.15,
+                                      mix(0.0, 0.5, smoothstep(0.55, 1.0, darkness)));
+            ink = max(ink, crossInk * 0.9) * smoothstep(0.0, 0.18, z); // lines crowd at the edge: they fade
+
+            float coastline = 1.0 - smoothstep(0.0, 0.32, abs(land - 0.5));
+            ink = max(ink, coastline * 0.9);
+
+            vec3 tone = mix(PAPER * vec3(0.94, 0.91, 0.87), PAPER * 1.03, land);
+            vec3 color = mix(tone, INK, ink * 0.88);
+
+            float latitude = asin(clamp(ground.y, -1.0, 1.0));
+            float longitude = atan(ground.x, ground.z);
+            float graticule = PI / 6.0;
+            float toParallel = abs(fract(latitude / graticule + 0.5) - 0.5) * graticule * size * max(z, 0.2);
+            float toMeridian = abs(fract(longitude / graticule + 0.5) - 0.5) * graticule * size * max(z * cos(latitude), 0.2);
+            float grid = (1.0 - smoothstep(0.2, 0.85, min(toParallel, toMeridian))) * smoothstep(0.0, 0.25, z);
+            return mix(color, RED_INK, grid * 0.6);
+        }
+
+        vec3 starChart(vec2 css) {
+            // Paper: fine grain and slow fibres
+            float grain = noise2(css * 0.9) * 0.5 + noise2(css * 0.23 + 7.0) * 0.5;
+            vec3 color = PAPER * (0.975 + grain * 0.03) * (0.97 + fbm2(css / 260.0 + 3.0) * 0.05);
+
+            // Watercolour washes where the nebula is, in the hue of each section; pigment gathers at the edges
+            vec2 np = (css - vec2(0.0, uScroll * 0.04) + uPointer * 6.0) / 720.0 + vec2(uTime * 0.004, 0.0);
+            float n = fbm2(np + noise2(np * 1.7 + 4.0) * 0.7);
+            float front = css.y + (n - 0.5) * 420.0;
+            vec3 tint = mix(uNebula[1], uNebula[0], smoothstep(-220.0, 220.0, front - uBoundary.x));
+            tint = mix(uNebula[2], tint, smoothstep(-220.0, 220.0, front - uBoundary.y));
+            vec3 pigment = mix(vec3(1.0), tint / max(max(tint.r, tint.g), max(tint.b, 0.001)), 0.55);
+            float wash = smoothstep(0.45, 0.8, n) * 0.22 + smoothstep(0.44, 0.47, n) * (1.0 - smoothstep(0.47, 0.6, n)) * 0.14;
+            color *= mix(vec3(1.0), pigment, wash * (0.55 + 0.45 * uGlow));
+
+            // Grid, constellations and stars, with the same parallax as the night sky
+            vec2 far = css - vec2(0.0, uScroll * 0.02) + uPointer * 2.0;
+            vec2 middle = css + vec2(137.0, 59.0) - vec2(0.0, uScroll * 0.06) + uPointer * 5.0;
+            vec2 near = css + vec2(31.0, 271.0) - vec2(0.0, uScroll * 0.12) + uPointer * 10.0;
+            color = mix(color, RED_INK, celestialGrid(css - vec2(0.0, uScroll * 0.03)) * 0.16);
+            color = mix(color, INK, constellations(near, 214.0, 0.42) * 0.32);
+            float stars = max(max(inkStarLayer(far, 58.0, 0.30, 0.9), inkStarLayer(middle, 112.0, 0.36, 1.4)),
+                              inkStarLayer(near, 214.0, 0.42, 2.1));
+            color = mix(color, INK, stars * 0.85);
+
+            // Darker, warmer edges, like an old sheet
+            vec2 uv = css / uViewport - 0.5;
+            float edge = smoothstep(0.3, 1.0, length(uv * vec2(1.1, 1.3)));
+            color = mix(color, color * vec3(0.93, 0.88, 0.80), edge * 0.6);
+
+            // Planet: a red wash around it, an inked outline and a ring, then the engraving
+            float radius = uPlanet.z;
+            if (uPlanet.w > 0.001 && radius > 1.0) {
+                vec2 q = (gl_FragCoord.xy - uPlanet.xy) / radius;
+                float d = length(q);
+                float size = radius / uPixelRatio;
+                float fromEdge = (d - 1.0) * size; // CSS px
+                float visibility = uPlanet.w * uPlanetLight;
+
+                color = mix(color, RED_INK, step(1.0, d) * exp(-(d - 1.0) * 5.0) * 0.12 * visibility);
+                if (d < 1.0 + 2.0 / radius) {
+                    float inside = 1.0 - smoothstep(1.0 - 1.5 / radius, 1.0 + 0.5 / radius, d);
+                    color = mix(color, engravedPlanet(q / max(d, 1.0), min(d, 1.0), size), inside * smoothstep(0.0, 0.25, uPlanet.w));
+                }
+                color = mix(color, INK, (1.0 - smoothstep(0.5, 1.3, abs(fromEdge))) * 0.9 * visibility);
+                color = mix(color, RED_INK, (1.0 - smoothstep(0.3, 0.9, abs(fromEdge - 9.0))) * 0.5 * visibility);
+            }
+
+            return color + (hash12(gl_FragCoord.xy) - 0.5) / 255.0;
+        }
+
         void main() {
             vec2 css = gl_FragCoord.xy / uPixelRatio;
+            if (uTheme > 0.5) {
+                gl_FragColor = vec4(clamp(starChart(css), 0.0, 1.0), 1.0);
+                return;
+            }
             vec3 color = BG;
 
             // Nebula: slow domain-warped noise, slight parallax
@@ -307,7 +482,7 @@ const GLOBE = {
 
     const uniforms = {};
     ['uPixelRatio', 'uViewport', 'uTime', 'uScroll', 'uPointer', 'uPlanet', 'uPlanetLight', 'uRotation', 'uLand', 'uGlow',
-        'uNebula', 'uBoundary', 'uWarp']
+        'uNebula', 'uBoundary', 'uWarp', 'uTheme']
         .forEach((name) => { uniforms[name] = gl.getUniformLocation(program, name); });
 
     /*---| Land mask |---*/
@@ -409,6 +584,7 @@ const GLOBE = {
     let warp = 0;
     let lastScroll = window.scrollY;
     let lastActivity = performance.now();
+    let theme = root.dataset.theme === 'light' ? 1 : 0;
 
     function smoothstep(edge0, edge1, x) {
         const t = Math.min(1, Math.max(0, (x - edge0) / (edge1 - edge0)));
@@ -537,6 +713,7 @@ const GLOBE = {
         gl.uniform3fv(uniforms.uNebula, nebulaColors);
         gl.uniform1f(uniforms.uWarp, warp);
         gl.uniform1f(uniforms.uGlow, glow);
+        gl.uniform1f(uniforms.uTheme, theme);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
 
         if (!canvas.classList.contains('is-ready')) canvas.classList.add('is-ready');
@@ -595,6 +772,12 @@ const GLOBE = {
             draw(12);
         });
     }
+
+    // Drawn at once, so the theme switch (an animated view transition in main.js) shows the new sky
+    document.addEventListener('themechange', (event) => {
+        theme = event.detail === 'light' ? 1 : 0;
+        draw(reduceMotion ? 12 : performance.now() / 1000);
+    });
 
     resize();
     window.addEventListener('resize', () => {
